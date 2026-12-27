@@ -634,8 +634,13 @@
   var src = $$('a[href="#docs"]');
   src.forEach(function (a) {
     if (a.textContent.trim() !== 'View Source') return;
-    a.addEventListener('click', function (e) {
-      if (!CONFIG.sourceUrl) { e.preventDefault(); toast('Set CONFIG.sourceUrl to link this to your repository'); }
-    });
+    if (CONFIG.sourceUrl) {
+      a.href = CONFIG.sourceUrl;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.setAttribute('aria-label', 'View the Mori OS source repository on GitHub');
+      return;
+    }
+    a.addEventListener('click', function (e) { e.preventDefault(); toast('Set CONFIG.sourceUrl to link this to your repository'); });
   });
 })();
