@@ -171,6 +171,16 @@ check "status line counts images"       "yes" "$(grep -q '2 published AMD64 imag
 check "no arm64 option in either pass"  "absent" "$(grep -qiE 'ARM64|arm64' "$WORK/loaded.html" && echo leaked || echo absent)"
 check "staging data did not stay behind" "yes" "$(cp "$WORK/releases.json.bak" releases.json && grep -q '\"releases\": \[\]' releases.json && echo yes || echo no)"
 
+echo "=== credentials ==="
+# The site is public and its JavaScript runs in the visitor's browser, so a token in
+# this tree is the failure mode that matters most. Grep the committed tree rather than
+# the working directory: untracked scratch cannot hide a leak, and a test sentinel
+# cannot be mistaken for a credential.
+LEAK="$(git -C "$DIR" grep -nIE 'ghp_[A-Za-z0-9]{20,}|gho_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|BEGIN (RSA |OPENSSH )?PRIVATE KEY' HEAD -- . | wc -l | tr -d ' ')"
+check "no credential-shaped string in the committed tree" "0" "$LEAK"
+AUTHREF="$(git -C "$DIR" grep -nIlE 'Authorization|GH_TOKEN' HEAD -- assets index.html releases.json | wc -l | tr -d ' ')"
+check "the shipped page never references an authorisation header" "0" "$AUTHREF"
+
 echo
 printf '%d passed, %d failed\n' "$pass" "$fail"
 [ "$fail" -eq 0 ]

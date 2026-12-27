@@ -141,10 +141,10 @@ check "HTTP 404: manifest untouched" "$before" "$after"
 
 # --------------------------------------------------------- token discipline
 before="$(sha256sum "$WORK/o1.json" | cut -c1-16)"
-GH_TOKEN="ghp_secretvalueforgeregressiontest" MORI_RELEASES_API="http://127.0.0.1:$PORT/two-iso.json" \
+GH_TOKEN="MORI_TEST_TOKEN_SENTINEL_4f2a9c1e" MORI_RELEASES_API="http://127.0.0.1:$PORT/two-iso.json" \
   bash "$BUILD" Morii-OS/mori-os "$WORK/o6.json" >"$WORK/log.token" 2>&1
-check "token never reaches output or logs (manifest)" "absent" "$(grep -q 'ghp_secretvalueforgeregressiontest' "$WORK/o6.json" && echo leaked || echo absent)"
-check "token never reaches output or logs (log)" "absent" "$(grep -q 'ghp_secretvalueforgeregressiontest' "$WORK/log.token" && echo leaked || echo absent)"
+check "token never reaches output or logs (manifest)" "absent" "$(grep -q 'MORI_TEST_TOKEN_SENTINEL_4f2a9c1e' "$WORK/o6.json" && echo leaked || echo absent)"
+check "token never reaches output or logs (log)" "absent" "$(grep -q 'MORI_TEST_TOKEN_SENTINEL_4f2a9c1e' "$WORK/log.token" && echo leaked || echo absent)"
 check "same releases with a token set" "$(jq -S '.releases' "$WORK/o1.json")" "$(jq -S '.releases' "$WORK/o6.json")"
 
 # ------------------------------------------------------------- idempotence
