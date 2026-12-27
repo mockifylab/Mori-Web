@@ -11,8 +11,8 @@
      instead of navigating to a missing file.
      ---------------------------------------------------------------------- */
   var CONFIG = {
-    downloadUrl: '',   // e.g. https://github.com/mori-os/mori/releases/download/v0.9/morios-0.9-beta-x86_64.iso
-    sourceUrl: ''      // e.g. https://github.com/mori-os/mori
+    downloadUrl: '',   // e.g. https://github.com/mockifylab/Mori-Web/releases/download/v0.9/morios-0.9-beta-x86_64.iso
+    sourceUrl: 'https://github.com/mockifylab/Mori-Web'
   };
 
   var root = document.documentElement;
