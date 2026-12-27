@@ -9,6 +9,12 @@ set -uo pipefail
 
 DIR="$(cd "$(dirname "$0")/.." && pwd)"
 PORT="${PORT:-8765}"
+
+# The approved design is the state of the page as imported, commit 500ac84. These
+# checks deliberately compare against that pin rather than HEAD: compared to HEAD
+# they would pass forever, including after someone restyles the page, which is the
+# one thing they exist to catch. Move this ref only when the design itself changes.
+DESIGN_BASELINE="${MORI_DESIGN_BASELINE:-500ac84}"
 BASE="http://127.0.0.1:$PORT"
 WORK="$(mktemp -d)"
 pass=0; fail=0
@@ -97,8 +103,8 @@ ABS_HREF="$(grep -cE 'href *= *["'"'"']https?:' "$DIR/assets/js/main.js" || true
 check "no absolute URL assigned to an href in main.js" "0" "${ABS_HREF:-0}"
 PLACEHOLDER="$(grep -cE 'example[.]invalid|localhost|127[.]0[.]0[.]1|file://' "$DIR/assets/js/main.js" "$DIR/index.html" | awk -F: '{s+=$2} END{print s+0}')"
 check "no placeholder host in shipped source" "0" "$PLACEHOLDER"
-check "scroll-reveal code identical to HEAD" "yes" "$(
-  a="$(git -C "$DIR" show HEAD:assets/js/main.js | sed -n '/=== Scroll reveal/,/^  }$/p' | sha256sum | cut -c1-16)"
+check "scroll-reveal code identical to the approved page" "yes" "$(
+  a="$(git -C "$DIR" show "$DESIGN_BASELINE":assets/js/main.js | sed -n '/=== Scroll reveal/,/^  }$/p' | sha256sum | cut -c1-16)"
   b="$(sed -n '/=== Scroll reveal/,/^  }$/p' "$DIR/assets/js/main.js" | sha256sum | cut -c1-16)"
   [ -n "$a" ] && [ "$a" = "$b" ] && echo yes || echo no)"
 check "hero bloom symbol rendered" "yes" "$(grep -q 'mori-bloom' "$WORK/empty.html" && echo yes || echo no)"
@@ -106,12 +112,12 @@ check "hero bloom symbol rendered" "yes" "$(grep -q 'mori-bloom' "$WORK/empty.ht
 echo "=== design preservation vs the committed page ==="
 # The design is approved: the stylesheet and the Mori Bloom assets must not have
 # been touched, and new markup may only use classes the page already used.
-check "styles.css unchanged" "yes" "$(git -C "$DIR" diff --quiet HEAD -- assets/css/styles.css && echo yes || echo no)"
-check "logo assets unchanged" "yes" "$(git -C "$DIR" diff --quiet HEAD -- assets/logo assets/favicon.svg assets/og.svg && echo yes || echo no)"
-python3 - "$DIR" >"$WORK/classes.txt" <<'PY'
-import re, subprocess, sys
+check "stylesheet identical to the approved page" "yes" "$(git -C "$DIR" diff --quiet "$DESIGN_BASELINE" -- assets/css/styles.css && echo yes || echo no)"
+check "identity assets identical to the approved page" "yes" "$(git -C "$DIR" diff --quiet "$DESIGN_BASELINE" -- assets/logo assets/favicon.svg assets/og.svg && echo yes || echo no)"
+DESIGN_BASELINE="$DESIGN_BASELINE" python3 - "$DIR" >"$WORK/classes.txt" <<'PY'
+import os, re, subprocess, sys
 d = sys.argv[1]
-old = subprocess.run(["git", "-C", d, "show", "HEAD:index.html"],
+old = subprocess.run(["git", "-C", d, "show", os.environ["DESIGN_BASELINE"] + ":index.html"],
                      capture_output=True, text=True).stdout
 new = open(d + "/index.html").read()
 def cls(s):
@@ -124,15 +130,15 @@ print("\n".join(extra) if extra else "NO-NEW-CLASSES")
 PY
 check "new markup reuses approved classes only" "NO-NEW-CLASSES" "$(head -1 "$WORK/classes.txt")"
 cat > "$WORK/bloom.py" <<'PY'
-import re, subprocess, sys
+import os, re, subprocess, sys
 d = sys.argv[1]
 def ds(s):
     return sorted(re.sub(r"\s+", " ", m) for m in re.findall(r'<path id="[^"]*[Bb]loom[^"]*"\s+d="([^"]+)"', s))
-old = subprocess.run(["git", "-C", d, "show", "HEAD:index.html"], capture_output=True, text=True).stdout
+old = subprocess.run(["git", "-C", d, "show", os.environ["DESIGN_BASELINE"] + ":index.html"], capture_output=True, text=True).stdout
 new = open(d + "/index.html").read()
 print("yes" if ds(old) and ds(old) == ds(new) else "no")
 PY
-check "bloom geometry identical to HEAD" "yes" "$(python3 "$WORK/bloom.py" "$DIR")"
+check "bloom geometry identical to the approved page" "yes" "$(DESIGN_BASELINE="$DESIGN_BASELINE" python3 "$WORK/bloom.py" "$DIR")"
 
 echo "=== rendered DOM, one published release ==="
 cat > releases.json <<'JSON'

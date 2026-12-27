@@ -15,6 +15,10 @@ set -uo pipefail
 DIR="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="${1:-/tmp/mori-render}"
 PORT="${PORT:-8766}"
+
+# Same pin as verify-site.sh: the approved design is the imported page, not HEAD,
+# so a later edit to the emblem or the stylesheet cannot make this check vacuous.
+DESIGN_BASELINE="${MORI_DESIGN_BASELINE:-500ac84}"
 BASE="http://127.0.0.1:$PORT"
 CHROME_FLAGS=(--headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --virtual-time-budget=9000)
 pass=0; fail=0
@@ -100,7 +104,7 @@ for spec in "desktop 1440 900" "mobile 390 844"; do
   check "$name renders the download banner" "yes" "$(grep -q 'Download Beta' "$OUT/$name.html" && echo yes || echo no)"
   check "$name runs the release binding" "yes" "$(grep -q 'No published AMD64 image yet' "$OUT/$name.html" && echo yes || echo no)"
   check "$name keeps the bloom emblem" "yes" "$(
-    want="$(git -C "$DIR" show HEAD:index.html | grep -c 'use href="#mori-bloom"' || true)"
+    want="$(git -C "$DIR" show "$DESIGN_BASELINE":index.html | grep -c 'use href="#mori-bloom"' || true)"
     got="$(grep -c 'use href="#mori-bloom"' "$OUT/$name.html" || true)"
     [ "${want:-0}" -gt 0 ] && [ "$want" = "$got" ] && echo yes || echo "no (want=$want got=$got)")"
 done
