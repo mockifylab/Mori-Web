@@ -21,6 +21,8 @@ releases.json                   generated AMD64 release manifest, committed so t
                                 without a client-side API dependency
 scripts/build-release-manifest.sh   regenerates releases.json from the GitHub Releases API
 scripts/test-build-release-manifest.sh  controls for the generator
+scripts/verify-site.sh              serves the tree and asserts the rendered download flow
+scripts/render-matrix.sh            renders light/dark at desktop/mobile and drives the theme toggle
 ```
 
 No build step, no framework, no bundler: GitHub Pages serves these files as they are
@@ -71,6 +73,12 @@ scripts/test-build-release-manifest.sh                 # generator controls, no 
 - The visual design is approved. Do not restyle, re-lay-out or "improve" it. New content reuses
   the existing classes (`.vault`, `.vault-list`, `.card`, `.step-list`, `.mono`, `.pill`,
   `.banner-fine`).
+- `scripts/verify-site.sh` and `scripts/render-matrix.sh` compare the stylesheet, the identity
+  assets, the bloom geometry, the scroll-reveal block and the class vocabulary against commit
+  `500ac84` — the site as approved — and not against `HEAD`. That is deliberate: against `HEAD`
+  the first commit that restyles the page also moves the reference, and the checks go quiet
+  instead of failing. Set `MORI_DESIGN_BASELINE` when the design itself has been changed on
+  purpose.
 - Product name is **Mori OS**. Tagline is **"Bloom into your world."** Base is **Debian 13**.
   Architecture is **AMD64 / x86_64 ONLY**.
 - The intended product version is **1.0.1**, but a version may only appear once the build metadata
