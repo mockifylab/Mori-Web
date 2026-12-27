@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mori OS — Elegance, redefined. | Open-Source macOS-inspired Desktop OS (Beta)</title>
+<meta name="description" content="Mori OS is an open-source, macOS-inspired desktop operating system built for speed, clarity and intuition. Fluid glassmorphism, 60fps spring animations, native apps and privacy by default. Download the 0.9 public beta.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F2F5F9">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mori OS — Elegance, redefined.">
+<meta property="og:description" content="An open-source, macOS-inspired desktop operating system. Currently in public beta.">
+<meta property="og:image" content="assets/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>
+  /* Set theme + js flag before first paint: prevents flash and layout shift. */
+  (function () {
+    var d = document, root = d.documentElement;
+    root.classList.add('js');
+    try {
+      var saved = localStorage.getItem('mori-theme');
+      var sys = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.setAttribute('data-theme', saved || sys);
+    } catch (e) {
+      root.setAttribute('data-theme', 'light');
+    }
+  })();
+</script>
+</head>
+<body>
+
+<!-- ==========================================================================
+     MoriLogo — the reusable <MoriLogo /> inline SVG component.
+     Defined ONCE as an SVG <symbol> and referenced everywhere with
+     <use href="#mori-bloom" />  (navbar, hero badge, dock, download banner,
+     favicon). Swap the geometry below in this single place and the whole
+     site updates — no other file needs to change.
+     ========================================================================== -->
+<svg class="svg-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- PASTE EXACT MORI OS SVG PATHS HERE -->
+    <linearGradient id="moriBloomGrad" x1="16" y1="12" x2="84" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#B7DFCF"/>
+      <stop offset=".38" stop-color="#6FB39D"/>
+      <stop offset=".72" stop-color="#3F8878"/>
+      <stop offset="1" stop-color="#22604F"/>
+    </linearGradient>
+    <linearGradient id="moriBloomGradSoft" x1="20" y1="16" x2="80" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#D6F0E6"/>
+      <stop offset="1" stop-color="#79BCA7"/>
+    </linearGradient>
+
+    <!-- Bloom silhouette traced from the brand sheet (panel 03, symmetry-averaged,
+         fitted to lines + circular arcs). `#moriBloomInner` is the same contour with
+         the tiny cusp nubs removed, reused for the secondary inner petals. -->
+    <path id="moriBloom" d="M0.0 12.03A6.61 6.61 0 0 0 0.64 24.35L1.76 29.83A28.58 28.58 0 0 0 25.84 49.37A1.54 1.54 0 0 1 22.94 50.81L14.75 53.96A28.98 28.98 0 0 0 0.0 75.95A16.91 16.91 0 1 0 24.36 99.37A28.73 28.73 0 0 0 49.42 74.1A1.57 1.57 0 0 1 50.8 77.08L54.16 85.51A27.79 27.79 0 0 0 75.93 99.57A16.83 16.83 0 1 0 99.36 75.65L98.56 70.37A28.69 28.69 0 0 0 74.16 50.63A1.54 1.54 0 0 1 77.06 49.19L85.25 46.04A28.98 28.98 0 0 0 100.0 24.05A16.91 16.91 0 1 0 75.65 0.63A28.73 28.73 0 0 0 50.58 25.9A1.63 1.63 0 0 1 48.9 22.72L47.37 17.33A29.08 29.08 0 0 0 23.95 0.0A13.4 13.4 0 0 0 0.0 12.03Z"/>
+    <path id="moriBloomInner" d="M0.0 12.03A6.61 6.61 0 0 0 0.64 24.35L1.76 29.83A28.58 28.58 0 0 0 25.84 49.37L22.94 50.81L14.75 53.96A28.98 28.98 0 0 0 0.0 75.95A16.91 16.91 0 1 0 24.36 99.37A28.73 28.73 0 0 0 49.42 74.1L50.8 77.08L54.16 85.51A27.79 27.79 0 0 0 75.93 99.57A16.83 16.83 0 1 0 99.36 75.65L98.56 70.37A28.69 28.69 0 0 0 74.16 50.63L77.06 49.19L85.25 46.04A28.98 28.98 0 0 0 100.0 24.05A16.91 16.91 0 1 0 75.65 0.63A28.73 28.73 0 0 0 50.58 25.9L48.9 22.72L47.37 17.33A29.08 29.08 0 0 0 23.95 0.0A13.4 13.4 0 0 0 0.0 12.03Z"/>
+  </defs>
+
+  <!-- Primary full-colour Bloom emblem -->
+  <symbol id="mori-bloom" viewBox="0 0 100 100">
+    <!-- PASTE EXACT MORI OS SVG PATHS HERE -->
+    <g transform="translate(50 50) scale(.95) translate(-50 -50)">
+      <use href="#moriBloom" fill="url(#moriBloomGrad)"/>
+      <use href="#moriBloomInner" transform="rotate(45 50 50) translate(50 50) scale(.46) translate(-50 -50)"
+         fill="url(#moriBloomGradSoft)" opacity=".55"/>
+      <circle cx="50" cy="50" r="15.8" fill="#F4F1EA"/>
+    </g>
+  </symbol>
+
+  <!-- Monochrome Bloom (inherits currentColor, centre knocked out with fill-rule) -->
+  <symbol id="mori-bloom-mono" viewBox="0 0 100 100">
+    <!-- PASTE EXACT MORI OS SVG PATHS HERE -->
+    <path transform="translate(50 50) scale(.95) translate(-50 -50)" fill="currentColor"
+       fill-rule="evenodd" d="M0.0 12.03A6.61 6.61 0 0 0 0.64 24.35L1.76 29.83A28.58 28.58 0 0 0 25.84 49.37A1.54 1.54 0 0 1 22.94 50.81L14.75 53.96A28.98 28.98 0 0 0 0.0 75.95A16.91 16.91 0 1 0 24.36 99.37A28.73 28.73 0 0 0 49.42 74.1A1.57 1.57 0 0 1 50.8 77.08L54.16 85.51A27.79 27.79 0 0 0 75.93 99.57A16.83 16.83 0 1 0 99.36 75.65L98.56 70.37A28.69 28.69 0 0 0 74.16 50.63A1.54 1.54 0 0 1 77.06 49.19L85.25 46.04A28.98 28.98 0 0 0 100.0 24.05A16.91 16.91 0 1 0 75.65 0.63A28.73 28.73 0 0 0 50.58 25.9A1.63 1.63 0 0 1 48.9 22.72L47.37 17.33A29.08 29.08 0 0 0 23.95 0.0A13.4 13.4 0 0 0 0.0 12.03ZM50 34.2A15.8 15.8 0 1 0 50 65.8A15.8 15.8 0 1 0 50 34.2Z"/>
+  </symbol>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Ambient mesh gradient field (pure CSS, zero external assets) -->
+<div class="ambient" aria-hidden="true">
+  <span class="ambient-mesh"></span>
+  <span class="ambient-orb ambient-orb--1"></span>
+  <span class="ambient-orb ambient-orb--2"></span>
+  <span class="ambient-orb ambient-orb--3"></span>
+  <span class="ambient-grain"></span>
+</div>
+
+<!-- ============================ NAVBAR ============================ -->
+<header class="site-nav" id="top">
+  <nav class="nav-inner container" aria-label="Primary">
+    <a class="brand" href="#top">
+      <svg class="logo logo--nav" viewBox="0 0 100 100" role="img" aria-label="Mori OS Bloom emblem"><use href="#mori-bloom"/></svg>
+      <span class="brand-name">Mori&nbsp;OS</span>
+      <span class="pill pill--beta">Beta</span>
+    </a>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#design">Design</a></li>
+      <li><a href="#apps">Apps</a></li>
+      <li><a href="#roadmap">Roadmap</a></li>
+      <li><a href="#docs">Docs</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle
+              aria-label="Switch to dark theme" aria-pressed="false">
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.7 8.7 0 1 0 10.7 10.7Z"/></svg>
+      </button>
+
+      <a class="btn btn--primary btn--sm" href="#download">Download Beta</a>
+
+      <button class="icon-btn menu-toggle" type="button" aria-controls="mobile-drawer"
+              aria-expanded="false" aria-label="Open navigation menu">
+        <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Collapsible mobile glass drawer -->
+  <div class="drawer" id="mobile-drawer" hidden>
+    <div class="drawer-panel glass" role="dialog" aria-modal="true" aria-label="Navigation">
+      <ul class="drawer-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#design">Design</a></li>
+        <li><a href="#apps">Apps</a></li>
+        <li><a href="#roadmap">Roadmap</a></li>
+        <li><a href="#docs">Docs</a></li>
+      </ul>
+      <div class="drawer-foot">
+        <a class="btn btn--primary" href="#download">Download Beta</a>
+        <button class="btn btn--ghost" type="button" data-theme-toggle aria-label="Switch theme">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.7 8.7 0 1 0 10.7 10.7Z"/></svg>
+          <span data-theme-label>Dark mode</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============================== HERO ============================== -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero-inner">
+
+    <p class="hero-badge glass" aria-label="Mori OS 0.9 Beta, in active development">
+      <svg class="logo logo--badge" viewBox="0 0 100 100" aria-hidden="true"><use href="#mori-bloom"/></svg>
+      <span class="dot-live" aria-hidden="true"></span>
+      Mori OS 0.9 Beta — In Active Development
+    </p>
+
+    <h1 class="hero-title" id="hero-title">
+      <span class="hero-title-accent">Mori OS.</span><br>
+      Elegance, redefined.
+    </h1>
+
+    <p class="hero-sub">
+      A fluid, minimalist operating system crafted for speed, clarity, and intuition.
+      Currently in public beta.
+    </p>
+
+    <div class="hero-cta">
+      <a class="btn btn--primary btn--lg" href="#download">
+        <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11m0 0 4.4-4.4M12 14.5 7.6 10.1M4.5 17.4v1.3a1.8 1.8 0 0 0 1.8 1.8h11.4a1.8 1.8 0 0 0 1.8-1.8v-1.3"/></svg>
+        Download Beta
+      </a>
+      <a class="btn btn--ghost btn--lg" href="#design">Explore UI
+        <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg>
+      </a>
+    </div>
+
+    <!-- Interactive simulated desktop preview -->
+    <div class="desktop reveal" data-delay="80">
+      <div class="desktop-glow" aria-hidden="true"></div>
+      <div class="desktop-frame glass" role="group" aria-label="Interactive preview of the Mori OS desktop">
+        <div class="desktop-scale">
+
+          <!-- menu bar -->
+          <div class="menubar" aria-hidden="false">
+            <span class="menubar-left">
+              <svg class="logo logo--menubar" viewBox="0 0 100 100" aria-label="Mori"><use href="#mori-bloom"/></svg>
+              <button class="mb-item mb-item--bold" type="button" data-mb>File</button>
+              <button class="mb-item" type="button" data-mb>Edit</button>
+              <button class="mb-item" type="button" data-mb>View</button>
+              <button class="mb-item" type="button" data-mb>Go</button>
+              <button class="mb-item" type="button" data-mb>Window</button>
+              <button class="mb-item" type="button" data-mb>Help</button>
+            </span>
+            <span class="menubar-right">
+              <svg class="mb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.6 8.6a13.6 13.6 0 0 1 18.8 0M5.6 12.1a9.3 9.3 0 0 1 12.8 0M8.6 15.6a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19" r="1.1" fill="currentColor" stroke="none"/></svg>
+              <svg class="mb-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7.5" width="16" height="9" rx="2.6"/><path d="M20.5 10.5v3"/><path d="M5 10.2v3.6M7.6 10.2v3.6M10.2 10.2v3.6"/></svg>
+              <svg class="mb-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.2"/><path d="m15.6 15.6 3.6 3.6"/></svg>
+              <time class="mb-clock" datetime="">Tue 27 Dec 3:23 PM</time>
+            </span>
+          </div>
+
+          <!-- abstract mesh wallpaper -->
+          <div class="wallpaper" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+
+          <!-- window: File Manager -->
+          <section class="win win--files" data-window="files" aria-label="Files window">
+            <header class="win-bar">
+              <span class="traffic" role="group" aria-label="Window controls">
+                <button class="tl tl--close" type="button" data-win-close="files" aria-label="Close Files window"></button>
+                <button class="tl tl--min" type="button" data-win-min="files" aria-label="Minimise Files window"></button>
+                <button class="tl tl--max" type="button" aria-label="Zoom Files window"></button>
+              </span>
+              <span class="win-title">
+                <svg class="mini-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m13.5 5.5-5 6.5h4l-1 6.5 5-6.5h-4Z"/></svg>
+                Files
+              </span>
+              <span class="win-tools">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6.5 15 12l-5.5 5.5"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>
+                <span class="win-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m15.5 15.5 3.5 3.5"/></svg>Search</span>
+              </span>
+            </header>
+            <div class="win-body win-body--files">
+              <nav class="fm-side" aria-label="Sidebar">
+                <p class="fm-head">Favourites</p>
+                <ul class="fm-list" data-fm-nav>
+                  <li><button type="button" class="is-active" data-path="Documents" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5h17v10a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z"/><path d="M3.5 8.5 6 5.5h5l1.6 3"/></svg>Documents</button></li>
+                  <li><button type="button" data-path="Downloads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10m0 0 4-4m-4 4-4-4M4.5 17.5v1a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-1"/></svg>Downloads</button></li>
+                  <li><button type="button" data-path="Pictures"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.4"/><circle cx="9" cy="10" r="1.8"/><path d="m4.5 17 4.8-4.4 4.2 3.6 2.8-2.2 3.2 2.8"/></svg>Pictures</button></li>
+                  <li><button type="button" data-path="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 18V6.5l9-1.8V16"/><circle cx="7" cy="18" r="2.5"/><circle cx="16" cy="16" r="2.5"/></svg>Music</button></li>
+                </ul>
+                <p class="fm-head">Locations</p>
+                <ul class="fm-list">
+                  <li><button type="button" class="is-loc" data-path="Mori Disk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="2.4"/><circle cx="16.5" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg>Mori Disk</button></li>
+                  <li><button type="button" class="is-loc" data-path="Network"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><path d="M3.8 12h16.4M12 3.8c2.4 2.4 3.4 5.3 3.4 8.2s-1 5.8-3.4 8.2c-2.4-2.4-3.4-5.3-3.4-8.2S9.6 6.2 12 3.8Z"/></svg>Network</button></li>
+                </ul>
+                <p class="fm-head">Tags</p>
+                <ul class="fm-tags">
+                  <li><i style="--tag:#F25C5C"></i>Important</li>
+                  <li><i style="--tag:#3AAE6E"></i>Work</li>
+                  <li><i style="--tag:#3E8EF7"></i>Personal</li>
+                </ul>
+              </nav>
+              <div class="fm-main">
+                <ul class="fm-grid" data-fm-grid aria-label="Files in Documents"></ul>
+                <footer class="fm-status"><span data-fm-count>8 items</span><span>128 GB available</span></footer>
+              </div>
+            </div>
+          </section>
+
+          <!-- window: System Settings -->
+          <section class="win win--settings" data-window="settings" aria-label="System Settings window">
+            <header class="win-bar">
+              <span class="traffic" role="group" aria-label="Window controls">
+                <button class="tl tl--close" type="button" data-win-close="settings" aria-label="Close Settings window"></button>
+                <button class="tl tl--min" type="button" data-win-min="settings" aria-label="Minimise Settings window"></button>
+                <button class="tl tl--max" type="button" aria-label="Zoom Settings window"></button>
+              </span>
+              <span class="win-title">
+                <svg class="mini-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.2v2.1M12 18.7v2.1M3.2 12h2.1M18.7 12h2.1M5.8 5.8l1.5 1.5M16.7 16.7l1.5 1.5M18.2 5.8l-1.5 1.5M7.3 16.7l-1.5 1.5"/></svg>
+                System Settings
+              </span>
+              <span class="win-tools win-tools--solo">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6.5 15 12l-5.5 5.5"/></svg>
+              </span>
+            </header>
+            <div class="win-body win-body--settings">
+              <ul class="st-side" data-st-nav aria-label="Settings categories">
+                <li><button type="button" class="is-soon" data-pane="wifi" aria-disabled="true"><i class="sw sw--blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 9.2a12 12 0 0 1 16.8 0M6.6 12.6a8 8 0 0 1 10.8 0M9.6 16a4 4 0 0 1 4.8 0"/></svg></i>Wi‑Fi<em>soon</em></button></li>
+                <li><button type="button" class="is-active" data-pane="appearance"><i class="sw sw--indigo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.6"/><path d="M12 4.4v15.2" /><path d="M12 4.4a7.6 7.6 0 0 1 0 15.2Z" fill="currentColor" stroke="none" opacity=".55"/></svg></i>Appearance</button></li>
+                <li><button type="button" class="is-soon" data-pane="sound" aria-disabled="true"><i class="sw sw--pink"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5h3l4-3.4v11.8l-4-3.4H5Z"/><path d="M16 9a4.4 4.4 0 0 1 0 6"/></svg></i>Sound<em>soon</em></button></li>
+                <li><button type="button" data-pane="privacy"><i class="sw sw--green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6 5.5 6.2v5.1c0 4 2.7 7.4 6.5 8.9 3.8-1.5 6.5-4.9 6.5-8.9V6.2Z"/><path d="m9.4 12 1.9 1.9 3.4-3.6"/></svg></i>Privacy</button></li>
+                <li><button type="button" data-pane="storage"><i class="sw sw--slate"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="2.4"/><circle cx="16.8" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg></i>Storage</button></li>
+              </ul>
+
+              <div class="st-main">
+                <div class="st-pane is-active" data-pane="appearance">
+                  <h3 class="st-h">Appearance</h3>
+                  <div class="st-row">
+                    <div><b>Dark mode</b><span>Smoked glass across the system</span></div>
+                    <button class="switch" type="button" role="switch" aria-checked="false" data-setting="theme"><span class="knob"></span></button>
+                  </div>
+                  <div class="st-row">
+                    <div><b>Translucent glass</b><span>Live backdrop blur &amp; saturation</span></div>
+                    <button class="switch" type="button" role="switch" aria-checked="true" data-setting="glass"><span class="knob"></span></button>
+                  </div>
+                  <div class="st-row">
+                    <div><b>Spring animations</b><span>60fps motion, physics-based</span></div>
+                    <button class="switch" type="button" role="switch" aria-checked="true" data-setting="motion"><span class="knob"></span></button>
+                  </div>
+                  <div class="st-row st-row--accent">
+                    <div><b>Accent colour</b><span>Used across controls</span></div>
+                    <span class="swatches" role="group" aria-label="Accent colour">
+                      <button type="button" class="is-active" data-accent="#0071E3" style="--c:#0071E3" aria-label="Blue"></button>
+                      <button type="button" data-accent="#2E8B72" style="--c:#2E8B72" aria-label="Sage"></button>
+                      <button type="button" data-accent="#7A5AF8" style="--c:#7A5AF8" aria-label="Violet"></button>
+                      <button type="button" data-accent="#E8663C" style="--c:#E8663C" aria-label="Coral"></button>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="st-pane" data-pane="privacy">
+                  <h3 class="st-h">Privacy</h3>
+                  <div class="st-row"><div><b>Encrypted vault</b><span>Locks your on-device keys</span></div><button class="switch" type="button" role="switch" aria-checked="true"><span class="knob"></span></button></div>
+                  <div class="st-row"><div><b>Telemetry</b><span>Never sent by default</span></div><button class="switch" type="button" role="switch" aria-checked="false"><span class="knob"></span></button></div>
+                  <div class="st-row"><div><b>App permissions</b><span>Grant per session</span></div><button class="switch" type="button" role="switch" aria-checked="true"><span class="knob"></span></button></div>
+                </div>
+
+                <div class="st-pane" data-pane="storage">
+                  <h3 class="st-h">Storage</h3>
+                  <div class="st-bar" role="img" aria-label="78 of 256 gigabytes used">
+                    <i style="--w:30%;--b:#3E8EF7"></i><i style="--w:22%;--b:#2E8B72"></i><i style="--w:16%;--b:#7A5AF8"></i><i style="--w:10%;--b:#E8A33C"></i>
+                  </div>
+                  <ul class="st-legend">
+                    <li><i style="--b:#3E8EF7"></i>System<span>76.8 GB</span></li>
+                    <li><i style="--b:#2E8B72"></i>Apps<span>56.3 GB</span></li>
+                    <li><i style="--b:#7A5AF8"></i>Documents<span>41.0 GB</span></li>
+                    <li><i style="--b:#E8A33C"></i>Caches<span>25.6 GB</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- dock -->
+          <nav class="dock glass" aria-label="Dock">
+            <button class="dock-item" type="button" data-dock="files" aria-label="Files">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2F7FF6"/><path d="M8 16.5c0-2 1.4-3.5 3.4-3.5h6.4l3 3.5H36.6c2 0 3.4 1.5 3.4 3.5v12.4c0 2-1.4 3.6-3.4 3.6H11.4c-2 0-3.4-1.6-3.4-3.6Z" fill="#EAF2FF"/><path d="M8 19.5h32v2H8Z" fill="#2F7FF6" opacity=".25"/></svg>
+            </button>
+            <button class="dock-item" type="button" aria-label="Launchpad">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="url(#moriBloomGrad)"/><g fill="#F7FBF9"><rect x="11" y="11" width="7.5" height="7.5" rx="2.2"/><rect x="20.2" y="11" width="7.5" height="7.5" rx="2.2"/><rect x="29.5" y="11" width="7.5" height="7.5" rx="2.2"/><rect x="11" y="20.2" width="7.5" height="7.5" rx="2.2"/><rect x="20.2" y="20.2" width="7.5" height="7.5" rx="2.2"/><rect x="29.5" y="20.2" width="7.5" height="7.5" rx="2.2"/><rect x="11" y="29.5" width="7.5" height="7.5" rx="2.2"/><rect x="20.2" y="29.5" width="7.5" height="7.5" rx="2.2"/><rect x="29.5" y="29.5" width="7.5" height="7.5" rx="2.2"/></g></svg>
+            </button>
+            <button class="dock-item" type="button" aria-label="Tide browser">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#F1F5FA"/><circle cx="24" cy="24" r="14.5" fill="#2FA8E8"/><path d="M24 9.5 27.6 20.4 38.5 24l-10.9 3.6L24 38.5l-3.6-10.9L9.5 24l10.9-3.6Z" fill="#F7FBFF"/><path d="m20.4 27.6 7.2-7.2-7.2 7.2Z" fill="#E8663C"/><circle cx="24" cy="24" r="2.6" fill="#E8663C"/></svg>
+            </button>
+            <button class="dock-item" type="button" aria-label="Mail">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#3E8EF7"/><rect x="9" y="14" width="30" height="20" rx="4" fill="#F4F9FF"/><path d="m10.5 16.5 13.5 10 13.5-10" stroke="#3E8EF7" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="dock-item" type="button" aria-label="Calendar">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#F4F6F9"/><path d="M8 18h32v18a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4Z" fill="#fff"/><path d="M8 14a4 4 0 0 1 4-4h24a4 4 0 0 1 4 4v4H8Z" fill="#E8453C"/><text x="24" y="35" font-size="16" font-family="sans-serif" font-weight="700" fill="#1D1D1F" text-anchor="middle">27</text></svg>
+            </button>
+            <button class="dock-item" type="button" aria-label="Notes">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#F5C645"/><rect x="9" y="9" width="30" height="30" rx="4" fill="#FFFDF4"/><path d="M15 18h18M15 24h18M15 30h11" stroke="#C9A63B" stroke-width="2.2" stroke-linecap="round"/></svg>
+            </button>
+            <button class="dock-item" type="button" aria-label="Prism music">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#F2456E"/><path d="M20 33.5V16l11-2.4V30" stroke="#FFF0F4" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="33.5" r="3.6" fill="#FFF0F4"/><circle cx="28" cy="30" r="3.6" fill="#FFF0F4"/></svg>
+            </button>
+            <button class="dock-item" type="button" aria-label="Terminal">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#171A20"/><path d="M14 17l7 6-7 6" stroke="#5BE3A6" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 31h9" stroke="#8A94A6" stroke-width="2.8" stroke-linecap="round"/></svg>
+            </button>
+            <button class="dock-item" type="button" data-dock="settings" aria-label="System Settings">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#6C7280"/><circle cx="24" cy="24" r="6.4" fill="none" stroke="#EEF1F5" stroke-width="3"/><path d="M24 10.5v4M24 33.5v4M10.5 24h4M33.5 24h4M14.4 14.4l2.9 2.9M30.7 30.7l2.9 2.9M33.6 14.4l-2.9 2.9M17.3 30.7l-2.9 2.9" stroke="#EEF1F5" stroke-width="3" stroke-linecap="round"/></svg>
+            </button>
+            <span class="dock-sep" aria-hidden="true"></span>
+            <button class="dock-item" type="button" aria-label="Trash">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#DDE2EA"/><path d="M16 19h16l-1.4 15a3 3 0 0 1-3 2.7h-7.2a3 3 0 0 1-3-2.7Z" fill="#F7F9FC" stroke="#7C8899" stroke-width="2"/><path d="M13.5 17h21M20.5 17v-2.6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V17" stroke="#7C8899" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+            </button>
+          </nav>
+
+          <p class="desktop-hint" aria-live="polite">
+            <span data-hint-text>Tip: click the windows, flip the switches, hover the dock.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ========================== BENTO FEATURES ========================== -->
+<section class="section" id="features" aria-labelledby="features-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow">Features</p>
+      <h2 class="h2" id="features-title">Engineered for the Modern Workflow</h2>
+      <p class="lead">Every surface of Mori OS is drawn by hand and rendered live. Four pillars, no compromises.</p>
+    </header>
+
+    <div class="bento">
+
+      <!-- Card 1 -->
+      <article class="card card--glassy reveal" aria-labelledby="c1t">
+        <div class="card-copy">
+          <h3 class="h3" id="c1t">Fluid Glassmorphism</h3>
+          <p>Layered translucency with real-time backdrop blur, hairline borders and depth that tracks your pointer.</p>
+        </div>
+        <div class="demo demo--glassy" id="glassy-stage" aria-hidden="true">
+          <div class="glassy-wall"></div>
+          <div class="gcard gcard--3"><span class="traffic"><i class="tl tl--close"></i><i class="tl tl--min"></i><i class="tl tl--max"></i></span><b></b><i></i><i></i></div>
+          <div class="gcard gcard--2"><span class="traffic"><i class="tl tl--close"></i><i class="tl tl--min"></i><i class="tl tl--max"></i></span><b></b><i></i><i></i><i></i></div>
+          <div class="gcard gcard--1">
+            <span class="traffic"><i class="tl tl--close"></i><i class="tl tl--min"></i><i class="tl tl--max"></i></span>
+            <div class="gcard-rows"><i></i><i></i></div>
+            <div class="gcard-slider"><span></span></div>
+            <div class="gcard-slider"><span style="--p:34%"></span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="card card--spring reveal" data-delay="60" aria-labelledby="c2t">
+        <div class="card-copy">
+          <h3 class="h3" id="c2t">60fps Spring Animations</h3>
+          <p>A physics-driven compositor. Pick a curve and watch the shell follow it exactly.</p>
+        </div>
+        <div class="demo demo--spring">
+          <div class="spring-left">
+            <svg class="curve" viewBox="0 0 200 120" role="img" aria-label="Spring displacement curve">
+              <g class="curve-grid"><path d="M0 20h200M0 60h200M0 100h200"/><path d="M50 0v120M100 0v120M150 0v120"/></g>
+              <path class="curve-ghost" d="M4 100 C 60 100 100 20 196 20"/>
+              <path class="curve-live" d="M4 100 C 40 96 52 30 84 14 C 112 0 126 30 146 34 C 164 38 176 24 196 22"/>
+              <circle class="curve-dot" cx="196" cy="22" r="5"/>
+            </svg>
+            <div class="spring-meta"><span data-spring-name>Gentle spring</span><span data-spring-ms>420&nbsp;ms</span></div>
+          </div>
+          <div class="spring-right">
+            <div class="spring-track"><span class="spring-ball" data-spring-ball></span></div>
+            <div class="seg seg--sm" role="group" aria-label="Animation curve">
+              <button type="button" class="is-active" data-spring="gentle">Gentle</button>
+              <button type="button" data-spring="snappy">Snappy</button>
+              <button type="button" data-spring="bouncy">Bouncy</button>
+            </div>
+            <button class="btn btn--ghost btn--xs" type="button" data-spring-play>
+              <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8 19 12 7 19.2Z"/></svg> Replay
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="card card--apps reveal" id="apps" aria-labelledby="c3t">
+        <div class="card-copy">
+          <h3 class="h3" id="c3t">Native App Ecosystem</h3>
+          <p>Five first-party apps built on the same design language — no Electron, no wrappers.</p>
+        </div>
+        <div class="demo demo--apps">
+          <ul class="app-grid">
+            <li><button type="button" class="app" data-app="Files">
+              <svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="14" fill="url(#moriBloomGrad)"/><path d="M11 21c0-2.4 1.7-4.2 4.1-4.2h7.6l3.6 4.2H41c2.4 0 4.1 1.8 4.1 4.2v14.4c0 2.4-1.7 4.2-4.1 4.2H15.1c-2.4 0-4.1-1.8-4.1-4.2Z" fill="#F2FAF6"/><path d="M11 24.5h34.1v2.4H11Z" fill="#1F5F4E" opacity=".22"/></svg>
+              <span>Files</span></button></li>
+            <li><button type="button" class="app" data-app="Terminal">
+              <svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="14" fill="#12161D"/><rect x="10" y="13" width="36" height="30" rx="5" fill="#1B222C"/><path d="m17 22 6 5.5-6 5.5" stroke="#5BE3A6" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M28.5 33.5H39" stroke="#69788C" stroke-width="3" stroke-linecap="round"/></svg>
+              <span>Terminal</span></button></li>
+            <li><button type="button" class="app" data-app="Settings">
+              <svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="14" fill="#5C6572"/><circle cx="28" cy="28" r="7.4" fill="none" stroke="#F0F3F7" stroke-width="3.4"/><path d="M28 12v4.6M28 39.4V44M12 28h4.6M39.4 28H44M16.4 16.4l3.2 3.2M36.4 36.4l3.2 3.2M39.6 16.4l-3.2 3.2M19.6 36.4l-3.2 3.2" stroke="#F0F3F7" stroke-width="3.4" stroke-linecap="round"/></svg>
+              <span>Settings</span></button></li>
+            <li><button type="button" class="app" data-app="Prism">
+              <svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="14" fill="#F2456E"/><path d="M23 39V19l13-3v20" stroke="#FFF0F4" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19.6" cy="39" r="4.2" fill="#FFF0F4"/><circle cx="32.6" cy="36" r="4.2" fill="#FFF0F4"/></svg>
+              <span>Prism</span></button></li>
+            <li><button type="button" class="app" data-app="Notes">
+              <svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="14" fill="#F5C645"/><rect x="11" y="11" width="34" height="34" rx="5" fill="#FFFDF4"/><path d="M18 21h20M18 28h20M18 35h12" stroke="#C9A63B" stroke-width="2.6" stroke-linecap="round"/></svg>
+              <span>Notes</span></button></li>
+          </ul>
+          <div class="app-note glass">
+            <svg class="logo logo--xs" viewBox="0 0 100 100" aria-hidden="true"><use href="#mori-bloom-mono"/></svg>
+            <p><b data-app-name>Files</b> <span data-app-desc>Column view, tags, and a vault-backed trash.</span></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="card card--privacy reveal" data-delay="60" aria-labelledby="c4t">
+        <div class="card-copy">
+          <h3 class="h3" id="c4t">Privacy First</h3>
+          <p>An encrypted vault at the core of the OS. Keys never leave the device — and every grant is yours to revoke.</p>
+        </div>
+        <div class="demo demo--privacy">
+          <div class="vault glass" data-vault="locked">
+            <div class="vault-top">
+              <span class="vault-lock" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path class="shackle" d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.4" r="1.5" fill="currentColor" stroke="none"/><path d="M12 16.6v1.8"/></svg>
+              </span>
+              <div><b>Encrypted Vault</b><span data-vault-state>Locked · AES-256</span></div>
+            </div>
+            <ul class="vault-list">
+              <li><i class="vi vi--key"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="4.2"/><path d="M13 12h7.5M17.5 12v3M20.5 12v2.2"/></svg></i><div><b>Account</b><span>One-time recovery keys</span></div><button class="switch switch--sm" type="button" role="switch" aria-checked="true"><span class="knob"></span></button></li>
+              <li><i class="vi vi--shield"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6 5.5 6.2v5.1c0 4 2.7 7.4 6.5 8.9 3.8-1.5 6.5-4.9 6.5-8.9V6.2Z"/></svg></i><div><b>Permissions</b><span>Camera, mic, location</span></div><button class="switch switch--sm" type="button" role="switch" aria-checked="false"><span class="knob"></span></button></li>
+              <li><i class="vi vi--pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg></i><div><b>Find My Device</b><span>Offline mesh lookup</span></div><button class="switch switch--sm" type="button" role="switch" aria-checked="true"><span class="knob"></span></button></li>
+            </ul>
+            <button class="btn btn--ghost btn--xs" type="button" data-vault-toggle>
+              <span data-vault-cta>Unlock vault</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ====================== LIGHT / DARK SHOWCASE ====================== -->
+<section class="section section--design" id="design" aria-labelledby="design-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow">Design</p>
+      <h2 class="h2" id="design-title">Made to match your rhythm.</h2>
+      <p class="lead">Pearl-luminous by day, obsidian-smoked by night. Drag the handle to compare the Control Center in both themes.</p>
+    </header>
+
+    <div class="split reveal" data-split>
+      <div class="split-stage">
+
+        <!-- LIGHT -->
+        <div class="split-pane theme-light" data-mode="light">
+          <div class="pane-wall"></div>
+          <div class="pane-bar"><span>Mori</span><span>File Edit View Go Window Help</span><span>Sun 3:23 AM</span></div>
+          <div class="cc">
+            <div class="cc-head"><b>Control Center</b><span>Connected</span></div>
+            <div class="cc-grid">
+              <div class="cc-tile cc-tile--wide">
+                <div class="cc-row"><span class="cc-chip is-on" role="img" aria-label="Wi-Fi on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 9.2a12 12 0 0 1 16.8 0M6.6 12.6a8 8 0 0 1 10.8 0M9.6 16a4 4 0 0 1 4.8 0"/></svg></span><div><b>Wi‑Fi</b><span>Mori‑5G · 880 Mbps</span></div></div>
+                <div class="cc-row"><span class="cc-chip is-on" role="img" aria-label="Bluetooth on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7.5 7.5 9 9-4.5 4V3.5l4.5 4-9 9"/></svg></span><div><b>Bluetooth</b><span>3 devices</span></div></div>
+                <div class="cc-row"><span class="cc-chip" role="img" aria-label="AirDrop contacts only"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5V7.8m0 0L7.4 12.4M12 7.8l4.6 4.6"/><path d="M5.5 4.5h13"/></svg></span><div><b>AirDrop</b><span>Contacts Only</span></div></div>
+              </div>
+              <div class="cc-tile cc-tile--wide">
+                <label class="cc-slider"><span class="cc-slider-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg></span><span class="cc-slider-label">Display</span><input type="range" min="0" max="100" value="72" aria-label="Display brightness"><span class="cc-slider-val">72%</span></label>
+                <label class="cc-slider"><span class="cc-slider-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5h3l4-3.4v11.8l-4-3.4H5Z"/><path d="M16 9a4.4 4.4 0 0 1 0 6"/></svg></span><span class="cc-slider-label">Sound</span><input type="range" min="0" max="100" value="45" aria-label="Sound volume"><span class="cc-slider-val">45%</span></label>
+              </div>
+              <div class="cc-tile">
+                <div class="cc-art"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 18V6l8-2v12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="7.5" cy="18" r="2.5" fill="currentColor" stroke="none"/><circle cx="15.5" cy="16" r="2.5" fill="currentColor" stroke="none"/></svg></div>
+                <b class="cc-t">Amber 2026</b><span class="cc-s">Mute Mode — Side A</span>
+                <div class="cc-ctrl"><button type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 5.5v13M7 12l7.5-6.5v13Z"/></svg></button><button type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5.5v13M15 5.5v13"/></svg></button><button type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 5.5v13M17 12 9.5 5.5v13Z"/></svg></button></div>
+              </div>
+              <div class="cc-tile cc-tile--cal">
+                <b>December</b><div class="cc-cal"><span class="cc-cal-d">S</span><span class="cc-cal-d">M</span><span class="cc-cal-d">T</span><span class="cc-cal-d">W</span><span class="cc-cal-d">T</span><span class="cc-cal-d">F</span><span class="cc-cal-d">S</span><div class="cc-cal-g" aria-hidden="true"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DARK -->
+        <div class="split-pane theme-dark" data-mode="dark">
+          <div class="pane-wall"></div>
+          <div class="pane-bar"><span>Mori</span><span>File Edit View Go Window Help</span><span>Sun 3:23 AM</span></div>
+          <div class="cc">
+            <div class="cc-head"><b>Control Center</b><span>Connected</span></div>
+            <div class="cc-grid">
+              <div class="cc-tile cc-tile--wide">
+                <div class="cc-row"><span class="cc-chip is-on" role="img" aria-label="Wi-Fi on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 9.2a12 12 0 0 1 16.8 0M6.6 12.6a8 8 0 0 1 10.8 0M9.6 16a4 4 0 0 1 4.8 0"/></svg></span><div><b>Wi‑Fi</b><span>Mori‑5G · 880 Mbps</span></div></div>
+                <div class="cc-row"><span class="cc-chip is-on" role="img" aria-label="Bluetooth on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7.5 7.5 9 9-4.5 4V3.5l4.5 4-9 9"/></svg></span><div><b>Bluetooth</b><span>3 devices</span></div></div>
+                <div class="cc-row"><span class="cc-chip" role="img" aria-label="AirDrop contacts only"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5V7.8m0 0L7.4 12.4M12 7.8l4.6 4.6"/><path d="M5.5 4.5h13"/></svg></span><div><b>AirDrop</b><span>Contacts Only</span></div></div>
+              </div>
+              <div class="cc-tile cc-tile--wide">
+                <label class="cc-slider"><span class="cc-slider-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg></span><span class="cc-slider-label">Display</span><input type="range" min="0" max="100" value="72" aria-label="Display brightness"><span class="cc-slider-val">72%</span></label>
+                <label class="cc-slider"><span class="cc-slider-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5h3l4-3.4v11.8l-4-3.4H5Z"/><path d="M16 9a4.4 4.4 0 0 1 0 6"/></svg></span><span class="cc-slider-label">Sound</span><input type="range" min="0" max="100" value="45" aria-label="Sound volume"><span class="cc-slider-val">45%</span></label>
+              </div>
+              <div class="cc-tile">
+                <div class="cc-art"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 18V6l8-2v12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="7.5" cy="18" r="2.5" fill="currentColor" stroke="none"/><circle cx="15.5" cy="16" r="2.5" fill="currentColor" stroke="none"/></svg></div>
+                <b class="cc-t">Amber 2026</b><span class="cc-s">Mute Mode — Side A</span>
+                <div class="cc-ctrl"><button type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 5.5v13M7 12l7.5-6.5v13Z"/></svg></button><button type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5.5v13M15 5.5v13"/></svg></button><button type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 5.5v13M17 12 9.5 5.5v13Z"/></svg></button></div>
+              </div>
+              <div class="cc-tile cc-tile--cal">
+                <b>December</b><div class="cc-cal"><span class="cc-cal-d">S</span><span class="cc-cal-d">M</span><span class="cc-cal-d">T</span><span class="cc-cal-d">W</span><span class="cc-cal-d">T</span><span class="cc-cal-d">F</span><span class="cc-cal-d">S</span><div class="cc-cal-g" aria-hidden="true"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <span class="split-tag split-tag--l">Light</span>
+        <span class="split-tag split-tag--r">Dark</span>
+        <div class="split-line" aria-hidden="true"></div>
+        <button class="split-handle" type="button" role="slider" aria-label="Light and dark comparison"
+                aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 percent dark">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 8 6 12l3.5 4M14.5 8 18 12l-3.5 4"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <ul class="theme-facts reveal" role="list">
+      <li><b>Auto</b><span>Syncs with sunrise &amp; system preference</span></li>
+      <li><b>Contrast AA+</b><span>Verified at 4.8:1 and above</span></li>
+      <li><b>Per-app tint</b><span>Windows sample their backdrop</span></li>
+      <li><b>Zero flash</b><span>Theme resolves before first paint</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========================== ROADMAP + CTA ========================== -->
+<section class="section section--roadmap" id="roadmap" aria-labelledby="roadmap-title">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow">Roadmap</p>
+      <h2 class="h2" id="roadmap-title">Shipping in the open.</h2>
+      <p class="lead">Three milestones, one public branch. Here is exactly where Mori OS stands today.</p>
+    </header>
+
+    <ol class="timeline reveal" role="list">
+      <li class="step step--done">
+        <span class="step-node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m6.5 12.5 3.6 3.6L17.5 8"/></svg></span>
+        <p class="step-tag">Shipped · v0.4</p>
+        <h3 class="h3">Alpha Core</h3>
+        <p>Mikro kernel, Bloom compositor, display server and the first glass toolchain.</p>
+        <ul class="step-list"><li>Wayland-class compositor</li><li>Spring-driven shell</li><li>Encrypted volume manager</li></ul>
+      </li>
+      <li class="step step--now" aria-current="step">
+        <span class="step-node" aria-hidden="true"><svg class="logo" viewBox="0 0 100 100"><use href="#mori-bloom"/></svg></span>
+        <p class="step-tag">Current · v0.9</p>
+        <h3 class="h3">Public Beta</h3>
+        <p>Every surface you see on this page is running in the 0.9 image. Feedback shapes the release.</p>
+        <ul class="step-list"><li>Native app suite</li><li>Control Center &amp; Settings</li><li>x86_64 + ARM64 images</li></ul>
+      </li>
+      <li class="step step--next">
+        <span class="step-node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.5v11m0 0-4.2-4.2M12 17.5l4.2-4.2M5.5 20h13"/></svg></span>
+        <p class="step-tag">Planned · v1.0</p>
+        <h3 class="h3">Stable Release</h3>
+        <p>API freeze, long-term support channel, signed updates and a documented app SDK.</p>
+        <ul class="step-list"><li>SDK 1.0 + packaging</li><li>Accessibility audit</li><li>24-month LTS</li></ul>
+      </li>
+    </ol>
+
+    <!-- Download banner -->
+    <div class="banner glass reveal" id="download">
+      <div class="banner-main">
+        <span class="banner-mark"><svg class="logo logo--banner" viewBox="0 0 100 100" aria-label="Mori OS Bloom emblem"><use href="#mori-bloom"/></svg></span>
+        <div class="banner-copy">
+          <h2 class="h2 h2--sm">Ready to experience Mori OS?</h2>
+          <p class="banner-sub">Mori OS 0.9 (Beta) — free, open-source, and yours to break.</p>
+          <div class="arch" role="group" aria-label="Choose an architecture">
+            <button type="button" class="arch-btn is-active" data-arch="x86_64" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="5.5" width="13" height="13" rx="2.4"/><path d="M9.5 9.5h5v5h-5Z"/><path d="M9 2.8v2.7M15 2.8v2.7M9 18.5v2.7M15 18.5v2.7M2.8 9h2.7M2.8 15h2.7M18.5 9h2.7M18.5 15h2.7"/></svg>
+              x86_64
+            </button>
+            <button type="button" class="arch-btn" data-arch="arm64" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="15" rx="3"/><path d="M9 9.5h6M9 12.5h6M9 15.5h3.5"/></svg>
+              ARM64
+            </button>
+          </div>
+          <p class="banner-meta">
+            <span class="mono" data-file>MoriOS-0.9-Beta-x86_64.iso</span>
+            <span aria-hidden="true">·</span>
+            <span data-size>2.41 GB</span>
+            <span aria-hidden="true">·</span>
+            <span>SHA-256 <span class="mono" data-sha>9f2c…a41d</span></span>
+          </p>
+        </div>
+      </div>
+      <div class="banner-actions">
+        <a class="btn btn--primary btn--lg" href="#download" data-download>
+          <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11m0 0 4.4-4.4M12 14.5 7.6 10.1M4.5 17.4v1.3a1.8 1.8 0 0 0 1.8 1.8h11.4a1.8 1.8 0 0 0 1.8-1.8v-1.3"/></svg>
+          Download ISO
+        </a>
+        <a class="btn btn--ghost btn--lg" href="#docs">
+          <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 8.5 4 12l3.5 3.5M16.5 8.5 20 12l-3.5 3.5M13.6 5.5l-3.2 13"/></svg>
+          View Source
+        </a>
+        <p class="banner-fine">Beta images are unsigned. Back up first — <a href="#docs">read the install notes</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="footer" id="docs">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="#top">
+          <svg class="logo logo--foot" viewBox="0 0 100 100" aria-label="Mori OS"><use href="#mori-bloom"/></svg>
+          <span class="brand-name">Mori&nbsp;OS</span>
+        </a>
+        <p>A community-built, macOS-inspired desktop operating system. MIT-licensed, in active beta.</p>
+        <div class="footer-social">
+          <a href="#docs" aria-label="Source repository"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 20.5c-4.5 1.3-4.5-2.4-6.3-2.9m12.6 5.3v-3.6a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.7 4.7 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.3s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6.2 0C7.1 4 6.1 4.3 6.1 4.3a4.3 4.3 0 0 0-.1 3.3 4.7 4.7 0 0 0-1.3 3.3c0 4.6 2.8 5.6 5.5 5.9a3 3 0 0 0-.8 2.3v3.6"/></svg></a>
+          <a href="#docs" aria-label="Mailing list"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.6"/><path d="m4 7 8 6 8-6"/></svg></a>
+          <a href="#docs" aria-label="Issue tracker"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6v5"/><circle cx="12" cy="16" r=".9" fill="currentColor" stroke="none"/></svg></a>
+        </div>
+      </div>
+
+      <nav aria-label="Product"><h3>Product</h3><ul>
+        <li><a href="#features">Overview</a></li><li><a href="#design">Design</a></li>
+        <li><a href="#apps">Apps</a></li><li><a href="#roadmap">Roadmap</a></li></ul></nav>
+      <nav aria-label="Resources"><h3>Resources</h3><ul>
+        <li><a href="#docs">Documentation</a></li><li><a href="#docs">Install Guide</a></li>
+        <li><a href="#download">Release Notes</a></li><li><a href="#docs">Hardware List</a></li></ul></nav>
+      <nav aria-label="Community"><h3>Community</h3><ul>
+        <li><a href="#docs">Forums</a></li><li><a href="#docs">Discord</a></li>
+        <li><a href="#docs">Contributing</a></li><li><a href="#docs">Code of Conduct</a></li></ul></nav>
+      <nav aria-label="Development"><h3>Development</h3><ul>
+        <li><a href="#docs">Source Tree</a></li><li><a href="#docs">App SDK</a></li>
+        <li><a href="#docs">Report a Bug</a></li><li><a href="#docs">Status</a></li></ul></nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Mori OS Project. Open-Source Beta.</p>
+      <ul class="footer-legal">
+        <li><a href="#docs">Privacy</a></li><li><a href="#docs">Terms</a></li><li><a href="#top">Back to top ↑</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

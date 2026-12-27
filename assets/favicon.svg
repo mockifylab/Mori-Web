@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="Mori OS Bloom emblem">
+  <!-- PASTE EXACT MORI OS SVG PATHS HERE -->
+  <defs>
+    <linearGradient id="g" x1="16" y1="12" x2="84" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#B7DFCF"/><stop offset=".38" stop-color="#6FB39D"/>
+      <stop offset=".72" stop-color="#3F8878"/><stop offset="1" stop-color="#22604F"/>
+    </linearGradient>
+    <linearGradient id="s" x1="20" y1="16" x2="80" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#D6F0E6"/><stop offset="1" stop-color="#79BCA7"/>
+    </linearGradient>
+    <path id="bloom" d="M0.0 12.03A6.61 6.61 0 0 0 0.64 24.35L1.76 29.83A28.58 28.58 0 0 0 25.84 49.37A1.54 1.54 0 0 1 22.94 50.81L14.75 53.96A28.98 28.98 0 0 0 0.0 75.95A16.91 16.91 0 1 0 24.36 99.37A28.73 28.73 0 0 0 49.42 74.1A1.57 1.57 0 0 1 50.8 77.08L54.16 85.51A27.79 27.79 0 0 0 75.93 99.57A16.83 16.83 0 1 0 99.36 75.65L98.56 70.37A28.69 28.69 0 0 0 74.16 50.63A1.54 1.54 0 0 1 77.06 49.19L85.25 46.04A28.98 28.98 0 0 0 100.0 24.05A16.91 16.91 0 1 0 75.65 0.63A28.73 28.73 0 0 0 50.58 25.9A1.63 1.63 0 0 1 48.9 22.72L47.37 17.33A29.08 29.08 0 0 0 23.95 0.0A13.4 13.4 0 0 0 0.0 12.03Z"/>
+    <path id="bloom-inner" d="M0.0 12.03A6.61 6.61 0 0 0 0.64 24.35L1.76 29.83A28.58 28.58 0 0 0 25.84 49.37L22.94 50.81L14.75 53.96A28.98 28.98 0 0 0 0.0 75.95A16.91 16.91 0 1 0 24.36 99.37A28.73 28.73 0 0 0 49.42 74.1L50.8 77.08L54.16 85.51A27.79 27.79 0 0 0 75.93 99.57A16.83 16.83 0 1 0 99.36 75.65L98.56 70.37A28.69 28.69 0 0 0 74.16 50.63L77.06 49.19L85.25 46.04A28.98 28.98 0 0 0 100.0 24.05A16.91 16.91 0 1 0 75.65 0.63A28.73 28.73 0 0 0 50.58 25.9L48.9 22.72L47.37 17.33A29.08 29.08 0 0 0 23.95 0.0A13.4 13.4 0 0 0 0.0 12.03Z"/>
+  </defs>
+  <rect width="100" height="100" rx="24" fill="#0B0D12"/>
+  <g transform="translate(50 50) scale(.78) translate(-50 -50)">
+    <use href="#bloom" fill="url(#g)"/>
+    <use href="#bloom-inner" transform="rotate(45 50 50) translate(50 50) scale(.46) translate(-50 -50)" fill="url(#s)" opacity=".55"/>
+    <circle cx="50" cy="50" r="15.8" fill="#F4F1EA"/>
+  </g>
+</svg>
