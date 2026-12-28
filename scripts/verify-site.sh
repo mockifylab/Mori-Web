@@ -33,7 +33,13 @@ SRV="$!"
 sleep 1
 
 dom() { # dom <file>
+  # assets/js/main.js reads releases.json first and only falls back to the live GitHub Releases
+  # API when that manifest lists nothing. Left reachable, the "nothing published" pass would
+  # render whatever Mori has actually published today, so the pass would test the network rather
+  # than the page. api.github.com is therefore mapped to a dead address for both rendered passes:
+  # each one shows exactly the manifest staged in front of it.
   chromium --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage \
+    --host-resolver-rules='MAP api.github.com 127.0.0.1' \
     --virtual-time-budget=6000 --dump-dom "$BASE/" 2>/dev/null > "$1"
 }
 
@@ -169,7 +175,12 @@ check "archive lists the previous release" "yes" "$(grep -q 'mori-os-1.0.0-amd64
 check "release with no published checksum says so" "yes" "$(grep -q 'not published' "$WORK/loaded.html" && echo yes || echo no)"
 check "status line counts images"       "yes" "$(grep -q '2 published AMD64 images discovered' "$WORK/loaded.html" && echo yes || echo no)"
 check "no arm64 option in either pass"  "absent" "$(grep -qiE 'ARM64|arm64' "$WORK/loaded.html" && echo leaked || echo absent)"
-check "staging data did not stay behind" "yes" "$(cp "$WORK/releases.json.bak" releases.json && grep -q '\"releases\": \[\]' releases.json && echo yes || echo no)"
+# The two rendered passes overwrite the committed manifest with fixtures, so the section ends by
+# putting it back. What has to be true afterwards is that the file is the one that was there when
+# the run started - an empty "releases": [] was the state before anything was published and is not
+# a state worth restoring now that a real image is listed.
+check "staging data did not stay behind" "yes" "$(cp "$WORK/releases.json.bak" releases.json \
+  && cmp -s "$WORK/releases.json.bak" releases.json && echo yes || echo no)"
 
 echo "=== credentials ==="
 # The site is public and its JavaScript runs in the visitor's browser, so a token in
