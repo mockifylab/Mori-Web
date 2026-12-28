@@ -12,17 +12,19 @@ GitHub release says so first.
 ## What is in the repository
 
 ```
-index.html                      landing page, download banner, release archive, verify section
+index.html                      landing page, product sections, download banner, release archive
 assets/css/styles.css           all styling
 assets/js/main.js               interaction + release data binding
 assets/logo/*.svg               Mori Bloom identity assets (see the rule below)
 assets/favicon.svg, og.svg      site icons and social card
+assets/shots/*.webp             real captures of the 1.1 image, taken inside the shipped session
 releases.json                   generated AMD64 release manifest, committed so the page works
                                 without a client-side API dependency
-scripts/build-release-manifest.sh   regenerates releases.json from the GitHub Releases API
-scripts/test-build-release-manifest.sh  controls for the generator
-scripts/verify-site.sh              serves the tree and asserts the rendered download flow
-scripts/render-matrix.sh            renders light/dark at desktop/mobile and drives the theme toggle
+scripts/build-release-manifest.sh      regenerates releases.json from the GitHub Releases API
+scripts/test-build-release-manifest.sh controls for the generator
+scripts/verify-site.sh                 serves the tree and asserts the page, its assets and claims
+scripts/render-matrix.sh               renders both themes at four widths and drives the controls
+scripts/test-links.sh                  asks every external destination whether it answers
 ```
 
 No build step, no framework, no bundler: GitHub Pages serves these files as they are
@@ -68,22 +70,61 @@ scripts/test-build-release-manifest.sh                 # generator controls, no 
 `GH_TOKEN` is accepted for private mirrors only. It is never echoed, never written into
 `releases.json`, and never required.
 
+## Checks
+
+Four suites, all offline-capable except where noted. Run them before pushing.
+
+```sh
+bash scripts/verify-site.sh                 # 91 checks, serves a copy of the tree
+bash scripts/render-matrix.sh /tmp/render   # 53 checks, needs chromium
+bash scripts/test-build-release-manifest.sh # 38 checks, no network
+bash scripts/test-links.sh                  # 24 checks, needs network (pass "offline" to skip URLs)
+```
+
+`verify-site.sh` asserts, among other things:
+
+- The identity assets are byte-for-byte the committed ones and the bloom geometry still matches
+  the design baseline; the logo is referenced through `#mori-bloom`, never redrawn.
+- Every product image is a real capture that exists in `assets/shots/`, carries `alt`, `width` and
+  `height`, is lazy-loaded below the fold, and is **never offered at a size larger than its native
+  pixels**.
+- The rendered page states the facts: Mori OS 1.1, Debian 13 (trixie), `ID=mori`,
+  `VERSION_ID="1.1"`, AMD64 only. The stale claims — Beta, v0.4, Alpha Core, the old roadmap,
+  invented kernel names — are banned outright, as is any architecture string other than `x86_64`.
+- No `.iso` file name, release URL or checksum is hard-coded in the source; no credential-shaped
+  string appears anywhere; no link points at a host outside the allowlist.
+- Every `#anchor` resolves to an element, every class used in the markup is styled, and the
+  download flow renders correctly against both an empty manifest and a populated one.
+
+`render-matrix.sh` renders light and dark at 1440, 834 and 390 px, then measures the page inside
+iframes from 320 to 1280 px to prove there is no horizontal overflow at any width (headless Chromium
+refuses a window narrower than ~500 px). It clicks the theme toggle, the mobile drawer and the
+checksum action, reloads to confirm the theme choice persists, and fails on console errors, broken
+images or dead buttons. One probe deliberately makes `navigator.clipboard.writeText` hang forever,
+which is what an unanswered permission prompt looks like, to prove the copy button still answers.
+
+`test-links.sh` extracts every absolute `href` from `index.html` and requires a 200, then confirms
+through the GitHub API that each referenced repository exists, that the manifest's release tag is
+published, and that its AMD64 asset answers a byte-range request.
+
 ## Editing rules
 
-- The visual design is approved. Do not restyle, re-lay-out or "improve" it. New content reuses
-  the existing classes (`.vault`, `.vault-list`, `.card`, `.step-list`, `.mono`, `.pill`,
-  `.banner-fine`).
-- `scripts/verify-site.sh` and `scripts/render-matrix.sh` compare the stylesheet, the identity
-  assets, the bloom geometry, the scroll-reveal block and the class vocabulary against commit
-  `500ac84` — the site as approved — and not against `HEAD`. That is deliberate: against `HEAD`
-  the first commit that restyles the page also moves the reference, and the checks go quiet
-  instead of failing. Set `MORI_DESIGN_BASELINE` when the design itself has been changed on
-  purpose.
-- Product name is **Mori OS**. Tagline is **"Bloom into your world."** Base is **Debian 13**.
-  Architecture is **AMD64 / x86_64 ONLY**.
-- The intended product version is **1.0.1**, but a version may only appear once the build metadata
-  of a published ISO supports it. Verified build identifiers so far use the form
-  `20261226180943`, and the packaged versions read `1.0~git<date>` — not `1.0.1`.
+- The Mori Bloom artwork is fixed by rule above. Everything else on the page is editable, but the
+  palette, type scale and layout grid are the approved ones — new sections reuse the existing
+  classes rather than inventing a second visual language.
+- `scripts/verify-site.sh` pins the emblem geometry to commit `500ac84` — the site as approved —
+  and not to `HEAD`. That is deliberate: against `HEAD` the first commit that changes the emblem
+  also moves the reference, and the check goes quiet instead of failing. Set
+  `MORI_DESIGN_BASELINE` when the design itself has been changed on purpose.
+- Screenshots come from a real Mori OS session. No simulated desktop, no borrowed interface from
+  another operating system, no generated UI. Captions and `alt` text describe only what the capture
+  actually shows.
+- Product name is **Mori OS**. Tagline is **"Bloom into your world."** Base is **Debian 13
+  (trixie)**. Architecture is **AMD64 / x86_64 ONLY**.
+- The published version is **Mori OS 1.1 (Validation Preview)**: `PRETTY_NAME="Mori OS 1.1
+  (trixie)"`, `ID=mori`, `VERSION_ID="1.1"`. A version may only appear here once a published
+  release carries it; anything built but not shipped — the graphical updater in Settings, for
+  example — is labelled as still being completed rather than as a feature.
 - No placeholder links, local filesystem paths, or editor/workspace URLs.
 
 ## Provenance
