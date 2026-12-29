@@ -7,7 +7,7 @@
 # the repository destinations where an anonymous HTML request would be rate-limited.
 #
 # Usage: scripts/test-links.sh [offline]
-# Note: only document and API endpoints are requested; the image itself is fetched by range.
+# Note: only document and API endpoints are requested in full; the image itself is fetched by range.
 set -uo pipefail
 
 DIR="$(cd "$(dirname "$0")/.." && pwd)"
@@ -59,12 +59,43 @@ else
   done
   n="$(curl -sS -m 25 -o /dev/null -w '%{http_code}' "https://api.github.com/repos/Morii-OS/.github/contents/SUPPORT.md" 2>/dev/null || echo 000)"
   check "support policy exists" "200" "$n"
-  tag="$(python3 -c "import json;print(json.load(open('releases.json'))['releases'][0]['tag'])")"
+  # Each helper prints one derived value from the committed manifest.
+  read() { python3 -c "
+import json
+rs = json.load(open('releases.json'))['releases']
+$1" 2>/dev/null; }
+  tag="$(read "print(rs[0]['tag'])")"
   n="$(curl -sS -m 25 -o /dev/null -w '%{http_code}' "https://api.github.com/repos/Morii-OS/mori-os/releases/tags/$tag" 2>/dev/null || echo 000)"
   check "the manifest's release tag is published ($tag)" "200" "$n"
-  iso="$(python3 -c "import json;print(json.load(open('releases.json'))['releases'][0]['file'])")"
-  n="$(curl -sS -m 30 -L -o /dev/null -w '%{http_code}' -r 0-0 "https://github.com/Morii-OS/mori-os/releases/download/$tag/$iso" 2>/dev/null || echo 000)"
-  check "the image asset is downloadable" "206" "$n"
+
+  # The newest release may be an update with no image; the image probe then follows
+  # the newest release that actually carries one.
+  iso="$(read "print(next((r['file'] for r in rs if r.get('file') and 'amd64' in r['file']), ''))")"
+  itag="$(read "print(next((r['tag'] for r in rs if r.get('file') and 'amd64' in r['file']), ''))")"
+  if [ -n "$iso" ]; then
+    n="$(curl -sS -m 30 -L -o /dev/null -w '%{http_code}' -r 0-0 "https://github.com/Morii-OS/mori-os/releases/download/$itag/$iso" 2>/dev/null || echo 000)"
+    check "the image asset is downloadable" "206" "$n"
+  else
+    check "the image asset is downloadable" "skipped" "skipped"
+  fi
+
+  # An update release is delivered as packages plus this file, so the page's checksum
+  # link has to resolve even though there is nothing to download as an image.
+  sums="$(read "
+r = next((x for x in rs if (x.get('checksums') or {}).get('name')), None)
+print((r['checksums']['name'] + '|' + r['tag']) if r else '')")"
+  if [ -n "$sums" ]; then
+    sname="${sums%%|*}"; stag="${sums##*|}"
+    n="$(curl -sS -m 30 -L -o /dev/null -w '%{http_code}' "https://github.com/Morii-OS/mori-os/releases/download/$stag/$sname" 2>/dev/null || echo 000)"
+    check "the checksum asset is downloadable ($sname)" "200" "$n"
+    # The file opens with comment lines naming the archive and key, so the digest
+    # lines are searched for rather than read off the top.
+    body="$(curl -sS -m 30 -L "https://github.com/Morii-OS/mori-os/releases/download/$stag/$sname" 2>/dev/null | head -c 4000)"
+    check "the checksum file holds sha256 digests" "yes" \
+      "$(printf '%s\n' "$body" | grep -qE '^[0-9a-f]{64}[[:space:]]' && echo yes || echo no)"
+  else
+    check "the checksum asset is downloadable" "skipped" "skipped"
+  fi
 fi
 
 echo

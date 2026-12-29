@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mori OS 1.1 — Bloom into your world.</title>
-<meta name="description" content="Mori OS is an open-source desktop operating system for 64-bit x86 machines, built on Debian 13 with its own shell, toolkit, applications and signed software archive. Download the 1.1 validation preview.">
+<title>Mori OS 1.3 — Bloom into your world.</title>
+<meta name="description" content="Mori OS is an open-source desktop operating system for 64-bit x86 machines, built on Debian 13 with its own shell, toolkit, applications and signed software archive. Mori OS 1.3.0 is published: a refined menu bar, independent dock sizes, and a Software Update page that describes the release.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F6F4EF">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Mori OS 1.1 — Bloom into your world.">
-<meta property="og:description" content="An open-source desktop for 64-bit x86 machines on a Debian 13 foundation, with its own signed update archive. Currently a validation preview.">
+<meta property="og:title" content="Mori OS 1.3 — Bloom into your world.">
+<meta property="og:description" content="An open-source desktop for 64-bit x86 machines on a Debian 13 foundation, with its own signed update archive. Mori OS 1.3.0 arrives through Software Update.">
 <meta property="og:image" content="assets/og.svg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="assets/shots/desktop.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/shots/desktop-130.webp" fetchpriority="high">
 
 <link rel="stylesheet" href="assets/css/styles.css">
 <script>
@@ -85,21 +85,27 @@
   <span class="ambient-grain"></span>
 </div>
 
-<!-- ============================ NAVBAR ============================ -->
+<!-- ============================ NAVBAR ============================
+     A floating liquid-glass pill: the bar itself is transparent, the card
+     inside it carries the blur, the hairline and the shadow, so the page
+     scrolls beneath a surface that stays its own shape. The same card is
+     used at every width; below 860px the links move into the drawer.
+     ================================================================= -->
 <header class="site-nav" id="top">
-  <nav class="nav-inner container" aria-label="Primary">
+  <nav class="nav-shell container" aria-label="Primary">
     <a class="brand" href="#top">
       <svg class="logo logo--nav" viewBox="0 0 100 100" role="img" aria-label="Mori OS Bloom emblem"><use href="#mori-bloom"/></svg>
       <span class="brand-name">Mori&nbsp;OS</span>
-      <span class="pill pill--soft">1.1 Preview</span>
+      <span class="pill pill--soft" data-brand-version>1.3</span>
     </a>
 
     <ul class="nav-links">
+      <li><a href="#release">Release</a></li>
+      <li><a href="#showcase">Features</a></li>
       <li><a href="#desktop">Desktop</a></li>
-      <li><a href="#apps">Applications</a></li>
+      <li><a href="#apps">Apps</a></li>
       <li><a href="#updates">Updates</a></li>
       <li><a href="#design">Design</a></li>
-      <li><a href="#install">Install</a></li>
     </ul>
 
     <div class="nav-actions">
@@ -113,7 +119,7 @@
         <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.7 8.7 0 1 0 10.7 10.7Z"/></svg>
       </button>
 
-      <a class="btn btn--primary btn--sm" href="#download">Download</a>
+      <a class="btn btn--primary btn--sm nav-cta" href="#release">Get Mori OS</a>
 
       <button class="icon-btn menu-toggle" type="button" aria-controls="mobile-drawer"
               aria-expanded="false" aria-label="Open navigation menu">
@@ -122,20 +128,23 @@
     </div>
   </nav>
 
-  <!-- Mobile drawer -->
+  <!-- Mobile drawer: the same glass, opened downwards. The open/close state is the
+       hidden attribute, which JavaScript sets synchronously; the motion is CSS. -->
   <div class="drawer" id="mobile-drawer" hidden>
     <div class="drawer-panel panel" role="dialog" aria-modal="true" aria-label="Navigation">
       <ul class="drawer-links">
-        <li><a href="#desktop">Desktop</a></li>
+        <li><a href="#release">Latest release</a></li>
+        <li><a href="#showcase">What is new</a></li>
+        <li><a href="#desktop">Desktop and shell</a></li>
         <li><a href="#apps">Applications</a></li>
         <li><a href="#updates">Updates</a></li>
         <li><a href="#design">Design</a></li>
         <li><a href="#install">Install guide</a></li>
         <li><a href="#status">Project status</a></li>
-        <li><a href="https://github.com/Morii-OS/mori-os/releases">Releases</a></li>
+        <li><a href="https://github.com/Morii-OS/mori-os/releases">Releases on GitHub</a></li>
       </ul>
       <div class="drawer-foot">
-        <a class="btn btn--primary" href="#download">Download Mori OS 1.1</a>
+        <a class="btn btn--primary" href="#release">Get Mori OS 1.3</a>
         <button class="btn btn--ghost" type="button" data-theme-toggle aria-label="Switch colour theme">
           <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
           <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.7 8.7 0 1 0 10.7 10.7Z"/></svg>
@@ -154,7 +163,7 @@
 
     <p class="hero-badge panel">
       <span class="dot-live" aria-hidden="true"></span>
-      Mori OS 1.1 · Validation Preview · AMD64
+      Mori OS 1.3.0 is published · AMD64
     </p>
 
     <h1 class="hero-title" id="hero-title">
@@ -165,38 +174,344 @@
     <p class="hero-sub">
       An open-source desktop for 64-bit x86 machines. Mori takes Debian&nbsp;13 as its
       base and adds its own shell, toolkit, applications, identity and <strong>signed
-      software archive</strong> — so the image you install once keeps receiving package
-      updates instead of asking you to burn a new one.
+      software archive</strong> — so the system you install once keeps improving in place.
+      Mori OS&nbsp;1.3.0 arrived that way: a menu bar measured as one system, a dock whose
+      icons and background are two separate settings, and an update page that says what a
+      release contains before it asks you to install anything.
     </p>
 
     <div class="hero-cta">
-      <a class="btn btn--primary btn--lg" href="#download">
+      <a class="btn btn--primary btn--lg" href="#release">
         <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11m0 0 4.4-4.4M12 14.5 7.6 10.1M4.5 17.4v1.3a1.8 1.8 0 0 0 1.8 1.8h11.4a1.8 1.8 0 0 0 1.8-1.8v-1.3"/></svg>
-        Download Mori OS 1.1
+        Get Mori OS 1.3
       </a>
-      <a class="btn btn--ghost btn--lg" href="#desktop">See the desktop</a>
+      <a class="btn btn--ghost btn--lg" href="#showcase">See what changed</a>
     </div>
 
     <dl class="facts">
+      <div class="fact"><dt>Current release</dt><dd data-latest-name>Mori OS 1.3.0</dd></div>
       <div class="fact"><dt>Base</dt><dd>Debian 13 “trixie”</dd></div>
       <div class="fact"><dt>Architecture</dt><dd>AMD64 only</dd></div>
-      <div class="fact"><dt>Kernel</dt><dd>6.12.122+deb13-amd64</dd></div>
       <div class="fact"><dt>Identity</dt><dd><span class="mono">ID=mori</span></dd></div>
     </dl>
 
-    <!-- Real capture: the Mori OS 1.1 desktop, 1920x1080 inside the validation image. -->
+    <!-- Real capture: the Mori OS 1.3.0 desktop, 1920x1080 inside a running session. -->
     <figure class="hero-shot reveal">
       <div class="shot-frame shot-frame--wide">
         <picture>
-          <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/desktop-sm.webp">
-          <img src="assets/shots/desktop.webp" width="1600" height="900" alt="The Mori OS 1.1 desktop: a menu bar across the top, a centred dock along the bottom, and the default wallpaper, an aerial view of turquoise water meeting a sandy shore, captured at 1920 by 1080." fetchpriority="high">
+          <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/desktop-130-sm.webp">
+          <img src="assets/shots/desktop-130.webp" width="1600" height="900" alt="The Mori OS 1.3.0 desktop: the menu bar across the top carrying the Mori Bloom and the focused application's titles, a translucent dock centred along the bottom, and the default wallpaper of turquoise water meeting a sandy shore." fetchpriority="high">
         </picture>
       </div>
       <figcaption>
-        Mori OS 1.1 validation image, captured at 1920&#215;1080 inside the shipped session.
-        Light theme, default wallpaper, dock at the bottom.
+        Mori OS 1.3.0, captured at 1920&#215;1080 inside the running session after an in-place
+        upgrade from 1.2.0. Light theme, default wallpaper, dock at icons 54 and container 86.
       </figcaption>
     </figure>
+  </div>
+</section>
+
+<!-- ========================= LATEST RELEASE =========================
+     The release itself: what is in it, when it was published, and how a running
+     system gets it. Version, date, prerelease state and the three destinations are
+     filled from releases.json (the published GitHub Releases) by assets/js/main.js;
+     the sentences are the release's own, taken from the signed archive index.
+     ================================================================= -->
+<section class="section section--release" id="release" aria-labelledby="release-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow"><span class="eyebrow-num">01</span> Latest release</p>
+      <h2 class="h2 h2--display" id="release-title" data-latest-name>Mori OS 1.3.0</h2>
+      <p class="lead">
+        Mori&nbsp;1.3 sets the size of the dock's icons apart from the size of its background,
+        describes a release on the Software Update page before it asks anybody to install it, and
+        shows the Mori Bloom on the About page. It is an update, not a reinstall: a system on 1.2.0
+        takes it from Mori's signed archive and comes back up as 1.3.0 with its own configuration
+        still in place.
+      </p>
+    </header>
+
+    <div class="release-card panel reveal">
+      <div class="release-head">
+        <span class="release-mark" aria-hidden="true">
+          <svg class="logo logo--release" viewBox="0 0 100 100"><use href="#mori-bloom"/></svg>
+        </span>
+        <div class="release-id">
+          <p class="release-kicker">Published to Mori's signed archive</p>
+          <h3 class="h3 release-name" data-latest-name>Mori OS 1.3.0</h3>
+          <div class="arch">
+            <span class="arch-chip">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="5.5" width="13" height="13" rx="2.4"/><path d="M9.5 9.5h5v5h-5Z"/><path d="M9 2.8v2.7M15 2.8v2.7M9 18.5v2.7M15 18.5v2.7M2.8 9h2.7M2.8 15h2.7M18.5 9h2.7M18.5 15h2.7"/></svg>
+              AMD64 · x86_64
+            </span>
+            <span class="pill pill--soft" data-latest-prerelease>Pre-release</span>
+            <span class="pill" data-latest-channel>nightly channel</span>
+          </div>
+          <p class="release-meta">
+            <span>Published <time data-latest-date>29 December 2026</time></span>
+            <span aria-hidden="true">·</span>
+            <span>Index <span class="mono">Mori-Version: 1.3.0</span></span>
+            <span aria-hidden="true">·</span>
+            <span>Signed by <span class="mono" data-latest-signer>7C0B8F5F…384F</span></span>
+          </p>
+        </div>
+        <div class="release-actions">
+          <a class="btn btn--primary" href="https://github.com/Morii-OS/mori-os/releases/tag/morios-1.3.0" data-latest-notes>Release notes</a>
+          <a class="btn btn--ghost" href="https://github.com/Morii-OS/mori-os/releases" data-release-page>View the release on GitHub</a>
+          <a class="btn btn--ghost" href="https://github.com/Morii-OS/mori-os/releases/download/morios-1.3.0/morios-1.3.0-SHA256SUMS.txt" data-checksums>SHA-256 checksums</a>
+          <a class="btn btn--ghost" href="https://github.com/Morii-OS/mori-os/blob/main/docs/RELEASE-NOTES-1.3.0.md" data-release-doc>The full written record</a>
+        </div>
+      </div>
+
+      <div class="release-cols">
+        <div class="release-col reveal">
+          <p class="col-tag col-tag--new">New features</p>
+          <ul class="rel-list">
+            <li>Settings &gt; Dock has two controls now: Icon size and Background size, each stored on its own and each previewed live as it moves.</li>
+            <li>Changing the icons leaves the dock's thickness, its corner radius, its padding and the strip of screen it reserves where they were, and the other way round.</li>
+            <li>The Software Update page reads a release's own name, introduction, new features, improvements and bug fixes out of the signed index the packages arrived in.</li>
+            <li>A release longer than four lines of description folds behind Show more, so the page stays a decision rather than turning into a changelog.</li>
+            <li>Security fixes are listed from the archive's flag on the packages pending on this machine, and the download size is the total the index weighed them at.</li>
+            <li>The menu bar carries the Mori Bloom — the emblem the boot splash already shows — and its measurements come from one header instead of being written in wherever they were used.</li>
+          </ul>
+        </div>
+        <div class="release-col reveal">
+          <p class="col-tag col-tag--better">Improvements</p>
+          <ul class="rel-list">
+            <li>The dock keeps its place on the screen when an icon grows, because the room it reserves comes from the background rather than from the icons.</li>
+            <li>Settings panes take their surface colours from one named set instead of a value written out on each page.</li>
+            <li>The Settings About page leads with the Mori Bloom artwork the boot splash uses, at its full colour and on its own square.</li>
+            <li>The bar's height, icon size, type size, spacing and plate states are named constants, so a change to the bar is one edit and one test rather than a hunt.</li>
+            <li>The release's own name, date, notes link and prose are stamped into the archive index before it is signed, so what the updater shows is signed with the packages.</li>
+            <li>The packaging pipeline can build a named source branch, which is how a release is built from exactly the tree that was reviewed.</li>
+          </ul>
+        </div>
+        <div class="release-col reveal">
+          <p class="col-tag col-tag--fixed">Fixes</p>
+          <ul class="rel-list">
+            <li>The About page no longer titled itself Cutefish on the one screen that answers what this computer is running.</li>
+            <li>The install gate no longer asks for a keyring it has not put in place yet, so a build with no archive to read still gets as far as the check that needs one.</li>
+            <li>The manifest generator no longer reads a branch name out of a field that can be empty; the source to build is passed explicitly.</li>
+          </ul>
+          <p class="fine">
+            The three lists above are the release's own description, word for word, with the
+            measured additions that belong to the bar and the pipeline. Nothing here is a plan.
+          </p>
+        </div>
+      </div>
+
+      <div class="release-how">
+        <div class="release-how-copy">
+          <h3 class="h3">How a Mori system gets 1.3.0</h3>
+          <p>
+            Through Software Update, over Mori's signed archive. The index is verified against the
+            Mori keyring before any package is touched, and every run writes a history record
+            naming the signing key.
+          </p>
+          <p class="release-sums">
+            <span class="mono" data-checksum-name>morios-1.3.0-SHA256SUMS.txt</span>
+            <span aria-hidden="true">·</span>
+            <span data-checksum-size>21.7 KB</span>
+            <span aria-hidden="true">·</span>
+            <span>SHA-256 <span class="mono" data-checksum-sha>7c7849b248715390f690279284016c6c60bce87a29984f26c4f3cf1b4f09ca3a</span></span>
+          </p>
+        </div>
+        <ol class="steps">
+          <li><span class="step-n" aria-hidden="true">1</span><span>Connect to a network and open <strong>Settings → Software Update</strong>, or run the updater from a terminal.</span></li>
+          <li><span class="step-n" aria-hidden="true">2</span><span><span class="mono">sudo mori-update check</span> fetches the signed index and reports what it offers.</span></li>
+          <li><span class="step-n" aria-hidden="true">3</span><span><span class="mono">sudo mori-update run</span> applies it. The version in <span class="mono">/etc/os-release</span> becomes 1.3.0 on the next read.</span></li>
+        </ol>
+        <p class="fine release-fine">
+          Installing from scratch still starts from the published AMD64 image listed under
+          <a href="#download">Install base</a>; that image is 1.1, and it updates to 1.3.0 over the
+          archive. Mori publishes no other architecture.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== WHAT 1.3.0 LOOKS LIKE ======================
+     Every image below is a real capture from a running Mori OS 1.3.0 session —
+     the same machine that was upgraded from 1.2.0 over HTTPS. Nothing here is a
+     mock-up, a rendering, or an image from another operating system.
+     ================================================================= -->
+<section class="section" id="showcase" aria-labelledby="showcase-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow"><span class="eyebrow-num">02</span> What 1.3.0 looks like</p>
+      <h2 class="h2" id="showcase-title">Photographed on the machine that received the update.</h2>
+      <p class="lead">
+        One 1920&#215;1080 session, captured from the framebuffer after it upgraded itself from 1.2.0
+        through the signed archive. The crops below are the actual pixels of that session — the bar
+        at its real 32&nbsp;px, the dock at six different settings, and the three Settings pages this
+        release changed.
+      </p>
+    </header>
+
+    <article class="feature reveal">
+      <div class="feature-copy">
+        <h3 class="h3">A menu bar that is one system of numbers</h3>
+        <p>
+          The bar's measurements used to be written in wherever they were used. They are now a single
+          set of named values the whole shell reads: 32&nbsp;px tall, 16&nbsp;px icons, 10&nbsp;pt
+          type, and one spacing rhythm through it. The Mori Bloom sits at the left end as the
+          product's own mark, and the titles beside it follow whichever window has focus.
+        </p>
+        <ul class="kv kv--tight">
+          <li><span>Height</span><span>32 px, at every screen width the bar spans</span></li>
+          <li><span>Icons</span><span>16 px; the battery glyph holds 22 px so it cannot crowd the clock</span></li>
+          <li><span>Type</span><span>10 pt at 4/3 pixels per point, weights 400 / 500 / 600</span></li>
+          <li><span>Plates</span><span>none, hovered, active — only the open item is lit fully</span></li>
+        </ul>
+      </div>
+      <figure class="feature-shot feature-shot--wide">
+        <div class="shot-frame">
+          <picture>
+            <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/bar-130-sm.webp">
+            <img src="assets/shots/bar-130.webp" width="1600" height="100" loading="lazy" decoding="async" alt="The Mori OS 1.3.0 menu bar across the full width of the screen: the Bloom emblem and the focused application's titles at the left, and the battery, Control Center and clock items at the right.">
+          </picture>
+        </div>
+        <figcaption>The whole bar, from the capture. Left: the Bloom, then the focused app's menus. Right: status, Control Center, clock.</figcaption>
+      </figure>
+      <div class="feature-pair feature-pair--wide">
+        <figure class="feature-shot">
+          <div class="shot-frame shot-frame--detail">
+            <picture>
+              <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/bar-left-130-sm.webp">
+              <img src="assets/shots/bar-left-130.webp" width="1240" height="68" loading="lazy" decoding="async" alt="Detail of the left end of the Mori OS menu bar: the four-petal Mori Bloom emblem, a small application icon, then the words Desktop, File, Edit and View.">
+            </picture>
+          </div>
+          <figcaption>The left end of the bar: the Bloom, the application icon, then the focused window's menus.</figcaption>
+        </figure>
+        <figure class="feature-shot">
+          <div class="shot-frame shot-frame--detail">
+            <picture>
+              <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/bar-right-130-sm.webp">
+              <img src="assets/shots/bar-right-130.webp" width="800" height="68" loading="lazy" decoding="async" alt="Detail of the right end of the Mori OS menu bar: a battery glyph, the Control Center glyph, and the date and time reading Tue Dec 29, 5:38 PM.">
+            </picture>
+          </div>
+          <figcaption>The right end of the bar: battery, Control Center, and the clock.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="feature reveal">
+      <div class="feature-copy">
+        <h3 class="h3">Two dock settings, and they stay separate</h3>
+        <p>
+          Icon size and background size are now independent. Growing the icons does not thicken the
+          panel, its corner radius, its padding or the strip of screen it reserves; growing the panel
+          does not touch the icons. Each one is stored on its own and previewed live as you drag it,
+          and both survive a shell restart and a reboot.
+        </p>
+        <p class="fine">
+          Six states, one session, the same crop in every frame. The values are the ones the shell
+          wrote to <span class="mono">~/.config/cutefish/shell.conf</span>.
+        </p>
+      </div>
+      <ul class="shot-grid">
+        <li class="shot-grid-item reveal">
+          <div class="shot-frame shot-frame--strip">
+            <picture>
+              <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/dock-default-130-sm.webp">
+              <img src="assets/shots/dock-default-130.webp" width="1600" height="242" loading="lazy" decoding="async" alt="The Mori OS dock at its default settings: a translucent rounded panel centred at the bottom of the screen holding eleven application icons and a trash can behind a divider.">
+            </picture>
+          </div>
+          <p class="shot-cap"><b>Default</b><span class="mono">icons 54 · container 86</span></p>
+        </li>
+        <li class="shot-grid-item reveal">
+          <div class="shot-frame shot-frame--strip">
+            <picture>
+              <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/dock-icons-min-130-sm.webp">
+              <img src="assets/shots/dock-icons-min-130.webp" width="1600" height="242" loading="lazy" decoding="async" alt="The Mori OS dock with its icon size at the smallest setting: the same panel width, with much smaller icons inside it.">
+            </picture>
+          </div>
+          <p class="shot-cap"><b>Icons, minimum</b><span class="mono">32 · container unchanged</span></p>
+        </li>
+        <li class="shot-grid-item reveal">
+          <div class="shot-frame shot-frame--strip">
+            <picture>
+              <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/dock-icons-max-130-sm.webp">
+              <img src="assets/shots/dock-icons-max-130.webp" width="1600" height="242" loading="lazy" decoding="async" alt="The Mori OS dock with its icon size at the largest setting: large icons filling the panel from edge to edge.">
+            </picture>
+          </div>
+          <p class="shot-cap"><b>Icons, maximum</b><span class="mono">128 · drawn at 142</span></p>
+        </li>
+        <li class="shot-grid-item reveal">
+          <div class="shot-frame shot-frame--strip">
+            <picture>
+              <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/dock-bg-min-130-sm.webp">
+              <img src="assets/shots/dock-bg-min-130.webp" width="1600" height="242" loading="lazy" decoding="async" alt="The Mori OS dock with its background size at the smallest setting: the icons unchanged, the translucent panel around them tightened.">
+            </picture>
+          </div>
+          <p class="shot-cap"><b>Background, minimum</b><span class="mono">48 · icons unchanged</span></p>
+        </li>
+        <li class="shot-grid-item reveal">
+          <div class="shot-frame shot-frame--strip">
+            <picture>
+              <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/dock-bg-max-130-sm.webp">
+              <img src="assets/shots/dock-bg-max-130.webp" width="1600" height="242" loading="lazy" decoding="async" alt="The Mori OS dock with its background size at the largest setting: the same icons, now sitting in a much taller and wider translucent panel.">
+            </picture>
+          </div>
+          <p class="shot-cap"><b>Background, maximum</b><span class="mono">240 · icons unchanged</span></p>
+        </li>
+        <li class="shot-grid-item reveal">
+          <div class="shot-frame shot-frame--strip">
+            <picture>
+              <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/dock-both-130-sm.webp">
+              <img src="assets/shots/dock-both-130.webp" width="1600" height="242" loading="lazy" decoding="async" alt="The Mori OS dock with both settings changed at once: small icons inside a large translucent panel, the combination left on screen after a reboot.">
+            </picture>
+          </div>
+          <p class="shot-cap"><b>Both changed</b><span class="mono">40 · 200, kept after reboot</span></p>
+        </li>
+      </ul>
+    </article>
+
+    <article class="feature reveal">
+      <div class="feature-copy">
+        <h3 class="h3">Settings that say Mori, and measure the dock in two numbers</h3>
+        <p>
+          The About page leads with the Mori Bloom at full colour and names the system as Mori OS with
+          the version the archive actually published. Dock &amp; Desktop carries the two size controls
+          that this release separated. Software Update describes the release it is offering — its name,
+          its introduction, its features, improvements and fixes — before it asks for a decision.
+        </p>
+        <p class="fine">
+          Captured from the running session, opened with the shipped application's own page switch
+          (<span class="mono">cutefish-settings -m about|dock|softwareupdate</span>).
+        </p>
+      </div>
+      <div class="settings-grid">
+        <figure class="feature-shot reveal">
+          <div class="shot-frame">
+            <picture>
+              <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/about-130-sm.webp">
+              <img src="assets/shots/about-130.webp" width="975" height="628" loading="lazy" decoding="async" alt="The Mori OS Settings About page: the Mori Bloom emblem above the words Mori OS, then rows reading Device name mori-vm, System version Mori OS 1.3.0 (trixie), System type x86_64 and Kernel version 6.12.122+deb13-amd64.">
+            </picture>
+          </div>
+          <figcaption>About — the Bloom, and <span class="mono">Mori OS 1.3.0 (trixie)</span> as the system version.</figcaption>
+        </figure>
+        <figure class="feature-shot reveal">
+          <div class="shot-frame">
+            <picture>
+              <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/dock-page-130-sm.webp">
+              <img src="assets/shots/dock-page-130.webp" width="975" height="628" loading="lazy" decoding="async" alt="The Mori OS Dock and Desktop settings page: position cards for Left, Bottom and Right, then separate Icon size and Background size sliders, followed by Magnification, Glass effect and Style.">
+            </picture>
+          </div>
+          <figcaption>Dock &amp; Desktop — Icon size and Background size are two rows, not one.</figcaption>
+        </figure>
+        <figure class="feature-shot reveal">
+          <div class="shot-frame">
+            <picture>
+              <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/update-page-130-sm.webp">
+              <img src="assets/shots/update-page-130.webp" width="975" height="628" loading="lazy" decoding="async" alt="The Mori OS Software Update page settled on The system is up to date with a Check Now button, and below it a Release card titled Mori OS 1.3.0 listing New features, Improvements and Bug fixes from the signed index.">
+            </picture>
+          </div>
+          <figcaption>Software Update — the release described by the signed index, then the fold.</figcaption>
+        </figure>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -204,7 +519,7 @@
 <section class="section" id="about" aria-labelledby="about-title">
   <div class="container">
     <header class="section-head">
-      <p class="eyebrow"><span class="eyebrow-num">01</span> What Mori OS is</p>
+      <p class="eyebrow"><span class="eyebrow-num">03</span> What Mori OS is</p>
       <h2 class="h2" id="about-title">Its own product, on a foundation that already works.</h2>
       <p class="lead">
         Mori is not a rebranded distribution. It maintains its own compositor and shell,
@@ -222,6 +537,9 @@
         <p>
           The strings below were typed into the Terminal inside the shipped 1.1 image, not
           written for this page. Everything the site claims about versions comes from them.
+          After that same system took the 1.3.0 update through the archive,
+          <span class="mono">/etc/os-release</span> read <span class="mono">1.3.0</span> — the
+          About page in the showcase above is that machine.
         </p>
         <pre class="code" aria-label="os-release contents from the shipped image"><code>PRETTY_NAME="Mori OS 1.1 (trixie)"
 NAME="Mori OS"
@@ -273,7 +591,7 @@ $ uname -r
 <section class="section" id="desktop" aria-labelledby="desktop-title">
   <div class="container">
     <header class="section-head">
-      <p class="eyebrow"><span class="eyebrow-num">02</span> The shell</p>
+      <p class="eyebrow"><span class="eyebrow-num">04</span> The shell</p>
       <h2 class="h2" id="desktop-title">A shell that stays out of the way.</h2>
       <p class="lead">
         A single menu bar, one dock, and a Control Center that holds the switches people
@@ -361,7 +679,7 @@ $ uname -r
 <section class="section" id="apps" aria-labelledby="apps-title">
   <div class="container">
     <header class="section-head">
-      <p class="eyebrow"><span class="eyebrow-num">03</span> Applications</p>
+      <p class="eyebrow"><span class="eyebrow-num">05</span> Applications</p>
       <h2 class="h2" id="apps-title">Everyday tools, built on the same toolkit.</h2>
       <p class="lead">
         Files, Terminal and Settings are Mori's own applications, sharing the toolkit, the
@@ -457,7 +775,7 @@ $ uname -r
 <section class="section section--tint" id="updates" aria-labelledby="updates-title">
   <div class="container">
     <header class="section-head">
-      <p class="eyebrow"><span class="eyebrow-num">04</span> Updates</p>
+      <p class="eyebrow"><span class="eyebrow-num">06</span> Updates</p>
       <h2 class="h2 h2--display" id="updates-title">Install once. Receive future package updates without reinstalling the image.</h2>
       <p class="lead">
         Mori publishes a signed APT archive of its own. Once the image is installed, ordinary
@@ -551,13 +869,13 @@ Signed-By: /usr/share/keyrings/mori-os-archive-keyring.gpg</code></pre>
     </div>
 
     <div class="note note--warn reveal">
-      <h3 class="h3">Still being completed</h3>
+      <h3 class="h3">Which part is where</h3>
       <p>
         The graphical update page in Settings is written against
-        <span class="mono">org.mori.Services.SoftwareUpdate</span>, and the D-Bus service answers on
-        the installed system — but that Settings build is <strong>not in the current image</strong>.
-        The Settings binary shipped today still talks to PackageKit. Until it is replaced, use the
-        command line:
+        <span class="mono">org.mori.Services.SoftwareUpdate</span> and describes the release it is
+        offering. That page is in the <strong>1.3.0 archive</strong> — the screenshot at the top of
+        this page is it — and it is <strong>not in the 1.1 image</strong>, whose Settings binary still
+        talks to PackageKit. A machine on the un-updated image therefore uses the command line:
       </p>
       <pre class="code" aria-label="Updater commands that work in the shipped image"><code>sudo mori-update check     # fetch and verify the signed index
 sudo mori-update run       # apply what the archive offers
@@ -570,7 +888,7 @@ mori-update status         # what the last run found</code></pre>
 <section class="section" id="design" aria-labelledby="design-title">
   <div class="container">
     <header class="section-head">
-      <p class="eyebrow"><span class="eyebrow-num">05</span> Design</p>
+      <p class="eyebrow"><span class="eyebrow-num">07</span> Design</p>
       <h2 class="h2" id="design-title">Warm, quiet, and the same colours as the desktop.</h2>
       <p class="lead">
         The palette on this page is taken from the toolkit's own theme file, so the site and the
@@ -654,7 +972,7 @@ mori-update status         # what the last run found</code></pre>
 <section class="section section--tint" id="install" aria-labelledby="install-title">
   <div class="container">
     <header class="section-head">
-      <p class="eyebrow"><span class="eyebrow-num">06</span> Installation</p>
+      <p class="eyebrow"><span class="eyebrow-num">08</span> Installation</p>
       <h2 class="h2" id="install-title">From download to first update.</h2>
       <p class="lead">
         Seven steps, each with the command you actually type. Read the warning about disks before
@@ -754,11 +1072,14 @@ mori-update history</code></pre>
   <div class="container">
 
     <header class="section-head">
-      <p class="eyebrow"><span class="eyebrow-num">07</span> Current release</p>
+      <p class="eyebrow"><span class="eyebrow-num">09</span> Install base</p>
       <h2 class="h2" id="download-title">Mori OS 1.1</h2>
       <p class="lead">
-        The validation preview image, published as a pre-release. Everything in this section is read
-        from Mori's published releases at page load; the page never invents a file name, a size or a checksum.
+        This is the newest AMD64 image Mori publishes — a validation preview, written to a disk or a
+        USB stick to install the system. It is not the latest version of Mori: an installed machine
+        updates itself to <span data-latest-name>Mori OS 1.3.0</span> through the signed archive, from
+        <a href="#release">the release above</a>. Everything below is read from Mori's published
+        releases at page load; the page never invents a file name, a size or a checksum.
       </p>
     </header>
 
@@ -814,7 +1135,8 @@ mori-update history</code></pre>
           <span class="pill">Offline check</span>
         </div>
         <p>Run this in the folder you saved the file to. The expected digest is the one printed above;
-        Mori also publishes a checksum file beside each image so the comparison can be automated.</p>
+        Mori also publishes a checksum file beside each release — including the releases that ship as an
+        update rather than an image — so the comparison can be automated.</p>
         <pre class="code"><code>sha256sum <span data-iso-name>&lt;downloaded image&gt;</span></code></pre>
         <p class="fine">
           A mismatch means the download is not the published build — do not install it. Report it on the
@@ -837,7 +1159,7 @@ mori-update history</code></pre>
 <section class="section" id="status" aria-labelledby="status-title">
   <div class="container">
     <header class="section-head">
-      <p class="eyebrow"><span class="eyebrow-num">08</span> Project status</p>
+      <p class="eyebrow"><span class="eyebrow-num">10</span> Project status</p>
       <h2 class="h2" id="status-title">What is shipped, what is built, what is planned.</h2>
       <p class="lead">
         Three columns, and the middle one exists on purpose. Work that is finished in a repository but
@@ -847,10 +1169,11 @@ mori-update history</code></pre>
 
     <div class="status-grid">
       <article class="status-card status-card--now reveal">
-        <p class="step-tag">Shipped in 1.1</p>
+        <p class="step-tag">Shipped in the 1.1 image</p>
         <h3 class="h3">In the image you can download</h3>
         <ul class="tick-list">
           <li>Mori shell, toolkit and icon theme</li>
+          <li>The signed archive itself: an installed machine updates from it to 1.3.0 without a reinstall</li>
           <li>Files, Terminal, Settings and the rest of the installed applications</li>
           <li>Graphical installer and live session</li>
           <li>Signed APT archive, Mori keyring, <span class="mono">mori-update</span> with service, timer, history and D-Bus interface</li>
@@ -862,7 +1185,8 @@ mori-update history</code></pre>
         <p class="step-tag">Built, not shipped</p>
         <h3 class="h3">In the repositories, awaiting an image</h3>
         <ul class="tick-list">
-          <li>The Settings update page rewritten against Mori's own D-Bus service — the published image still carries the PackageKit-era page</li>
+          <li>The Settings update page rewritten against Mori's own D-Bus service, with the release description read from the signed index — published in the 1.3.0 archive, while the 1.1 image still carries the PackageKit-era page</li>
+          <li>Icon size and background size as two separate dock settings, and the Mori Bloom in the menu bar and on the About page — in the archive, not yet in an image</li>
           <li>The AMD64 build workflow that would produce images on every change; the current release was built and validated by hand</li>
           <li>Archive-side retention: superseded versions are removed to keep the archive small</li>
         </ul>
@@ -910,7 +1234,8 @@ mori-update history</code></pre>
         </a>
         <p>Bloom into your world. An open-source desktop for 64-bit x86 machines on a Debian 13
         foundation, continuing the Cutefish desktop under its own identity, with a signed package
-        archive. Validation Preview — no support commitment yet.</p>
+        archive. Mori OS 1.3.0 is published as an update to that archive; the installable image is
+        1.1. Validation Preview — no support commitment yet.</p>
         <div class="footer-social">
           <a href="https://github.com/Morii-OS" aria-label="Mori OS on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 20.5c-4.5 1.3-4.5-2.4-6.3-2.9m12.6 5.3v-3.6a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.7 4.7 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.3s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6.2 0C7.1 4 6.1 4.3 6.1 4.3a4.3 4.3 0 0 0-.1 3.3 4.7 4.7 0 0 0-1.3 3.3c0 4.6 2.8 5.6 5.5 5.9a3 3 0 0 0-.8 2.3v3.6"/></svg></a>
           <a href="https://github.com/Morii-OS/mori-os/issues" aria-label="Issue tracker"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6v5"/><circle cx="12" cy="16" r=".9" fill="currentColor" stroke="none"/></svg></a>
@@ -922,7 +1247,7 @@ mori-update history</code></pre>
         <li><a href="#about">What Mori OS is</a></li><li><a href="#desktop">Desktop and shell</a></li>
         <li><a href="#apps">Applications</a></li><li><a href="#design">Design</a></li></ul></nav>
       <nav aria-label="Get and install"><h3>Get &amp; install</h3><ul>
-        <li><a href="#download">Download 1.1</a></li><li><a href="#verify">Verify the image</a></li>
+        <li><a href="#release">Mori OS 1.3.0</a></li><li><a href="#download">Download the 1.1 image</a></li><li><a href="#verify">Verify the image</a></li>
         <li><a href="#install">Installation guide</a></li><li><a href="#updates">Update architecture</a></li></ul></nav>
       <nav aria-label="Project"><h3>Project</h3><ul>
         <li><a href="https://github.com/Morii-OS/mori-os/releases">Releases</a></li>

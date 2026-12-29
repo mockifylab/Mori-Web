@@ -233,8 +233,15 @@ p .mono, li .mono, dd .mono, span .mono { overflow-wrap: anywhere; }
   background: var(--accent-soft); color: var(--accent);
   font-family: var(--font-mono); font-size: .74rem; letter-spacing: 0;
 }
-a:not([class]) { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
-a:not([class]):hover { color: var(--accent-2); }
+/* Prose links are marked by colour and a light swell on hover. An underline is
+   not used as the indicator anywhere on the page; keyboard focus is shown by the
+   global :focus-visible outline above, which this rule deliberately leaves alone. */
+a:not([class]) {
+  color: var(--accent); font-weight: 520; border-radius: 5px;
+  transition: color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+a:not([class]):hover { color: var(--accent-2); background-color: var(--accent-soft); box-shadow: 0 0 0 .18em var(--accent-soft); }
+a:not([class]):active { color: var(--accent); }
 
 /* buttons */
 .btn {
@@ -367,31 +374,60 @@ kbd {
 .toast.is-on { transform: translate(-50%, 0); opacity: 1; }
 .toast-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); flex: none; }
 
-/* ---------- 05. Navbar + drawer ---------- */
+/* ---------- 05. Navbar + drawer ----------
+   Floating liquid glass: the sticky bar itself is transparent and holds the
+   gutter, while the card inside it carries the blur, the hairline, the inset
+   highlight and a shadow short enough to read as lift rather than weight.
+   -------------------------------------------------------------- */
 .site-nav {
   position: sticky; top: 0; z-index: 120;
-  background: color-mix(in srgb, var(--bg) 78%, transparent);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  border-bottom: 1px solid transparent;
-  transition: border-color .25s ease, background .25s ease;
+  padding: clamp(.55rem, 1.6vw, 1rem) 0 .3rem;
+  background: transparent;
+  border-bottom: 0;
 }
-.site-nav.is-stuck { border-bottom-color: var(--hairline); background: color-mix(in srgb, var(--bg) 92%, transparent); }
-.nav-inner {
-  display: flex; align-items: center; gap: clamp(.5rem, 2vw, 1.5rem);
-  height: 72px;
+.nav-shell {
+  display: flex; align-items: center; gap: clamp(.5rem, 2vw, 1.25rem);
+  height: 62px; padding: 0 .55rem 0 1.05rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 58%, transparent);
+  border: 1px solid var(--hairline);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  box-shadow: inset 0 1px 0 var(--inset-hairline),
+              0 1px 2px rgba(20, 24, 23, .05),
+              0 14px 34px -22px rgba(20, 24, 23, .35);
+  transition: background .3s ease, border-color .3s ease, box-shadow .3s ease, transform .3s ease;
 }
-.brand { display: inline-flex; align-items: center; gap: .6rem; flex: none; }
-.brand-name { font-size: 1.18rem; font-weight: 690; letter-spacing: -0.028em; }
-.nav-links { display: flex; align-items: center; gap: .25rem; margin-left: auto; }
+.site-nav.is-stuck .nav-shell {
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  border-color: color-mix(in srgb, var(--hairline) 130%, transparent);
+  box-shadow: inset 0 1px 0 var(--inset-hairline),
+              0 1px 2px rgba(20, 24, 23, .06),
+              0 18px 40px -24px rgba(20, 24, 23, .45);
+}
+@supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
+  .nav-shell { background: var(--panel-solid); }
+}
+.brand { display: inline-flex; align-items: center; gap: .6rem; flex: none; min-width: 0; }
+.brand-name { font-size: 1.18rem; font-weight: 690; letter-spacing: -0.028em; white-space: nowrap; }
+.nav-links {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .18rem;
+  margin-inline: auto;
+}
 .nav-links a {
-  display: block; padding: .5rem .8rem; border-radius: 999px;
+  display: block; padding: .5rem .82rem; border-radius: 999px;
   font-size: .95rem; font-weight: 550; color: var(--text-2);
-  transition: color .18s ease, background .18s ease;
+  transition: color .18s ease, background .18s ease, box-shadow .18s ease;
 }
-.nav-links a:hover, .nav-links a.is-current { color: var(--text); background: color-mix(in srgb, var(--surface) 75%, transparent); }
-.nav-links a.is-current { color: var(--accent); }
-.nav-actions { display: flex; align-items: center; gap: .4rem; margin-left: .5rem; flex: none; }
+.nav-links a:hover { color: var(--text); background: color-mix(in srgb, var(--surface) 75%, transparent); }
+/* The current section is marked by a tinted pill, never by an underline. */
+.nav-links a.is-current {
+  color: var(--accent); background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 26%, transparent);
+}
+.nav-actions { display: flex; align-items: center; gap: .4rem; flex: none; }
+.nav-cta { margin-left: .25rem; }
+.nav-links a:focus-visible, .nav-cta:focus-visible, .brand:focus-visible { outline-offset: 4px; }
 
 .menu-toggle { display: none; }
 .burger { display: grid; gap: 4px; width: 18px; }
@@ -410,20 +446,42 @@ kbd {
   animation: drawer-in .2s ease;
 }
 @keyframes drawer-in { from { opacity: 0; } to { opacity: 1; } }
+/* Where discrete transitions are supported the same motion runs in reverse on
+   close; the hidden attribute still flips synchronously for anything reading the DOM. */
+@supports (transition-behavior: allow-discrete) {
+  .drawer {
+    animation: none;
+    transition: opacity .22s ease, display .22s allow-discrete;
+  }
+  .drawer[hidden] { opacity: 0; }
+  @starting-style { .drawer { opacity: 0; } }
+}
 .drawer-panel {
   margin: 80px clamp(.75rem, 3vw, 1.5rem) 0;
   width: min(340px, calc(100vw - 1.5rem));
   padding: 1.1rem;
   background: var(--panel-solid);
+  animation: drawer-panel-in .26s cubic-bezier(.22,.7,.24,1);
+}
+@keyframes drawer-panel-in { from { opacity: 0; transform: translateY(-14px) scale(.985); } to { opacity: 1; transform: none; } }
+@supports (transition-behavior: allow-discrete) {
+  .drawer-panel {
+    animation: none;
+    transition: transform .26s cubic-bezier(.22,.7,.24,1), opacity .26s ease;
+  }
+  .drawer[hidden] .drawer-panel { opacity: 0; transform: translateY(-14px) scale(.985); }
+  @starting-style { .drawer-panel { opacity: 0; transform: translateY(-14px) scale(.985); } }
 }
 .drawer-links { display: grid; gap: .1rem; }
 .drawer-links a {
-  display: block; padding: .7rem .8rem; border-radius: 12px;
+  display: flex; align-items: center; min-height: 44px;
+  padding: .7rem .8rem; border-radius: 12px;
   font-weight: 560; color: var(--text-2);
+  transition: background .18s ease, color .18s ease;
 }
 .drawer-links a:hover { background: var(--accent-soft); color: var(--accent); }
 .drawer-foot { display: grid; gap: .6rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--hairline); }
-.drawer-foot .btn { width: 100%; }
+.drawer-foot .btn { width: 100%; min-height: 46px; }
 
 /* theme toggle icon swap */
 .theme-toggle .icon-moon { display: none; }
@@ -730,6 +788,158 @@ kbd {
 .release-list b { font-family: var(--font-mono); font-size: .84rem; font-weight: 600; word-break: break-all; }
 .release-list span { display: block; font-size: .8rem; color: var(--text-3); margin-top: .2rem; }
 
+/* ---------- 13b. The latest release ----------
+   The release card is the page's one deliberately loud object: a glass panel,
+   the Bloom mark, and three columns that hold the release's own words.
+   --------------------------------------------------------------- */
+.section--release { padding-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+.section--release .lead { max-width: 68ch; }
+
+.release-card {
+  margin-top: clamp(1.6rem, 3.4vw, 2.4rem);
+  padding: clamp(1.4rem, 3.2vw, 2.3rem);
+  background:
+    linear-gradient(158deg, color-mix(in srgb, var(--accent-soft) 85%, transparent), transparent 46%),
+    var(--panel);
+}
+.release-head {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: clamp(1rem, 2.6vw, 1.8rem); align-items: start;
+}
+.release-mark {
+  flex: none; width: clamp(54px, 7vw, 74px); aspect-ratio: 1; border-radius: 24px;
+  display: grid; place-items: center; color: var(--accent);
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  border: 1px solid var(--hairline);
+  box-shadow: inset 0 1px 0 var(--inset-hairline);
+}
+.logo--release { font-size: 78%; }
+.release-id { display: grid; gap: .15rem; min-width: 0; }
+.release-kicker {
+  font-size: .76rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--text-3);
+}
+.release-name { margin-top: .25rem; font-size: clamp(1.4rem, 2.9vw, 2.05rem); letter-spacing: -0.028em; }
+.release-meta {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem;
+  margin-top: .85rem; font-size: .88rem; color: var(--text-2);
+}
+.release-meta .mono { color: var(--text-3); }
+.release-actions { display: grid; gap: .55rem; justify-items: stretch; min-width: min(240px, 100%); }
+.release-actions .btn { width: 100%; }
+
+.release-cols {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.2rem, 3vw, 2.2rem);
+  margin-top: clamp(1.6rem, 3.4vw, 2.4rem);
+  padding-top: clamp(1.5rem, 3vw, 2rem);
+  border-top: 1px solid var(--hairline);
+}
+.release-col { min-width: 0; }
+.col-tag {
+  display: inline-flex; align-items: center; gap: .45rem;
+  font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--text-3);
+}
+.col-tag::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%; flex: none;
+  background: currentColor;
+}
+.col-tag--new { color: var(--accent); }
+.col-tag--better { color: var(--lilac); }
+.col-tag--fixed { color: var(--warn); }
+.rel-list { display: grid; gap: .7rem; margin-top: .9rem; }
+.rel-list li {
+  position: relative; padding-left: 1.05rem;
+  font-size: .93rem; line-height: 1.55; color: var(--text-2);
+}
+.rel-list li::before {
+  content: ""; position: absolute; left: 0; top: .62em;
+  width: 6px; height: 1.5px; border-radius: 2px; background: var(--text-3);
+}
+.release-col .fine { margin-top: 1rem; }
+
+.release-how {
+  display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: clamp(1.2rem, 3vw, 2.4rem);
+  margin-top: clamp(1.6rem, 3.4vw, 2.2rem);
+  padding-top: clamp(1.5rem, 3vw, 2rem);
+  border-top: 1px solid var(--hairline);
+}
+.release-how-copy .h3 { margin-bottom: .5rem; }
+.release-how-copy p { color: var(--text-2); font-size: .95rem; }
+.steps { display: grid; gap: .7rem; counter-reset: none; }
+.steps li {
+  display: flex; align-items: flex-start; gap: .7rem;
+  padding: .7rem .85rem; border-radius: var(--radius);
+  border: 1px solid var(--hairline-2); background: var(--surface-2);
+  font-size: .93rem; color: var(--text-2);
+}
+.step-n {
+  flex: none; display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem;
+  border-radius: 50%; border: 1px solid var(--hairline); background: var(--surface);
+  color: var(--accent); font-family: var(--font-mono); font-size: .8rem; font-weight: 700;
+}
+.release-fine { margin-top: 1rem; }
+.release-sums {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .7rem;
+  margin-top: .75rem; padding: .55rem .7rem; border-radius: var(--radius-s);
+  border: 1px solid var(--hairline-2); background: var(--surface-2);
+  font-size: .8rem; color: var(--text-3);
+}
+.release-sums .mono { word-break: break-all; }
+
+/* ---------- 13c. What the release looks like ---------- */
+.feature {
+  display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: clamp(1.2rem, 3vw, 2.4rem); align-items: start;
+  margin-top: clamp(2.2rem, 5vw, 3.4rem);
+}
+.feature > .feature-copy { min-width: 0; }
+.feature-copy .h3 { margin-bottom: .55rem; }
+.feature-copy p { color: var(--text-2); font-size: .97rem; }
+.feature-copy .fine { margin-top: .8rem; }
+.feature-shot { min-width: 0; }
+.feature-shot figcaption {
+  margin-top: .6rem; font-size: .84rem; color: var(--text-3); line-height: 1.5;
+}
+.feature-pair {
+  grid-column: 2; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(.8rem, 2vw, 1.4rem);
+  margin-top: clamp(.9rem, 2vw, 1.3rem);
+}
+.shot-frame--detail { border-radius: var(--radius); background: var(--bg-2); }
+.shot-frame--strip { border-radius: var(--radius-s); background: var(--bg-2); box-shadow: var(--shadow-s); }
+.shot-frame--strip img, .shot-frame--detail img { width: 100%; height: auto; }
+/* The bar crops need the whole row. Inside a column they land well below the size they
+   were captured at, and a detail shot nobody can read proves nothing, so both the full
+   bar and its two ends run across the article instead. */
+.feature-shot--wide { grid-column: 1 / -1; }
+.feature-pair--wide { grid-column: 1 / -1; grid-template-columns: 1fr; }
+
+.shot-grid {
+  grid-column: 1 / -1;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: clamp(1rem, 2.4vw, 1.7rem);
+  margin-top: clamp(1.1rem, 2.4vw, 1.6rem);
+}
+.shot-grid-item { min-width: 0; }
+.shot-cap {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: .2rem .8rem; margin-top: .55rem; font-size: .85rem; color: var(--text-2);
+}
+.shot-cap b { font-weight: 640; }
+.shot-cap .mono { font-size: .78rem; color: var(--text-3); }
+
+.settings-grid {
+  grid-column: 1 / -1;
+  display: grid; grid-template-columns: 1fr;
+  gap: clamp(1.1rem, 2.4vw, 1.8rem);
+  margin-top: clamp(1.1rem, 2.4vw, 1.6rem);
+}
+/* One page per row, at about the width it was captured: three of these side by side
+   would shrink the Settings text below reading size, and the text is the point. */
+.settings-grid .feature-shot { width: 100%; max-width: 1000px; margin-inline: auto; }
+
 /* ---------- 14. Project status ---------- */
 .status-grid {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 2.4vw, 1.6rem);
@@ -758,8 +968,8 @@ kbd {
   padding: .6rem 0; border-top: 1px solid var(--hairline-2);
 }
 .link-grid li:first-child, .link-grid li:nth-child(2) { border-top: 0; }
-.link-grid a { color: var(--accent); font-weight: 560; }
-.link-grid a:hover { color: var(--accent-2); text-decoration: underline; text-underline-offset: 2px; }
+.link-grid a { color: var(--accent); font-weight: 560; border-radius: 6px; transition: color .18s ease, background-color .18s ease }
+.link-grid a:hover { color: var(--accent-2); background-color: var(--accent-soft); }
 .link-grid .mono { font-size: .78rem; color: var(--text-3); overflow-wrap: anywhere; }
 
 /* ---------- 15. Footer ---------- */
@@ -808,6 +1018,7 @@ kbd {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .ambient-mesh, .dot-live { animation: none; }
+  .drawer, .drawer-panel, .nav-shell { animation: none; transition: none; }
 }
 .visually-hidden {
   position: absolute !important; width: 1px; height: 1px; overflow: hidden;
@@ -828,11 +1039,28 @@ kbd {
   .link-grid { grid-template-columns: 1fr; }
   .link-grid li:nth-child(2) { border-top: 1px solid var(--hairline-2); }
   .footer-grid { grid-template-columns: 1fr 1fr 1fr; }
+  /* The release card keeps its three columns, but the actions drop beneath. */
+  .release-head { grid-template-columns: auto minmax(0, 1fr); }
+  .release-actions { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; display: grid; }
+  .release-cols { grid-template-columns: 1fr; gap: 1.6rem; }
+  .release-col + .release-col { padding-top: 1.4rem; border-top: 1px solid var(--hairline-2); }
+  .release-how { grid-template-columns: 1fr; }
+  .feature { grid-template-columns: 1fr; }
+  .feature-pair { grid-column: 1 / -1; }
+}
+@media (max-width: 1023px) {
+  /* Six links, the brand, two icon buttons and the CTA need about 1000px of pill. Below
+     that the row wraps inside the shell, so the links move into the drawer early while
+     the rest of the page keeps its desktop columns. */
+  .nav-links { display: none; }
+  .menu-toggle { display: inline-grid; }
+  .nav-cta { display: none; }
 }
 @media (max-width: 860px) {
   .nav-links { display: none; }
   .menu-toggle { display: inline-grid; }
-  .nav-inner { height: 66px; }
+  .nav-cta { display: none; }
+  .nav-shell { height: 60px; padding: 0 .5rem 0 .9rem; gap: .5rem; }
   .nav-actions { margin-left: auto; }
   .facts { grid-template-columns: 1fr 1fr; }
   .fact:nth-child(odd) { border-left: 0; }
@@ -841,9 +1069,10 @@ kbd {
   .key-list li:nth-child(-n+3) { border-top: 1px solid var(--hairline-2); }
   .key-list li:first-child { border-top: 0; }
   .kbd-row { min-width: 6.5rem; }
+  .shot-grid, .settings-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 720px) {
-  html { scroll-padding-top: 74px; }
+  html { scroll-padding-top: 78px; }
   .container { width: min(1160px, 100% - 1.75rem); }
   .hero-cta .btn, .banner-actions .btn { width: 100%; }
   .flow-list { grid-template-columns: 1fr; }
@@ -853,6 +1082,11 @@ kbd {
   .guide-step { grid-template-columns: 2.4rem minmax(0, 1fr); }
   .shot-frame { border-radius: var(--radius); }
   .hero-title { letter-spacing: -0.038em; }
+  .release-head { grid-template-columns: auto minmax(0, 1fr); gap: 1rem; }
+  .release-actions { grid-template-columns: 1fr; }
+  .release-actions .btn { width: 100%; }
+  .feature-pair { grid-template-columns: 1fr; }
+  .drawer-panel { width: auto; margin-inline: clamp(.75rem, 3vw, 1.5rem); }
 }
 @media (max-width: 560px) {
   /* Four controls plus the lockup do not fit in 320px; the drawer carries the rest. */
@@ -860,6 +1094,10 @@ kbd {
   .brand .pill { display: none; }
   .nav-actions .btn--sm { padding: .42rem .75rem; font-size: .88rem; }
   .brand-name { font-size: 1.08rem; }
+  .release-card, .banner { padding: 1.2rem; }
+  .release-head { grid-template-columns: 1fr; }
+  .release-mark { width: 56px; }
+  .steps li { padding: .65rem .7rem; }
 }
 @media (max-width: 520px) {
   .facts { grid-template-columns: 1fr; }

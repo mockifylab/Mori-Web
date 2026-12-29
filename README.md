@@ -17,18 +17,27 @@ assets/css/styles.css           all styling
 assets/js/main.js               interaction + release data binding
 assets/logo/*.svg               Mori Bloom identity assets (see the rule below)
 assets/favicon.svg, og.svg      site icons and social card
-assets/shots/*.webp             real captures of the 1.1 image, taken inside the shipped session
+assets/shots/*.webp             real captures, taken inside a shipped session: the 1.1 image
+                                and the 1.3.0 system that upgraded itself to it
 releases.json                   generated AMD64 release manifest, committed so the page works
                                 without a client-side API dependency
 scripts/build-release-manifest.sh      regenerates releases.json from the GitHub Releases API
+                                       and the signed archive index
 scripts/test-build-release-manifest.sh controls for the generator
 scripts/verify-site.sh                 serves the tree and asserts the page, its assets and claims
-scripts/render-matrix.sh               renders both themes at four widths and drives the controls
+scripts/render-matrix.sh               renders both themes at seven window sizes and drives the controls
 scripts/test-links.sh                  asks every external destination whether it answers
 ```
 
 No build step, no framework, no bundler: GitHub Pages serves these files as they are
 (`build_type: legacy`, source branch `main`, path `/`, HTTPS enforced).
+
+The page is ten sections, numbered in the eyebrows: **Latest release** (`#release`, the newest
+published release with its own feature, improvement and fix lists), **What 1.3.0 looks like**
+(`#showcase`, real captures of the features that shipped in it), **What Mori OS is** (`#about`),
+**The shell** (`#desktop`), **Applications** (`#apps`), **Updates** (`#updates`, where the in-place
+path and the install base are kept separate), **Design** (`#design`), **Installation** (`#install`),
+**Install base** (`#download`, images only) and **Project status** (`#status`).
 
 ## The Mori Bloom logo
 
@@ -44,16 +53,32 @@ file is missing or empty the page falls back to the public GitHub Releases API f
 `Morii-OS/mori-os`. Both paths produce the same record shape, so a published release needs no
 edit to `index.html` or `main.js`.
 
+A Mori release is one of two kinds, and the page keeps them apart:
+
+- `kind: "image"` — a release that carries a bootable AMD64 `.iso`. Only these may drive the
+  download banner, the archive table or the status column.
+- `kind: "update"` — a release published to the signed archive with no image, only a
+  `checksums` object (`name`, `size`, `sizeBytes`, `url`, `sha`). Mori OS 1.3.0 is this kind: it
+  is applied through Software Update on top of an installed system, so it is shown in the
+  Latest release section and never presented as something to install from scratch.
+
+`releases.json` also carries a top-level `archive` object read from the signed `InRelease`
+(`uri`, `moriVersion`, `name`, `channel`, `suite`, `architectures`, `indexDate`), which is what
+the page uses to state the version the archive actually offers rather than a version guessed from
+a tag. `MORI_INRELEASE_URL` overrides where that index is read from.
+
 Because of that:
 
 - There is no hard-coded file name, size, date or checksum in the source. The fabricated
   `MoriOS-0.9-Beta-*.iso` table that used to live in `main.js` is gone.
 - There is no ARM or ARM64 entry anywhere — Mori OS does not build one, and an option that cannot
   be satisfied is worse than an absent one.
-- Draft releases and releases without an AMD64 `.iso` asset are filtered out, so the page can
-  never render a button that downloads nothing.
+- Draft releases and releases with neither an AMD64 `.iso` nor a checksum asset are filtered out,
+  so a release can never render a button that downloads nothing.
 - A SHA-256 is displayed only when the Releases API reports a digest for the asset. When it does
   not, the page says the checksum is not published instead of showing a made-up value.
+- Release bodies are stored as a capped excerpt, not the whole note: the full text of every
+  published release is 100 KB+ and the manifest is fetched on every page load.
 - Client-side code never carries a token. The repositories are public; anonymous requests are
   enough, and the committed manifest means the page still renders when the API is rate-limited.
 
@@ -75,10 +100,10 @@ scripts/test-build-release-manifest.sh                 # generator controls, no 
 Four suites, all offline-capable except where noted. Run them before pushing.
 
 ```sh
-bash scripts/verify-site.sh                 # 91 checks, serves a copy of the tree
-bash scripts/render-matrix.sh /tmp/render   # 53 checks, needs chromium
-bash scripts/test-build-release-manifest.sh # 38 checks, no network
-bash scripts/test-links.sh                  # 24 checks, needs network (pass "offline" to skip URLs)
+bash scripts/verify-site.sh                 # 126 checks, serves a copy of the tree
+bash scripts/render-matrix.sh /tmp/render   # 103 checks, needs chromium
+bash scripts/test-build-release-manifest.sh # 81 checks, no network
+bash scripts/test-links.sh                  # 29 checks, needs network (pass "offline" to skip URLs)
 ```
 
 `verify-site.sh` asserts, among other things:
@@ -88,17 +113,30 @@ bash scripts/test-links.sh                  # 24 checks, needs network (pass "of
 - Every product image is a real capture that exists in `assets/shots/`, carries `alt`, `width` and
   `height`, is lazy-loaded below the fold, and is **never offered at a size larger than its native
   pixels**.
-- The rendered page states the facts: Mori OS 1.1, Debian 13 (trixie), `ID=mori`,
-  `VERSION_ID="1.1"`, AMD64 only. The stale claims — Beta, v0.4, Alpha Core, the old roadmap,
+- The rendered page states the facts: the latest release name, date and channel come from the
+  manifest, the installed base is the 1.1 image, and the archive's own `Mori-Version` is the one
+  the signed index reports. The stale claims — Beta, v0.4, Alpha Core, the old roadmap,
   invented kernel names — are banned outright, as is any architecture string other than `x86_64`.
+- The Latest release section carries the release's own new features, improvements and fixes, the
+  checksum asset name, size and SHA-256, and a link to the published notes; the showcase section
+  is required to hold at least one real 1.3.0 capture per feature group it describes.
+- The navigation is the floating glass shell: `.nav-shell` with a `backdrop-filter`, a stuck
+  variant, a CTA, a `menu-toggle`, and a drawer that animates through `transition-behavior:
+  allow-discrete`. `verify-site.sh` asserts that construction, asserts that no link is styled with
+  `text-decoration: underline`, and asserts that the `:focus-visible` outline is still present —
+  removing the underlines must not remove the keyboard ring.
 - No `.iso` file name, release URL or checksum is hard-coded in the source; no credential-shaped
   string appears anywhere; no link points at a host outside the allowlist.
 - Every `#anchor` resolves to an element, every class used in the markup is styled, and the
-  download flow renders correctly against both an empty manifest and a populated one.
+  download flow renders correctly against an empty manifest, a populated one, and one where the
+  newest release is an update rather than an image.
 
-`render-matrix.sh` renders light and dark at 1440, 834 and 390 px, then measures the page inside
-iframes from 320 to 1280 px to prove there is no horizontal overflow at any width (headless Chromium
-refuses a window narrower than ~500 px). It clicks the theme toggle, the mobile drawer and the
+`render-matrix.sh` renders light and dark at 1440, 1920, 1366, 834, 430, 390 and 360 px, then
+measures the page inside iframes from 320 to 1440 px to prove there is no horizontal overflow at
+any width (headless Chromium refuses a window narrower than ~500 px). Its probes read the live
+computed styles, so the glass is checked as `backdrop-filter` actually resolving, the shell radius
+as an applied `999px`, the stuck state as the class the scroll handler sets, and the underline rule
+as a count of zero rendered underlines. It clicks the theme toggle, the mobile drawer and the
 checksum action, reloads to confirm the theme choice persists, and fails on console errors, broken
 images or dead buttons. One probe deliberately makes `navigator.clipboard.writeText` hang forever,
 which is what an unanswered permission prompt looks like, to prove the copy button still answers.
@@ -121,10 +159,12 @@ published, and that its AMD64 asset answers a byte-range request.
   actually shows.
 - Product name is **Mori OS**. Tagline is **"Bloom into your world."** Base is **Debian 13
   (trixie)**. Architecture is **AMD64 / x86_64 ONLY**.
-- The published version is **Mori OS 1.1 (Validation Preview)**: `PRETTY_NAME="Mori OS 1.1
-  (trixie)"`, `ID=mori`, `VERSION_ID="1.1"`. A version may only appear here once a published
-  release carries it; anything built but not shipped — the graphical updater in Settings, for
-  example — is labelled as still being completed rather than as a feature.
+- The shipped facts are two different things and must stay two different things: the newest
+  published **release** is Mori OS 1.3.0 (pre-release, nightly channel, applied through Software
+  Update), while the newest installable **image** is Mori OS 1.1 (Validation Preview) —
+  `PRETTY_NAME="Mori OS 1.1 (trixie)"`, `ID=mori`, `VERSION_ID="1.1"`. Neither is described as a
+  supported stable release. A version may only appear here once a published release carries it;
+  anything built but not shipped is labelled as still being completed rather than as a feature.
 - No placeholder links, local filesystem paths, or editor/workspace URLs.
 
 ## Provenance

@@ -9,7 +9,7 @@
 #   plain.html  — only reports the state, so a second run with the same profile
 #                 shows whether the choice survived a reload
 #   drive.html  — opens the drawer and clicks the copy action
-#   narrow.html — lays the page out inside iframes of 320 to 1280 px and reports the
+#   narrow.html — lays the page out inside iframes of 320 to 1440 px and reports the
 #                 resulting content width, which is the only way to measure narrow
 #                 layouts here: Chromium refuses a window narrower than ~500 px
 #   stall.html  — makes navigator.clipboard.writeText hang forever and clicks the copy
@@ -101,6 +101,43 @@ window.addEventListener('load', function () {
     if (copy) copy.click();
     var notes = document.querySelector('[data-release-notes]');
     report.push('notes=' + (notes ? notes.getAttribute('href') : 'missing'));
+    /* The floating glass bar: the card blurs, the wrapper does not paint a rule. */
+    var shell = document.querySelector('.nav-shell');
+    var cs = shell ? getComputedStyle(shell) : null;
+    report.push('glass=' + (cs && /blur|none/.test(cs.backdropFilter || cs.webkitBackdropFilter || '')
+      && cs.backdropFilter !== 'none' ? 'blurred' : 'flat'));
+    report.push('shellRadius=' + (cs ? parseInt(cs.borderTopLeftRadius, 10) : 0));
+    report.push('navTop=' + (document.querySelector('.site-nav') ? 'present' : 'missing'));
+    /* The page scrolls smoothly by design, so the bar's stuck state is read after
+       the scroll has actually landed rather than on the next line of code. */
+    var stuck = document.querySelector('.site-nav');
+    try { window.scrollTo({ top: 900, behavior: 'instant' }); }
+    catch (e) { window.scrollTo(0, 900); }
+    report.push('scrollAsked=' + (stuck ? 'yes' : 'no'));
+    /* No link on the page may be drawn with an underline. */
+    var underlined = 0;
+    document.querySelectorAll('a').forEach(function (a) {
+      var d = getComputedStyle(a).textDecorationLine;
+      if (d && d.indexOf('underline') >= 0) underlined++;
+    });
+    report.push('underlinedLinks=' + underlined);
+    report.push('navCta=' + (document.querySelector('.nav-cta') ? 'present' : 'missing'));
+    report.push('navTargets=' + (function () {
+      var bad = 0;
+      document.querySelectorAll('.nav-links a, .drawer-links a').forEach(function (a) {
+        var h = a.getAttribute('href') || '';
+        if (h.charAt(0) === '#' && !document.getElementById(h.slice(1))) bad++;
+      });
+      return bad;
+    })());
+    /* The latest-release section has to say something real, bound or static. */
+    var rn = document.querySelector('[data-latest-name]');
+    var rd = document.querySelector('[data-latest-date]');
+    var sums = document.querySelector('[data-checksums]');
+    report.push('releaseName=' + (rn ? rn.textContent.trim() : 'missing'));
+    report.push('releaseDate=' + (rd ? rd.textContent.trim() : 'missing'));
+    report.push('checksumHref=' + (sums ? sums.getAttribute('href') : 'missing'));
+    report.push('drawerTargets=' + (document.querySelectorAll('.drawer-links a').length));
     var dead = 0;
     document.querySelectorAll('a[href]').forEach(function (a) {
       var h = a.getAttribute('href');
@@ -122,6 +159,13 @@ window.addEventListener('load', function () {
     setTimeout(function () {
       /* The clipboard rejection arrives on its own schedule, so give it room. */
       var t = document.querySelector('[data-toast]');
+      var sn = document.querySelector('.site-nav');
+      /* Headless rendering may not have run a frame since the scroll, so the event
+         the page listens for is delivered by hand; the state read is the page's own. */
+      window.dispatchEvent(new Event('scroll'));
+      report.push('scrollY=' + Math.round(window.scrollY));
+      report.push('stuck=' + (sn && sn.classList.contains('is-stuck') ? 'yes' : 'no'));
+      report.push('navPosition=' + getComputedStyle(sn || document.body).position);
       report.push('toast=' + (t && t.classList.contains('is-on') ? 'shown' : 'silent'));
       report.push('toastText=' + ((document.querySelector('[data-toast-text]') || {}).textContent || 'none'));
       document.title = 'DRIVE ' + report.join(' ');
@@ -132,7 +176,7 @@ window.addEventListener('load', function () {
 </body>"""
 
 NARROW = """<script>
-var widths = [320, 390, 430, 520, 600, 768, 834, 1024, 1280];
+var widths = [320, 360, 390, 430, 520, 600, 768, 834, 1024, 1180, 1280, 1366, 1440];
 function probe(i, acc) {
   if (i >= widths.length) { document.title = 'NARROW ' + acc.join(' '); return; }
   var w = widths[i];
@@ -192,7 +236,7 @@ sleep 1
 title_of() { grep -o '<title>[^<]*' "$1" | head -1 | sed 's/<title>//'; }
 
 echo "=== render matrix ==="
-for spec in "desktop 1440 900" "tablet 834 1112" "mobile 390 844"; do
+for spec in "desktop 1440 900" "wide 1920 1080" "laptop 1366 768" "tablet 834 1112" "mobile 390 844" "mobile-sm 360 780" "mobile-xs 430 932"; do
   set -- $spec
   name="$1"; w="$2"; h="$3"
   chromium "${CHROME_FLAGS[@]}" --hide-scrollbars --window-size="$w,$h" \
@@ -208,12 +252,14 @@ for spec in "desktop 1440 900" "tablet 834 1112" "mobile 390 844"; do
 
   chromium "${CHROME_FLAGS[@]}" --window-size="$w,$h" --dump-dom "$BASE/index.html" \
     2>/dev/null > "$OUT/$name.html"
-  check "$name renders the download call to action" "yes" \
-    "$(grep -q 'Download Mori OS 1.1' "$OUT/$name.html" && echo yes || echo no)"
+  check "$name renders the release call to action" "yes" \
+    "$(grep -q 'Get Mori OS 1.3' "$OUT/$name.html" && echo yes || echo no)"
   check "$name runs the release binding" "yes" \
     "$(grep -qE 'published AMD64 image|No published AMD64 image yet' "$OUT/$name.html" && echo yes || echo no)"
   check "$name shows a real screenshot" "yes" \
-    "$(grep -q 'assets/shots/desktop.webp' "$OUT/$name.html" && echo yes || echo no)"
+    "$(grep -qE 'assets/shots/(desktop|desktop-130)[.]webp' "$OUT/$name.html" && echo yes || echo no)"
+  check "$name renders the latest release section" "yes" \
+    "$(grep -q 'id="release"' "$OUT/$name.html" && grep -q 'id="showcase"' "$OUT/$name.html" && echo yes || echo no)"
   check "$name keeps the bloom emblem" "yes" "$(
     want="$(grep -c 'use href="#mori-bloom"' "$DIR/index.html")"
     got="$(grep -c 'use href="#mori-bloom"' "$OUT/$name.html")"
@@ -226,7 +272,7 @@ chromium "${CHROME_FLAGS[@]}" --window-size=1280,1100 --dump-dom "$BASE/narrow.h
   2>/dev/null > "$OUT/narrow-dump.html"
 N="$(title_of "$OUT/narrow-dump.html")"
 echo "  $N"
-for w in 320 390 430 520 600 768 834 1024 1280; do
+for w in 320 360 390 430 520 600 768 834 1024 1180 1280 1366 1440; do
   got="$(printf '%s' "$N" | sed -n "s/.*w$w=\([0-9]*\).*/\1/p")"
   check "content fits ${w}px" "yes" "$(
     [ -n "$got" ] && [ "$got" -le "$((w + 1))" ] && echo yes || echo "no (content=$got)")"
@@ -247,9 +293,23 @@ check "the copy action answers"          "yes" "$(echo "$D" | grep -q 'toast=sho
 printf 'info  the copy action said: %s\n' "$(printf '%s' "$D" | sed -n 's/.*toastText=//p')"
 check "the release notes link is real"   "yes" "$(echo "$D" | grep -qE 'notes=https://github.com/Morii-OS/mori-os/releases(/tag/[^ ]+)?' && echo yes || echo no)"
 check "no anchor on the page is dead"    "yes" "$(echo "$D" | grep -q 'deadLinks=0' && echo yes || echo no)"
+check "the navbar is a blurred glass card" "yes" "$(echo "$D" | grep -q 'glass=blurred' && echo yes || echo no)"
+check "the navbar card is rounded"        "yes" "$(echo "$D" | grep -qE 'shellRadius=([3-9][0-9]|[0-9]{3,})' && echo yes || echo no)"
+check "the bar reports its stuck state"   "yes" "$(echo "$D" | grep -q 'stuck=yes' && echo yes || echo no)"
+check "the bar is pinned to the top of the page" "yes" "$(echo "$D" | grep -q 'navPosition=sticky' && echo yes || echo no)"
+check "no link on the page is underlined" "yes" "$(echo "$D" | grep -q 'underlinedLinks=0' && echo yes || echo no)"
+check "the bar carries its own action"    "yes" "$(echo "$D" | grep -q 'navCta=present' && echo yes || echo no)"
+check "every bar and drawer target exists" "yes" "$(echo "$D" | grep -q 'navTargets=0' && echo yes || echo no)"
+check "the drawer offers the whole page"  "yes" "$(echo "$D" | grep -qE 'drawerTargets=([89]|1[0-9])' && echo yes || echo no)"
+check "the release section names a release" "yes" \
+  "$(echo "$D" | grep -qE 'releaseName=Mori OS 1[.][0-9]+' && echo yes || echo no)"
+check "the release date is human, not a stamp" "yes" \
+  "$(echo "$D" | grep -qE 'releaseDate=[0-9]{1,2} [A-Z][a-z]+ [0-9]{4}' && echo yes || echo no)"
+check "the checksums destination is real" "yes" \
+  "$(echo "$D" | grep -qE 'checksumHref=https://github[.]com/Morii-OS/[^ ]+SHA256SUMS[.]txt' && echo yes || echo no)"
 check "the page has real controls"       "yes" "$(echo "$D" | grep -q 'focusables=many' && echo yes || echo no)"
-check "every screenshot is counted"      "yes" "$(echo "$D" | grep -q 'totalImages=10' && echo yes || echo no)"
-check "the screenshots below the fold are deferred" "yes" "$(echo "$D" | grep -q 'lazyImages=9' && echo yes || echo no)"
+check "every screenshot is counted"      "yes" "$(echo "$D" | grep -q 'totalImages=22' && echo yes || echo no)"
+check "the screenshots below the fold are deferred" "yes" "$(echo "$D" | grep -q 'lazyImages=21' && echo yes || echo no)"
 check "no image the visitor can see failed" "yes" "$(echo "$D" | grep -q 'brokenImages=0' && echo yes || echo no)"
 
 echo "=== checksum action with a stalled clipboard ==="

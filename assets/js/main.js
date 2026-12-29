@@ -144,18 +144,44 @@
   }
 
   /* ========================== Release data =============================
-     The download section is filled from Mori's published releases: releases.json
-     first, the GitHub Releases API as a fallback. A draft release, an image that
-     is not the published 64-bit x86 build, or a release with no image is never
-     listed, and a release with no published checksum says so instead of showing
-     a made-up one.
+     The release and download sections are filled from Mori's published releases:
+     releases.json first, the GitHub Releases API as a fallback. A draft release is
+     never listed and an ARM asset is never offered, because Mori publishes AMD64
+     only. Two things are distinguished: the newest published release of any kind,
+     which may be an in-place update with no image attached, and the newest image,
+     which is what the download section links to. A release with no published
+     checksum says so instead of showing a made-up one.
      ========================================================================= */
-  var RELEASES = [];
+  var RELEASES = [];   /* releases that carry a downloadable AMD64 image */
+  var ALL = [];        /* every published release, image or update */
+  var ARCHIVE = {};    /* what the signed archive index itself reported */
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June',
+                'July', 'August', 'September', 'October', 'November', 'December'];
 
   function bytes(n) {
     if (!n && n !== 0) return '—';
     var g = n / 1073741824;
     return (g >= 10 ? g.toFixed(1) : g.toFixed(2)) + ' GB';
+  }
+
+  /* Checksum files are kilobytes, not gigabytes; they get their own scale. */
+  function human(n) {
+    if (!n && n !== 0) return '—';
+    if (n < 1024) return n + ' B';
+    if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
+    if (n < 1073741824) return (n / 1048576).toFixed(1) + ' MB';
+    return bytes(n);
+  }
+
+  function publishedStamp(value) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(value || ''));
+    if (!m) return '—';
+    return Number(m[3]) + ' ' + MONTHS[Number(m[2]) - 1] + ' ' + m[1];
+  }
+
+  function shortVersion(version) {
+    var m = /^(\d+)\.(\d+)/.exec(String(version || ''));
+    return m ? m[1] + '.' + m[2] : '';
   }
 
   function isoAsset(rel) {
@@ -169,22 +195,43 @@
     return null;
   }
 
+  /* The SHA-256SUMS file a release publishes beside it. Mori ships an update as
+     packages plus that file, so it is the one asset a release with no image has. */
+  function checksumAsset(rel) {
+    var assets = rel.assets || [];
+    for (var i = 0; i < assets.length; i++) {
+      var name = assets[i].name || '';
+      if (!/sha256sums/i.test(name)) continue;
+      if (/arm/i.test(name)) continue;
+      return assets[i];
+    }
+    return null;
+  }
+
+  function digest(asset) {
+    return (asset && (asset.digest || '')).replace(/^sha256:/, '') || null;
+  }
+
   function fromApi(list) {
     return (list || []).filter(function (r) {
-      return !r.draft && isoAsset(r);
+      return !r.draft && (isoAsset(r) || checksumAsset(r));
     }).map(function (r) {
-      var a = isoAsset(r);
+      var a = isoAsset(r), s = checksumAsset(r);
       return {
         version: (r.tag_name || '').replace(/^morios-/, '').replace(/-validation-preview$/, ''),
         tag: r.tag_name,
         prerelease: !!r.prerelease,
         published: r.published_at,
         name: r.name,
-        file: a.name,
-        size: bytes(a.size),
-        sizeBytes: a.size,
-        url: a.browser_download_url,
-        sha: (a.digest || '').replace(/^sha256:/, '') || null
+        kind: a ? 'image' : 'update',
+        releaseUrl: r.html_url || null,
+        file: a ? a.name : null,
+        size: a ? bytes(a.size) : null,
+        sizeBytes: a ? a.size : null,
+        url: a ? a.browser_download_url : null,
+        sha: a ? digest(a) : null,
+        checksums: s ? { name: s.name, size: human(s.size), sizeBytes: s.size,
+                         url: s.browser_download_url, sha: digest(s) } : null
       };
     });
   }
@@ -193,6 +240,14 @@
     var el = $(sel);
     if (el) el.textContent = value;
   }
+  function setTextAll(sel, value) {
+    if (!value) return;
+    $$(sel).forEach(function (el) { el.textContent = value; });
+  }
+  function setHrefAll(sel, url) {
+    if (!url) return;
+    $$(sel).forEach(function (el) { setHref(el, url); });
+  }
 
   /* Destinations are set through here so that no absolute URL ever appears as a
      literal on the right-hand side of an href assignment. */
@@ -200,8 +255,22 @@
     if (el && url) el.href = url;
   }
 
-  function render(list) {
-    RELEASES = Array.isArray(list) ? list.filter(function (r) { return r && r.url && r.file; }) : [];
+  function byPublished(a, b) {
+    return String(b.published || '').localeCompare(String(a.published || ''));
+  }
+
+  function normalise(rows) {
+    return (Array.isArray(rows) ? rows : []).filter(function (r) {
+      return r && (r.file || r.tag || (r.checksums && r.checksums.url));
+    }).sort(byPublished);
+  }
+
+  function render(data) {
+    var list = Array.isArray(data) ? data : (data && data.releases) || [];
+    ARCHIVE = (data && data.archive) || {};
+    ALL = normalise(list);
+    RELEASES = ALL.filter(function (r) { return r.url && r.file; });
+    renderLatest(ALL[0] || null);
     if (!RELEASES.length) { renderState(); return; }
     var top = RELEASES[0];
 
@@ -227,6 +296,25 @@
     }
     renderState();
     renderArchive();
+  }
+
+  /* The newest published release, whether or not it came as an image. */
+  function renderLatest(top) {
+    if (!top) return;
+    setTextAll('[data-latest-name]', top.name || ('Mori OS ' + (top.version || '')));
+    setTextAll('[data-brand-version]', shortVersion(top.version));
+    setTextAll('[data-latest-date]', publishedStamp(top.published));
+    setTextAll('[data-latest-prerelease]', top.prerelease ? 'Pre-release' : 'Stable release');
+    setTextAll('[data-latest-channel]', ARCHIVE.channel ? ARCHIVE.channel + ' channel' : null);
+    setTextAll('[data-latest-signer]', ARCHIVE.signer ? ARCHIVE.signer.slice(0, 8) + '…' +
+               ARCHIVE.signer.slice(-4).toUpperCase() : null);
+    setHrefAll('[data-latest-notes]', top.tag ? CONFIG.tagBase + top.tag : null);
+    setHrefAll('[data-release-page]', top.releaseUrl || (top.tag ? CONFIG.tagBase + top.tag : null)
+                                      || CONFIG.releasesUrl);
+    setHrefAll('[data-checksums]', top.checksums && top.checksums.url);
+    setTextAll('[data-checksum-name]', top.checksums && top.checksums.name);
+    setTextAll('[data-checksum-size]', top.checksums && top.checksums.size);
+    setTextAll('[data-checksum-sha]', top.checksums && top.checksums.sha);
   }
 
   function renderState() {
@@ -326,7 +414,7 @@
     fetch(CONFIG.manifestUrl, { cache: 'no-store' }).then(function (r) {
       return r.ok ? r.json() : null;
     }).then(function (manifest) {
-      if (manifest && manifest.releases && manifest.releases.length) { render(manifest.releases); return; }
+      if (manifest && manifest.releases && manifest.releases.length) { render(manifest); return; }
       return fetch(api, { headers: { Accept: 'application/vnd.github+json' } }).then(function (r) {
         return r.ok ? r.json() : [];
       }).then(function (list) { render(fromApi(list)); });

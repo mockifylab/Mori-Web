@@ -2,9 +2,10 @@
 # verify-site.sh — local functional check of the Mori OS site.
 #
 # Serves the repository directory and drives headless Chromium at it, so the
-# release binding is tested as rendered DOM rather than as source text. Two
-# passes: an empty manifest (nothing published) and a populated one (a real
-# release must appear as a working link).
+# release binding is tested as rendered DOM rather than as source text. Three
+# passes: an empty manifest (nothing published), a populated one (a real image
+# must appear as a working link), and one where the newest release is an update
+# with no image at all — the shape Mori OS 1.3.0 actually has.
 #
 # The design was repaired on purpose, so the checks that used to compare the
 # page against the imported commit 500ac84 are gone: they would have failed on
@@ -201,6 +202,17 @@ done
 check "no simulated desktop code is left" "CLEAN" "${FAKE:-CLEAN}"
 [ -n "$FAKE" ] && printf '        found:%s\n' "$FAKE"
 
+# No underline anywhere: the page marks links by colour and focus, never by rule.
+check "no underline is used as a link indicator" "0" \
+  "$(grep -c 'text-decoration: underline' "$DIR/assets/css/styles.css")"
+check "keyboard focus is still visibly drawn" "yes" \
+  "$(grep -q ':focus-visible {' "$DIR/assets/css/styles.css" && echo yes || echo no)"
+# The floating glass bar must exist at both ends of the layout.
+for s in 'nav-shell' 'backdrop-filter' 'is-stuck' 'nav-cta' 'menu-toggle' 'allow-discrete'; do
+  check "the navbar is built as described: $s" "yes" \
+    "$(grep -q "$s" "$DIR/assets/css/styles.css" && echo yes || echo no)"
+done
+
 for s in 'Mori OS 1\.1' 'Bloom into your world' 'Debian' 'trixie' 'Validation' 'AMD64' \
          'x86_64' 'ID=mori' 'VERSION_ID' 'mori-update' 'SHA-256' 'Signed-By' \
          'data-copy-sha' 'data-release-notes' 'data-release-name' 'data-release-date' \
@@ -208,11 +220,29 @@ for s in 'Mori OS 1\.1' 'Bloom into your world' 'Debian' 'trixie' 'Validation' '
   check "the page states: $s" "yes" "$(grep -qE "$s" "$DIR/index.html" "$DIR/assets/css/styles.css" && echo yes || echo no)"
 done
 check "the site is built on real screenshots" "yes" \
-  "$(grep -q 'assets/shots/desktop.webp' "$DIR/index.html" && echo yes || echo no)"
+  "$(grep -qE 'assets/shots/(desktop|desktop-130)\.webp' "$DIR/index.html" && echo yes || echo no)"
+# Each 1.3.0 feature group the page describes must be backed by its own capture.
+MISSING130=""
+for shot in desktop-130 bar-130 dock-default-130 dock-icons-min-130 dock-icons-max-130 \
+            dock-bg-min-130 dock-bg-max-130 dock-both-130 about-130 dock-page-130 update-page-130; do
+  grep -q "assets/shots/$shot.webp" "$DIR/index.html" || MISSING130="$MISSING130 $shot"
+  [ -f "$DIR/assets/shots/$shot.webp" ] || MISSING130="$MISSING130 $shot(file)"
+done
+check "every 1.3.0 feature group has a real capture" "CLEAN" "${MISSING130:-CLEAN}"
+[ -n "$MISSING130" ] && printf '        absent:%s\n' "$MISSING130"
 check "no fabricated release date is typed into the page" "absent" \
   "$(grep -qE '202[0-9]-[0-9]{2}-[0-9]{2}' "$DIR/index.html" && echo leaked || echo absent)"
 check "the arm64 rejection is worded, not a list item" "absent" \
   "$(grep -qiE 'arm64|aarch64' "$DIR/index.html" && echo leaked || echo absent)"
+# The latest-release section is its own route, and nothing about it is a dead end.
+for s in 'id="release"' 'id="showcase"' 'data-latest-name' 'data-latest-date' \
+         'data-latest-prerelease' 'data-latest-notes' 'data-release-page' 'data-checksums' \
+         'data-brand-version' 'Install base'; do
+  check "the release section states: $s" "yes" \
+    "$(grep -q "$s" "$DIR/index.html" && echo yes || echo no)"
+done
+check "no download link points at a nonexistent ISO" "absent" \
+  "$(grep -qE 'href="[^"]*[.]iso' "$DIR/index.html" && echo leaked || echo absent)"
 
 echo "=== stylesheet integrity ==="
 check "every class used in the page is styled" "0" "$(
@@ -273,7 +303,7 @@ check "the download button says nothing is published" "yes" \
 check "the copy action is inert without a checksum" "yes" \
   "$(grep -qE '<button[^>]*data-copy-sha[^>]*disabled' "$WORK/empty.html" && echo yes || echo no)"
 check "the screenshot still renders without a release" "yes" \
-  "$(grep -q 'assets/shots/desktop.webp' "$WORK/empty.html" && echo yes || echo no)"
+  "$(grep -qE 'assets/shots/(desktop|desktop-130)\.webp' "$WORK/empty.html" && echo yes || echo no)"
 check "the release list is empty rather than invented" "yes" \
   "$(grep -q 'class="release-list" data-releases' "$WORK/empty.html" && echo yes || echo no)"
 # A download destination typed by hand is the original defect. Every destination on
@@ -334,7 +364,59 @@ check "release notes link is derived from the tag" "yes" \
 check "the download button is enabled again" "yes" \
   "$(grep -q 'data-download-bound' "$WORK/loaded.html" && ! grep -q 'data-download[^>]*aria-disabled="true"' "$WORK/loaded.html" && echo yes || echo no)"
 
-# The two rendered passes overwrite the committed manifest with fixtures, so the section ends by
+echo "=== rendered DOM, the newest release is an update ==="
+# 1.3.0 is exactly this shape: published, checksummed, and with no image to write.
+# The release section must follow it while the download banner stays on the newest image.
+cat > releases.json <<'JSON'
+{
+  "generated": "2026-12-29T00:00:00Z",
+  "repo": "Morii-OS/mori-os",
+  "architecture": "amd64",
+  "archive": {"uri":"https://example.invalid/InRelease","moriVersion":"1.2.0",
+              "channel":"nightly","suite":"trixie-nightly","architectures":"amd64"},
+  "releases": [
+    {"version":"1.2.0","tag":"morios-1.2.0","prerelease":false,
+     "published":"2027-01-04T09:00:00Z","name":"Mori OS 1.2.0","notes":"update",
+     "kind":"update","releaseUrl":"https://github.example.invalid/releases/tag/morios-1.2.0",
+     "file":null,"size":null,"url":null,"sha":null,
+     "checksums":{"name":"morios-1.2.0-SHA256SUMS.txt","size":"8.4 KB","sizeBytes":8612,
+                  "url":"https://github.example.invalid/releases/download/morios-1.2.0/morios-1.2.0-SHA256SUMS.txt",
+                  "sha":"94f90355a1b2f3a4d0d0e6a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0"}},
+    {"version":"1.1","tag":"morios-1.1","prerelease":true,
+     "published":"2026-12-28T12:50:17Z","name":"Mori OS 1.1 Validation Preview","notes":"image",
+     "kind":"image","file":"morios-1.1-amd64.iso","size":"1.55 GB","sizeBytes":1667891200,
+     "url":"https://github.example.invalid/releases/download/morios-1.1/morios-1.1-amd64.iso",
+     "sha":"b2843e98cc2f61c90f32e3fcf92fde9db77420f92e28ea3e208505f38757e283"}
+  ]
+}
+JSON
+dom "$WORK/update.html"
+check "the release section names the update release" "yes" \
+  "$(grep -q 'Mori OS 1.2.0<' "$WORK/update.html" && echo yes || echo no)"
+check "the update release is dated for reading, not stamped" "yes" \
+  "$(grep -q '4 January 2027' "$WORK/update.html" && echo yes || echo no)"
+check "a stable release is not labelled a pre-release" "yes" \
+  "$(grep -q 'Stable release' "$WORK/update.html" && echo yes || echo no)"
+check "the brand pill follows the newest release" "yes" \
+  "$(grep -qE 'data-brand-version[^>]*>1[.]2<' "$WORK/update.html" && echo yes || echo no)"
+check "the checksums link points at the published checksum file" "yes" \
+  "$(grep -q 'href="https://github.example.invalid/releases/download/morios-1.2.0/morios-1.2.0-SHA256SUMS.txt"' "$WORK/update.html" && echo yes || echo no)"
+check "the checksum file is described by the manifest, not by hand" "yes" \
+  "$(grep -q 'morios-1.2.0-SHA256SUMS.txt' "$WORK/update.html" && grep -q '8[.]4 KB' "$WORK/update.html" && echo yes || echo no)"
+check "the release page link is taken from the release" "yes" \
+  "$(grep -q 'href="https://github.example.invalid/releases/tag/morios-1.2.0"' "$WORK/update.html" && echo yes || echo no)"
+check "the archive channel is read from the index" "yes" \
+  "$(grep -q 'nightly channel' "$WORK/update.html" && echo yes || echo no)"
+check "the download banner stays on the newest image" "yes" \
+  "$(grep -q 'morios-1.1-amd64.iso' "$WORK/update.html" && echo yes || echo no)"
+check "an update release is never offered as an image" "absent" \
+  "$(grep -qE 'data-download[^>]*morios-1[.]2[.]0' "$WORK/update.html" && echo leaked || echo absent)"
+check "the image count is still honest" "yes" \
+  "$(grep -q '1 published AMD64 image discovered' "$WORK/update.html" && echo yes || echo no)"
+check "no arm64 option in the update pass" "absent" \
+  "$(grep -qiE 'ARM64|arm64' "$WORK/update.html" && echo leaked || echo absent)"
+
+# The rendered passes overwrite the committed manifest with fixtures, so the section ends by
 # putting it back. What has to be true afterwards is that the file is the one that was there when
 # the run started - an empty "releases": [] was the state before anything was published and is not
 # a state worth restoring now that a real image is listed.
@@ -351,10 +433,40 @@ import json,re
 d = json.load(open('$WORK/releases.json.bak'))
 ok = bool(d.get('releases'))
 for r in d.get('releases', []):
-    if not re.search(r'amd64|x86_64', r.get('file', ''), re.I): ok = False
+    if r.get('kind', 'image') != 'image':
+        continue
+    if not re.search(r'amd64|x86_64', r.get('file') or '', re.I): ok = False
     if not re.fullmatch(r'[0-9a-f]{64}', r.get('sha') or ''): ok = False
-    if not r.get('url', '').startswith('https://github.com/Morii-OS/'): ok = False
+    if not (r.get('url') or '').startswith('https://github.com/Morii-OS/'): ok = False
 print('yes' if ok else 'no')")"
+# An update-only release carries no image, so it must carry its checksum file instead,
+# and nothing in the manifest may name an ARM asset the page cannot offer.
+check "every update release publishes a checksum file" "yes" "$(python3 -c "
+import json,re
+d = json.load(open('$WORK/releases.json.bak'))
+ok = True
+for r in d.get('releases', []):
+    if r.get('kind') != 'update': continue
+    c = r.get('checksums') or {}
+    if not (c.get('url') or '').startswith('https://github.com/Morii-OS/'): ok = False
+    if not re.fullmatch(r'[0-9a-f]{64}', c.get('sha') or ''): ok = False
+    if not c.get('size'): ok = False
+print('yes' if ok else 'no')")"
+check "no arm asset reaches the manifest" "0" "$(python3 -c "
+import json,re
+d = json.load(open('$WORK/releases.json.bak'))
+n = 0
+for r in d.get('releases', []):
+    for v in [r.get('file'), r.get('url'), (r.get('checksums') or {}).get('name'),
+              (r.get('checksums') or {}).get('url')]:
+        if v and re.search(r'arm64|aarch64', v, re.I): n += 1
+print(n)")"
+check "the newest release is the one the signed archive offers" "yes" "$(python3 -c "
+import json
+d = json.load(open('$WORK/releases.json.bak'))
+a = (d.get('archive') or {}).get('moriVersion')
+r = (d.get('releases') or [{}])[0]
+print('yes' if a is None or a == r.get('version') else 'no')")"
 
 echo "=== credentials ==="
 # The site is public and its JavaScript runs in the visitor's browser, so a token in
