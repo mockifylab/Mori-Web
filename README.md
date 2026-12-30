@@ -58,9 +58,9 @@ A Mori release is one of two kinds, and the page keeps them apart:
 - `kind: "image"` — a release that carries a bootable AMD64 `.iso`. Only these may drive the
   download banner, the archive table or the status column.
 - `kind: "update"` — a release published to the signed archive with no image, only a
-  `checksums` object (`name`, `size`, `sizeBytes`, `url`, `sha`). Mori OS 1.3.0 is this kind: it
-  is applied through Software Update on top of an installed system, so it is shown in the
-  Latest release section and never presented as something to install from scratch.
+  `checksums` object (`name`, `size`, `sizeBytes`, `url`, `sha`). Mori OS 1.3.0 and 1.4.0~rc1 are
+  this kind: they are applied through Software Update on top of an installed system, so they are
+  shown in the Latest release section and never presented as something to install from scratch.
 
 `releases.json` also carries a top-level `archive` object read from the signed `InRelease`
 (`uri`, `moriVersion`, `name`, `channel`, `suite`, `architectures`, `indexDate`), which is what
@@ -97,7 +97,14 @@ scripts/test-build-release-manifest.sh                 # generator controls, no 
 
 ## Checks
 
-Four suites, all offline-capable except where noted. Run them before pushing.
+Four suites. Three of them are now run by CI (`.github/workflows/site.yml`: asset gate, manifest
+generator, `verify-site.sh`, `render-matrix.sh`) on every push to `main` and every pull request.
+The fourth is not, and the reason is in that file: `scripts/test-links.sh` is 16 live URL requests,
+GitHub's API rate-limits the anonymous calls a shared runner makes, and its offline mode reports
+`0 passed, 0 failed, 16 url checks skipped` — a green box that asserts nothing. Run it by hand
+before publishing a release, which is the only moment its answer is about real destinations.
+
+Run all four before pushing anyway; CI catches what a push forgot.
 
 ```sh
 bash scripts/verify-site.sh                 # 126 checks, serves a copy of the tree
@@ -160,8 +167,9 @@ published, and that its AMD64 asset answers a byte-range request.
 - Product name is **Mori OS**. Tagline is **"Bloom into your world."** Base is **Debian 13
   (trixie)**. Architecture is **AMD64 / x86_64 ONLY**.
 - The shipped facts are two different things and must stay two different things: the newest
-  published **release** is Mori OS 1.3.0 (pre-release, nightly channel, applied through Software
-  Update), while the newest installable **image** is Mori OS 1.1 (Validation Preview) —
+  published **release** is Mori OS 1.4.0 Release Candidate 1 (`1.4.0~rc1`, pre-release, nightly
+  channel, applied through Software Update; `1.3.0` stays published behind it), while the newest
+  installable **image** is Mori OS 1.1 (Validation Preview) —
   `PRETTY_NAME="Mori OS 1.1 (trixie)"`, `ID=mori`, `VERSION_ID="1.1"`. Neither is described as a
   supported stable release. A version may only appear here once a published release carries it;
   anything built but not shipped is labelled as still being completed rather than as a feature.

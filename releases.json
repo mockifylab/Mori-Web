@@ -1,17 +1,39 @@
 {
-  "generated": "2026-12-29T18:47:11Z",
+  "generated": "2026-12-30T11:54:42Z",
   "repo": "Morii-OS/mori-os",
   "architecture": "amd64",
   "archive": {
     "uri": "https://raw.githubusercontent.com/Morii-OS/mori-os/archive/debian/dists/trixie-nightly/InRelease",
-    "moriVersion": "1.3.0",
-    "name": "Mori OS 1.3.0",
+    "moriVersion": "1.4.0~rc1",
+    "name": "Mori OS 1.4.0 Release Candidate 1",
     "channel": "nightly",
     "suite": "trixie-nightly",
     "architectures": "amd64",
-    "indexDate": "Tue, 29 Dec 2026 16:15:57 +0000"
+    "indexDate": "Wed, 30 Dec 2026 11:35:10 +0000"
   },
   "releases": [
+    {
+      "version": "1.4.0-rc1",
+      "tag": "morios-1.4.0-rc1",
+      "prerelease": true,
+      "published": "2026-12-30T11:54:14Z",
+      "name": "Mori OS 1.4.0 Release Candidate 1",
+      "notes": "# Mori OS 1.4.0 Release Candidate 1 Mori OS 1.4 is the release where the desktop stops describing itself part by part. One asset set carries the Bloom from the boot splash to the About page; one Settings page owns the whole menu bar; the Control Center, the pointer, the icons, the dock and every floating surface are arranged as aspects of the same few decisions rather than as features with private…",
+      "kind": "update",
+      "releaseUrl": "https://github.com/Morii-OS/mori-os/releases/tag/morios-1.4.0-rc1",
+      "file": null,
+      "sizeBytes": null,
+      "size": null,
+      "url": null,
+      "sha": null,
+      "checksums": {
+        "name": "morios-1.4.0-rc1-SHA256SUMS.txt",
+        "sizeBytes": 22519,
+        "size": "22.0 KB",
+        "url": "https://github.com/Morii-OS/mori-os/releases/download/morios-1.4.0-rc1/morios-1.4.0-rc1-SHA256SUMS.txt",
+        "sha": "435379a0a013a685a4a579b7163b80f489f2efdd1532597aacde245988bc727b"
+      }
+    },
     {
       "version": "1.3.0",
       "tag": "morios-1.3.0",

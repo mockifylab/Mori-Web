@@ -1,0 +1,101 @@
+name: Site checks
+
+# The website has four suites and, until this file, nothing that ran them.
+#
+# They were run by hand, which is how `assets/favicon.svg` shipped a placeholder comment,
+# how the logo gradients lost their `stop-color` values and stayed lost, and how
+# `verify-site.sh` came to pin nine identity assets byte-for-byte against an imported commit
+# so firmly that repairing two of them meant editing the checker. A gate nobody runs is a
+# comment about a gate.
+#
+# Both rendered suites call `chromium`. GitHub's runners ship Google Chrome instead, which
+# takes the same `--headless=new` flags these scripts use, so the job links one to the other
+# rather than installing a second browser: Ubuntu 24.04's `chromium` package is a snap stub
+# that does not work in a runner, and the suites would otherwise report a missing browser as
+# a broken page.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  assets:
+    name: Identity and manifest, no browser
+    runs-on: ubuntu-24.04
+    steps:
+      # fetch-depth: 0 because two of these suites read the *baseline* commit: the identity
+      # check compares the ink in the shipped assets against the approved page at 500ac84, and
+      # a shallow checkout cannot see it, which would fail a correct tree.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # The mark's geometry, its colour stops, the tone pairing, and the rule that no raster
+      # is inside an SVG: scripts/check-assets.py. It is deliberately offline, because the
+      # defects it exists to catch are all decidable from the files.
+      - name: Asset gate
+        run: python3 scripts/check-assets.py
+
+      # Releases are data, not prose typed into the page: this rebuilds releases.json from
+      # fixtures and asserts what the page then states. It is the suite that would have caught
+      # an image release being offered an update-only layout.
+      - name: Release manifest
+        run: bash scripts/test-build-release-manifest.sh
+
+      # scripts/test-links.sh deliberately does not run here. It is 29 checks of which 16 are
+      # live URL requests, and in offline mode it reports "0 passed, 0 failed, 16 url checks
+      # skipped" - measured, not assumed - so an offline step would be a green box asserting
+      # nothing. Its full mode asks api.github.com anonymously, which from a shared runner IP is
+      # routinely rate-limited to 403 and would fail a page whose links are all good. It stays
+      # what it was: the last thing to run by hand before a release is published.
+
+  rendered:
+    name: The page as it renders
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Give the suites a chromium
+        run: |
+          set -Eeuo pipefail
+          chrome="$(command -v google-chrome-stable || command -v google-chrome || true)"
+          if [ -z "$chrome" ]; then
+            echo "No Chrome on this runner; these suites need a headless browser." >&2
+            exit 1
+          fi
+          sudo ln -s "$chrome" /usr/local/bin/chromium
+          chromium --version
+
+      # 127 checks on a served copy of the tree: no placeholder left in the markup, every
+      # product image real and never scaled up, the release facts stated from the manifest,
+      # the glass shell constructed as described, no `.iso` href anywhere.
+      - name: Site suite
+        run: bash scripts/verify-site.sh
+
+      # The same page at 320 to 1440 px, measured from the rendered DOM rather than from CSS:
+      # zero rendered underlines, the drawer animating through allow-discrete, a newest release
+      # that is an update laid out apart from one that is an image.
+      - name: Render matrix
+        run: bash scripts/render-matrix.sh "$RUNNER_TEMP/render"
+
+      - name: Say what the run measured
+        if: always()
+        run: |
+          {
+            echo "## Rendered output"
+            echo
+            echo '```'
+            find "$RUNNER_TEMP/render" -maxdepth 1 -type f -printf '%f %s bytes\n' 2>/dev/null | sort
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -308,8 +308,8 @@ check "the release date is human, not a stamp" "yes" \
 check "the checksums destination is real" "yes" \
   "$(echo "$D" | grep -qE 'checksumHref=https://github[.]com/Morii-OS/[^ ]+SHA256SUMS[.]txt' && echo yes || echo no)"
 check "the page has real controls"       "yes" "$(echo "$D" | grep -q 'focusables=many' && echo yes || echo no)"
-check "every screenshot is counted"      "yes" "$(echo "$D" | grep -q 'totalImages=22' && echo yes || echo no)"
-check "the screenshots below the fold are deferred" "yes" "$(echo "$D" | grep -q 'lazyImages=21' && echo yes || echo no)"
+check "every screenshot is counted"      "yes" "$(echo "$D" | grep -q 'totalImages=23' && echo yes || echo no)"
+check "the screenshots below the fold are deferred" "yes" "$(echo "$D" | grep -q 'lazyImages=22' && echo yes || echo no)"
 check "no image the visitor can see failed" "yes" "$(echo "$D" | grep -q 'brokenImages=0' && echo yes || echo no)"
 
 echo "=== checksum action with a stalled clipboard ==="
