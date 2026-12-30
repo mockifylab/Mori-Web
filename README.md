@@ -97,7 +97,14 @@ scripts/test-build-release-manifest.sh                 # generator controls, no 
 
 ## Checks
 
-Four suites, all offline-capable except where noted. Run them before pushing.
+Four suites. Three of them are now run by CI (`.github/workflows/site.yml`: asset gate, manifest
+generator, `verify-site.sh`, `render-matrix.sh`) on every push to `main` and every pull request.
+The fourth is not, and the reason is in that file: `scripts/test-links.sh` is 16 live URL requests,
+GitHub's API rate-limits the anonymous calls a shared runner makes, and its offline mode reports
+`0 passed, 0 failed, 16 url checks skipped` — a green box that asserts nothing. Run it by hand
+before publishing a release, which is the only moment its answer is about real destinations.
+
+Run all four before pushing anyway; CI catches what a push forgot.
 
 ```sh
 bash scripts/verify-site.sh                 # 126 checks, serves a copy of the tree
