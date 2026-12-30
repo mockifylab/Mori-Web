@@ -269,8 +269,41 @@ check "stylesheets stay a single file with no external font" "0" \
   "$(grep -cE '@import|fonts[.]googleapis|cdn' "$DIR/assets/css/styles.css")"
 
 echo "=== identity preservation ==="
-check "identity assets identical to the approved page" "yes" \
-  "$(git -C "$DIR" diff --quiet "$DESIGN_BASELINE" -- assets/logo assets/favicon.svg assets/og.svg && echo yes || echo no)"
+# The approved emblem is pinned by what it *is*, not by its bytes. The old check was a git diff
+# against the commit the page was imported from, which meant the asset files could not be edited at
+# all - not to fix a gradient whose stops carried no colour, not to take out a placeholder comment
+# left in a shipped favicon. Geometry is pinned below by the path data and in
+# scripts/check-assets.py by the approved path written out in full; what is pinned here is the ink.
+# The page is not in the list: it was redesigned on purpose, and pinning index.html to the imported
+# commit is the check this file's own header says was removed. What is listed is the mark - the one
+# thing on this site that must not change shape or colour - so a recoloured emblem still fails here
+# while a placeholder comment taken out of a favicon does not.
+cat > "$WORK/ink.py" <<'PY'
+import os, re, subprocess, sys
+d = sys.argv[1]
+def colours(text):
+    return sorted(set(re.findall(r"#[0-9A-Fa-f]{6}\b", text)))
+bad = []
+for name in os.environ["INK_FILES"].split():
+    try:
+        old = subprocess.run(["git", "-C", d, "show", f"{os.environ['DESIGN_BASELINE']}:{name}"],
+                             capture_output=True, text=True).stdout
+    except OSError:
+        bad.append(f"{name}: no baseline to read"); continue
+    new = open(os.path.join(d, name)).read()
+    if colours(old) != colours(new):
+        bad.append(f"{name}: {colours(old)} -> {colours(new)}")
+print("no" if bad else "yes")
+for line in bad:
+    print("        " + line, file=sys.stderr)
+PY
+check "the emblem's ink is the approved ink" "yes" \
+  "$(DESIGN_BASELINE="$DESIGN_BASELINE" INK_FILES="assets/logo/mori-bloom.svg assets/logo/mori-bloom-mono.svg assets/logo/mori-bloom-cream.svg assets/logo/mori-bloom-forest.svg assets/logo/mori-bloom-splash.svg assets/logo/mori-dock-icon.svg assets/logo/mori-lockup.svg assets/favicon.svg assets/og.svg" python3 "$WORK/ink.py" "$DIR")"
+check "every asset clears the identity gate" "0" \
+  "$(python3 "$DIR/scripts/check-assets.py" >"$WORK/assets.log" 2>&1; echo $?)"
+# Printed whatever the gate said, pass or fail: the gate is the check that explains itself, and a
+# bare "ok" in the summary line would lose the inventory it just built.
+tail -n 3 "$WORK/assets.log" | sed 's/^/        /'
 cat > "$WORK/bloom.py" <<'PY'
 import os, re, subprocess, sys
 d = sys.argv[1]
