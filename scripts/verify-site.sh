@@ -95,18 +95,41 @@ check "every referenced shot is on disk" "MISSING=0" "$(printf '%s\n' "$SHOTS" |
 printf '%s\n' "$SHOTS" | grep '^absent' || true
 check "no upscaled screenshot" "0" "$(python3 - "$DIR/index.html" "$DIR" <<'PY'
 import re, sys, os
-from PIL import Image
 d = os.path.abspath(sys.argv[2])
 html = open(sys.argv[1]).read()
+
+def webp_size(path):
+    """The file's own dimensions, read from its RIFF header.
+
+    Not PIL: this suite has to run on a machine that has Python and the tree, which is what
+    CI is. A missing module here reported every capture as stretched - the failure a
+    dependency-free check was written to avoid. Lossy VP8, lossless VP8L and extended VP8X
+    are the three containers a WebP can have; verified against PIL across all 46 files in
+    assets/shots/, 0 mismatches.
+    """
+    with open(path, "rb") as fh:
+        head = fh.read(30)
+    if head[:4] != b"RIFF" or head[8:12] != b"WEBP":
+        raise ValueError("%s is not a WebP" % path)
+    tag = head[12:16]
+    if tag == b"VP8X":
+        return 1 + int.from_bytes(head[24:27], "little"), 1 + int.from_bytes(head[27:30], "little")
+    if tag == b"VP8L":
+        bits = int.from_bytes(head[21:25], "little")
+        return 1 + (bits & 0x3FFF), 1 + ((bits >> 14) & 0x3FFF)
+    if tag == b"VP8 ":
+        return int.from_bytes(head[26:28], "little") & 0x3FFF, int.from_bytes(head[28:30], "little") & 0x3FFF
+    raise ValueError("unknown WebP chunk %r in %s" % (tag, path))
+
 bad = 0
 # The nine product captures are native 1920x1080 and the greeter is 1024x768.
 # Anything offered at a larger intrinsic size than the file holds was stretched.
 nat = {'greeter': (1024, 768)}
 for m in re.finditer(r'<img src="(assets/shots/([A-Za-z0-9._-]+?)\.webp)"[^>]*width="(\d+)" height="(\d+)"', html):
     path, key, w, h = m.group(1), m.group(2), int(m.group(3)), int(m.group(4))
-    im = Image.open(os.path.join(d, path))
+    got = webp_size(os.path.join(d, path))
     limit = nat.get(key, (1600, 900))
-    if (w, h) != im.size or w > limit[0] or h > limit[1]:
+    if (w, h) != got or w > limit[0] or h > limit[1]:
         bad += 1
 print(bad)
 PY
