@@ -518,11 +518,17 @@ for r in d.get('releases', []):
         if v and re.search(r'arm64|aarch64', v, re.I): n += 1
 print(n)")"
 check "the newest release is the one the signed archive offers" "yes" "$(python3 -c "
-import json
+import json,re
 d = json.load(open('$WORK/releases.json.bak'))
 a = (d.get('archive') or {}).get('moriVersion')
 r = (d.get('releases') or [{}])[0]
-print('yes' if a is None or a == r.get('version') else 'no')")"
+# A Debian pre-release writes its marker with a tilde - 1.4.0~rc1, because that sorts below
+# 1.4.0 - and a git refname cannot contain a tilde at all, so the release that carries the same
+# bytes is necessarily tagged morios-1.4.0-rc1. Both values are read verbatim from the system
+# that publishes them, so it is this comparison, not the data, that has to allow for the two
+# spellings. Folding the separator still rejects a genuinely different version.
+def canon(v): return re.sub(r'[~-]', '-', v or '')
+print('yes' if a is None or canon(a) == canon(r.get('version')) else 'no')")"
 
 echo "=== credentials ==="
 # The site is public and its JavaScript runs in the visitor's browser, so a token in
