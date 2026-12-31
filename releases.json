@@ -1,17 +1,39 @@
 {
-  "generated": "2026-12-30T11:54:42Z",
+  "generated": "2026-12-31T13:18:44Z",
   "repo": "Morii-OS/mori-os",
   "architecture": "amd64",
   "archive": {
-    "uri": "https://raw.githubusercontent.com/Morii-OS/mori-os/archive/debian/dists/trixie-nightly/InRelease",
-    "moriVersion": "1.4.0~rc1",
-    "name": "Mori OS 1.4.0 Release Candidate 1",
-    "channel": "nightly",
-    "suite": "trixie-nightly",
+    "uri": "https://raw.githubusercontent.com/Morii-OS/mori-os/archive/debian/dists/trixie-stable/InRelease",
+    "moriVersion": "1.4.1",
+    "name": "Mori OS 1.4.1",
+    "channel": "stable",
+    "suite": "trixie-stable",
     "architectures": "amd64",
-    "indexDate": "Wed, 30 Dec 2026 11:35:10 +0000"
+    "indexDate": "Thu, 31 Dec 2026 09:54:38 +0000"
   },
   "releases": [
+    {
+      "version": "1.4.1",
+      "tag": "morios-1.4.1",
+      "prerelease": false,
+      "published": "2026-12-31T13:18:14Z",
+      "name": "Mori OS 1.4.1",
+      "notes": "# Mori OS 1.4.1 Mori OS 1.4.1 is the stable release of the 1.4 desktop. It carries everything `1.4.0~rc1` carried, and it fixes the things the candidate was still wrong about: the menu bar's own numbers, the dock's container, the boot splash, the login keyring's session bus, the icon tiles and the pointer shapes, and the wallpaper set. It is published to a **stable** suite under a **stable** chann…",
+      "kind": "update",
+      "releaseUrl": "https://github.com/Morii-OS/mori-os/releases/tag/morios-1.4.1",
+      "file": null,
+      "sizeBytes": null,
+      "size": null,
+      "url": null,
+      "sha": null,
+      "checksums": {
+        "name": "morios-1.4.1-SHA256SUMS.txt",
+        "sizeBytes": 22777,
+        "size": "22.2 KB",
+        "url": "https://github.com/Morii-OS/mori-os/releases/download/morios-1.4.1/morios-1.4.1-SHA256SUMS.txt",
+        "sha": "25034a95a55df460ce46ede978d2ad75e66042d03c5031b1d880bddc7c17f2c7"
+      }
+    },
     {
       "version": "1.4.0-rc1",
       "tag": "morios-1.4.0-rc1",
