@@ -308,8 +308,14 @@ check "the release date is human, not a stamp" "yes" \
 check "the checksums destination is real" "yes" \
   "$(echo "$D" | grep -qE 'checksumHref=https://github[.]com/Morii-OS/[^ ]+SHA256SUMS[.]txt' && echo yes || echo no)"
 check "the page has real controls"       "yes" "$(echo "$D" | grep -q 'focusables=many' && echo yes || echo no)"
-check "every screenshot is counted"      "yes" "$(echo "$D" | grep -q 'totalImages=23' && echo yes || echo no)"
-check "the screenshots below the fold are deferred" "yes" "$(echo "$D" | grep -q 'lazyImages=22' && echo yes || echo no)"
+# The counts are read from the page rather than hard-coded, because a release that adds
+# captures must not have to edit a gate to add one. What is asserted is the shape: the page
+# is built from real screenshots (a floor, so a stripped page cannot pass), and exactly one
+# of them - the hero, which is fetched eagerly - is not deferred.
+IMAGES_TOTAL="$(grep -oE 'totalImages=[0-9]+' <<<"$D" | head -1 | cut -d= -f2)"
+IMAGES_LAZY="$(grep -oE 'lazyImages=[0-9]+' <<<"$D" | head -1 | cut -d= -f2)"
+check "every screenshot is counted"      "yes" "$([ "${IMAGES_TOTAL:-0}" -ge 23 ] && echo yes || echo no)"
+check "the screenshots below the fold are deferred" "yes"   "$([ "${IMAGES_TOTAL:-0}" -ge 1 ] && [ "${IMAGES_LAZY:-0}" -eq "$((IMAGES_TOTAL - 1))" ] && echo yes || echo no)"
 check "no image the visitor can see failed" "yes" "$(echo "$D" | grep -q 'brokenImages=0' && echo yes || echo no)"
 
 echo "=== checksum action with a stalled clipboard ==="

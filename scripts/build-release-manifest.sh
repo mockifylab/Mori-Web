@@ -62,7 +62,13 @@ jq -e 'type == "array"' "$TMP" >/dev/null || {
 # runs against the same archive an installed machine reads, and when it is
 # unreachable the manifest is still written, without the archive block. Point
 # MORI_INRELEASE_URL at a local file path or an empty string to skip it.
-INRELEASE_URL="${MORI_INRELEASE_URL-https://raw.githubusercontent.com/Morii-OS/mori-os/archive/debian/dists/trixie-nightly/InRelease}"
+#
+# The suite is the stable one, because that is the channel the page describes: the
+# release card states the channel of the release it is announcing, and Mori now
+# publishes a stable release. Mori also publishes trixie-nightly on the same archive,
+# and a page that read that index would tell a reader on stable that the machine's
+# channel is nightly. Override with MORI_INRELEASE_URL to describe another suite.
+INRELEASE_URL="${MORI_INRELEASE_URL-https://raw.githubusercontent.com/Morii-OS/mori-os/archive/debian/dists/trixie-stable/InRelease}"
 ARCHIVE_JSON='null'
 if [ -n "$INRELEASE_URL" ]; then
   INREL="$(mktemp)"
