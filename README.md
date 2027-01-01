@@ -5,9 +5,11 @@ Source of the public Mori OS site: <https://mockifylab.github.io/Mori-Web/>
 **Mori OS** — *"Bloom into your world."* A community-built desktop operating system on a
 **Debian 13 (trixie)** foundation, for **AMD64 / x86_64 machines only**.
 
-Status: **Validation Preview**. Mori OS is in active development and has no supported stable
-release. Nothing in this site should claim otherwise, and nothing in it does unless a published
-GitHub release says so first.
+Status: **stable**. Mori OS 1.4.2 is published on the **stable** channel into the **trixie-stable**
+suite and is the newest published release, so the site describes a supported stable system rather
+than a preview. The newest installable **image** is still Mori OS 1.1 (Validation Preview): the 1.4
+line reaches an installed machine through Software Update, not through a new ISO. Nothing in this
+site claims more than a published GitHub release and a signed archive index already say.
 
 ## What is in the repository
 
@@ -17,8 +19,8 @@ assets/css/styles.css           all styling
 assets/js/main.js               interaction + release data binding
 assets/logo/*.svg               Mori Bloom identity assets (see the rule below)
 assets/favicon.svg, og.svg      site icons and social card
-assets/shots/*.webp             real captures, taken inside a shipped session: the 1.1 image
-                                and the 1.3.0 system that upgraded itself to it
+assets/shots/*.webp             real captures: the 1.1 image, the 1.3.0 session that upgraded
+                                itself, and the 1.4.2 guest that installed the published archive
 releases.json                   generated AMD64 release manifest, committed so the page works
                                 without a client-side API dependency
 scripts/build-release-manifest.sh      regenerates releases.json from the GitHub Releases API
@@ -32,12 +34,13 @@ scripts/test-links.sh                  asks every external destination whether i
 No build step, no framework, no bundler: GitHub Pages serves these files as they are
 (`build_type: legacy`, source branch `main`, path `/`, HTTPS enforced).
 
-The page is ten sections, numbered in the eyebrows: **Latest release** (`#release`, the newest
-published release with its own feature, improvement and fix lists), **What 1.3.0 looks like**
-(`#showcase`, real captures of the features that shipped in it), **What Mori OS is** (`#about`),
-**The shell** (`#desktop`), **Applications** (`#apps`), **Updates** (`#updates`, where the in-place
-path and the install base are kept separate), **Design** (`#design`), **Installation** (`#install`),
-**Install base** (`#download`, images only) and **Project status** (`#status`).
+The page is eleven sections, numbered in the eyebrows: **Latest release** (`#release`, the newest
+published release with its own feature, improvement and fix lists), **What 1.4.2 looks like**
+(`#look-142`, frames off the disposable guest that upgraded itself into the release), **What 1.3.0
+looks like** (`#showcase`, real captures of the features that shipped in it), **What Mori OS is**
+(`#about`), **The shell** (`#desktop`), **Applications** (`#apps`), **Updates** (`#updates`, where
+the in-place path and the install base are kept separate), **Design** (`#design`), **Installation**
+(`#install`), **Install base** (`#download`, images only) and **Project status** (`#status`).
 
 ## The Mori Bloom logo
 
@@ -58,9 +61,10 @@ A Mori release is one of two kinds, and the page keeps them apart:
 - `kind: "image"` — a release that carries a bootable AMD64 `.iso`. Only these may drive the
   download banner, the archive table or the status column.
 - `kind: "update"` — a release published to the signed archive with no image, only a
-  `checksums` object (`name`, `size`, `sizeBytes`, `url`, `sha`). Mori OS 1.3.0 and 1.4.0~rc1 are
-  this kind: they are applied through Software Update on top of an installed system, so they are
-  shown in the Latest release section and never presented as something to install from scratch.
+  `checksums` object (`name`, `size`, `sizeBytes`, `url`, `sha`). Mori OS 1.4.2 and 1.4.1, 1.3.0 and
+  1.4.0~rc1 are this kind: they are applied through Software Update on top of an installed system,
+  so they are shown in the Latest release section and never presented as something to install from
+  scratch.
 
 `releases.json` also carries a top-level `archive` object read from the signed `InRelease`
 (`uri`, `moriVersion`, `name`, `channel`, `suite`, `architectures`, `indexDate`), which is what
@@ -107,10 +111,10 @@ before publishing a release, which is the only moment its answer is about real d
 Run all four before pushing anyway; CI catches what a push forgot.
 
 ```sh
-bash scripts/verify-site.sh                 # 126 checks, serves a copy of the tree
+bash scripts/verify-site.sh                 # 127 checks, serves a copy of the tree
 bash scripts/render-matrix.sh /tmp/render   # 103 checks, needs chromium
 bash scripts/test-build-release-manifest.sh # 81 checks, no network
-bash scripts/test-links.sh                  # 29 checks, needs network (pass "offline" to skip URLs)
+bash scripts/test-links.sh                  # 30 checks, needs network (pass "offline" to skip URLs)
 ```
 
 `verify-site.sh` asserts, among other things:
@@ -167,12 +171,13 @@ published, and that its AMD64 asset answers a byte-range request.
 - Product name is **Mori OS**. Tagline is **"Bloom into your world."** Base is **Debian 13
   (trixie)**. Architecture is **AMD64 / x86_64 ONLY**.
 - The shipped facts are two different things and must stay two different things: the newest
-  published **release** is Mori OS 1.4.0 Release Candidate 1 (`1.4.0~rc1`, pre-release, nightly
-  channel, applied through Software Update; `1.3.0` stays published behind it), while the newest
-  installable **image** is Mori OS 1.1 (Validation Preview) —
-  `PRETTY_NAME="Mori OS 1.1 (trixie)"`, `ID=mori`, `VERSION_ID="1.1"`. Neither is described as a
-  supported stable release. A version may only appear here once a published release carries it;
-  anything built but not shipped is labelled as still being completed rather than as a feature.
+  published **release** is Mori OS 1.4.2 (`1.4.2`, not a pre-release, **stable** channel,
+  **trixie-stable** suite, applied through Software Update; `1.4.1`, `1.4.0~rc1` and `1.3.0` stay
+  published behind it), while the newest installable **image** is Mori OS 1.1 (Validation Preview) —
+  `PRETTY_NAME="Mori OS 1.1 (trixie)"`, `ID=mori`, `VERSION_ID="1.1"`. A version may only appear
+  here once a published release carries it, and the version the archive offers is read from the
+  signed index rather than guessed from a tag; anything built but not shipped is labelled as still
+  being completed rather than as a feature.
 - No placeholder links, local filesystem paths, or editor/workspace URLs.
 
 ## Provenance

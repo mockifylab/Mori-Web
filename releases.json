@@ -1,17 +1,39 @@
 {
-  "generated": "2026-12-31T13:18:44Z",
+  "generated": "2027-01-01T01:03:08Z",
   "repo": "Morii-OS/mori-os",
   "architecture": "amd64",
   "archive": {
     "uri": "https://raw.githubusercontent.com/Morii-OS/mori-os/archive/debian/dists/trixie-stable/InRelease",
-    "moriVersion": "1.4.1",
-    "name": "Mori OS 1.4.1",
+    "moriVersion": "1.4.2",
+    "name": "Mori OS 1.4.2",
     "channel": "stable",
     "suite": "trixie-stable",
     "architectures": "amd64",
-    "indexDate": "Thu, 31 Dec 2026 09:54:38 +0000"
+    "indexDate": "Thu, 31 Dec 2026 22:54:19 +0000"
   },
   "releases": [
+    {
+      "version": "1.4.2",
+      "tag": "morios-1.4.2",
+      "prerelease": false,
+      "published": "2027-01-01T00:58:51Z",
+      "name": "Mori OS 1.4.2",
+      "notes": "# Mori OS 1.4.2 Mori OS 1.4.2 is the second stable release of the 1.4 desktop. It is published to the same **stable** suite under the same **stable** channel, and a machine sitting on `1.4.1` is updated into it in place — 26 packages upgraded, nothing removed, no reinstall, no downgrade. **What this release is, and what it is not.** It is the Control Center rebuilt as one body of glass rather than…",
+      "kind": "update",
+      "releaseUrl": "https://github.com/Morii-OS/mori-os/releases/tag/morios-1.4.2",
+      "file": null,
+      "sizeBytes": null,
+      "size": null,
+      "url": null,
+      "sha": null,
+      "checksums": {
+        "name": "morios-1.4.2-SHA256SUMS.txt",
+        "sizeBytes": 22848,
+        "size": "22.3 KB",
+        "url": "https://github.com/Morii-OS/mori-os/releases/download/morios-1.4.2/morios-1.4.2-SHA256SUMS.txt",
+        "sha": "56722afd81f61e81f8dc6eeb747e50ee0379a07db1a2be30756b2f4c05b75404"
+      }
+    },
     {
       "version": "1.4.1",
       "tag": "morios-1.4.1",
