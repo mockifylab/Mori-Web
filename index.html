@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mori OS 1.4 — Bloom into your world.</title>
-<meta name="description" content="Mori OS is an open-source desktop operating system for 64-bit x86 machines, built on Debian 13 with its own shell, toolkit, applications and signed software archive. Mori OS 1.4.2 is the stable release in that archive: a Control Center drawn as one body of glass, a dock held by the middle of its own icons, and Software Update naming the suite the machine actually reads.">
+<meta name="description" content="Mori OS is an open-source desktop operating system for 64-bit x86 machines, built on Debian 13 with its own shell, toolkit, applications and signed software archive. Mori OS 1.4.3 is the stable release in that archive: a login that reaches the desktop it was asked for, a Control Center you can configure from Settings, and a brightness control that speaks to the panel rather than to a picture of one.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F6F4EF">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mori OS 1.4 — Bloom into your world.">
-<meta property="og:description" content="An open-source desktop for 64-bit x86 machines on a Debian 13 foundation, with its own signed update archive. Mori OS 1.4.2 — stable — arrives through Software Update.">
+<meta property="og:description" content="An open-source desktop for 64-bit x86 machines on a Debian 13 foundation, with its own signed update archive. Mori OS 1.4.3 — stable — arrives through Software Update.">
 <meta property="og:image" content="assets/og.svg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="assets/shots/desktop-142.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/shots/desktop-143.webp" fetchpriority="high">
 
 <link rel="stylesheet" href="assets/css/styles.css">
 <script>
@@ -163,7 +163,7 @@
 
     <p class="hero-badge panel">
       <span class="dot-live" aria-hidden="true"></span>
-      Mori OS 1.4.2 is stable in the signed archive · AMD64
+      Mori OS 1.4.3 is stable in the signed archive · AMD64
     </p>
 
     <h1 class="hero-title" id="hero-title">
@@ -175,40 +175,45 @@
       An open-source desktop for 64-bit x86 machines. Mori takes Debian&nbsp;13 as its
       base and adds its own shell, toolkit, applications, identity and <strong>signed
       software archive</strong> — so the system you install once keeps improving in place.
-      Mori OS&nbsp;1.4.2 is that promise kept: the Control Center is one body of glass rather
-      than a tray of cards, the dock is held by the middle of its own icons, and Software Update
-      names the archive suite the machine actually reads rather than the one a recipe assumed.
+      Mori OS&nbsp;1.4.3 is that promise kept: a password at the greeter now leads to a desktop
+      that answers, the Control Center has a page of its own in Settings, and the brightness
+      control talks to the panel rather than drawing a knob.
     </p>
 
     <div class="hero-cta">
       <a class="btn btn--primary btn--lg" href="#release">
         <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11m0 0 4.4-4.4M12 14.5 7.6 10.1M4.5 17.4v1.3a1.8 1.8 0 0 0 1.8 1.8h11.4a1.8 1.8 0 0 0 1.8-1.8v-1.3"/></svg>
-        Get Mori OS 1.4.2
+        Get Mori OS 1.4.3
       </a>
       <a class="btn btn--ghost btn--lg" href="#showcase">See what changed</a>
     </div>
 
     <dl class="facts">
-      <div class="fact"><dt>Current release</dt><dd data-latest-name>Mori OS 1.4.2</dd></div>
+      <div class="fact"><dt>Current release</dt><dd data-latest-name>Mori OS 1.4.3</dd></div>
       <div class="fact"><dt>Base</dt><dd>Debian 13 “trixie”</dd></div>
       <div class="fact"><dt>Architecture</dt><dd>AMD64 only</dd></div>
       <div class="fact"><dt>Identity</dt><dd><span class="mono">ID=mori</span></dd></div>
     </dl>
 
-    <!-- Real capture: the Mori OS 1.4.2 desktop, 1024x768 inside a running session in the
-         disposable Debian 13 guest that upgraded itself to the published 1.4.2 packages. -->
+    <!-- Real capture: the Mori OS 1.4.3 desktop, 1024x768 inside a session started in the light
+         tone on a disposable Debian 13 guest running the published packages. -->
     <figure class="hero-shot reveal">
       <div class="shot-frame shot-frame--wide">
         <picture>
-          <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/desktop-142-sm.webp">
-          <img src="assets/shots/desktop-142.webp" width="1024" height="768" alt="The Mori OS 1.4.2 desktop: the menu bar across the top carrying the Mori Bloom, the focused application's menus Desktop, File, Edit and View, the network speed, a notification count, the tone control reading Light, the Control Center control and the clock; a translucent rounded dock centred along the bottom holding ten application tiles, a divider and a trash can; and the pale bloom-drift wallpaper with a green leaf form at its centre. The Mori arrow pointer sits over the wallpaper." fetchpriority="high">
+          <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/desktop-143-sm.webp">
+          <img src="assets/shots/desktop-143.webp" width="1024" height="768" alt="The Mori OS 1.4.3 desktop in the light tone: the menu bar across the top carrying the Mori Bloom, the focused application's menus Desktop, File, Edit and View, the network speed reading 0 B/s down and 0 B/s up, a notification count of 2, the tone control reading Light, the Control Center control and the clock; a translucent rounded dock centred along the bottom holding ten application tiles, a divider and a trash can; and the pale bloom-drift wallpaper with a sage leaf form at its centre. The Mori arrow pointer rests on the bar's Control Center control." fetchpriority="high">
         </picture>
       </div>
       <figcaption>
-        Mori OS 1.4.2, captured from the framebuffer of a disposable Debian 13 guest running
-        the published packages, at 1024&#215;768, after an in-place upgrade from 1.4.1. Light
-        theme, <span class="mono">bloom-drift</span> wallpaper, and the values the shell wrote
-        itself: bar height 48, corner radius 20, icon gap 24, icon size 64, icon spacing 20.
+        Mori OS 1.4.3, captured from the framebuffer of a disposable Debian 13 guest at
+        1024&#215;768 on QEMU/TCG. This session arrived in the light tone: <span class="mono">DarkMode=false</span>
+        was stored by the shell's own appearance service before the boot, so the wallpaper, the bar
+        and the panel were all drawn light from the first frame. <span class="mono">bloom-drift</span>
+        wallpaper, and the values the shell wrote itself: bar height 48, corner radius 20, icon gap
+        24, icon size 64, icon spacing 20. The type is what this machine's font matcher answers with:
+        SF Pro is first in the family list and is used only where it is already installed, and this
+        guest has none, so <span class="mono">fc-match sans-serif</span> returns Inter-Regular and
+        <span class="mono">fc-match sans-serif:weight=demibold</span> returns Inter-SemiBold.
       </figcaption>
     </figure>
   </div>
@@ -224,17 +229,20 @@
   <div class="container">
     <header class="section-head">
       <p class="eyebrow"><span class="eyebrow-num">01</span> Latest release</p>
-      <h2 class="h2 h2--display" id="release-title" data-latest-name>Mori OS 1.4.2</h2>
+      <h2 class="h2 h2--display" id="release-title" data-latest-name>Mori OS 1.4.3</h2>
       <p class="lead">
-        Mori&nbsp;1.4.2 is the second release on the stable channel: the Control Center is drawn
-        as one body rather than a tray of cards and arrives in sections, the dock is anchored to
-        the middle of its own icon row and can never be thinner than the icons it carries,
-        Software Update reads the suite off the machine's own apt sources instead of assuming
-        one, and the application tiles are redrawn as the objects their reference sheet shows. It
-        is an update, not a reinstall, and it is <strong>stable</strong> — published to the
+        Mori&nbsp;1.4.3 is the third release on the stable channel, and its reason for existing is
+        the sequence between a password and a desktop: 1.4.2 could finish authenticating and leave a
+        text console, or come to a desktop whose top bar, Control Center and Settings did not answer,
+        because the shell was waiting for the session bus's <em>socket</em> to open rather than for
+        the daemon behind it to be ready. That is fixed at the cause. Alongside it the Control Center
+        is redrawn as the connected body its reference shows and gains a configuration page in
+        Settings, the shell's marks are gathered into one set of glyphs, a session starts its text at
+        Semibold, and the brightness control speaks to the real backlight seam instead of inventing a
+        level. It is an update, not a reinstall, and it is <strong>stable</strong> — published to the
         <span class="mono">trixie-stable</span> suite on the stable channel, superseding
-        <span class="mono">1.4.1</span>, which it sorts above. What has not happened to this
-        release is a person's own laptop: every number on this page came from CI, from a disposable
+        <span class="mono">1.4.2</span>, which it sorts above. What has not happened to this release
+        is a person's own laptop: every number on this page came from CI, from a disposable
         Debian 13 guest running the published packages, or from the served archive.
       </p>
     </header>
@@ -246,7 +254,7 @@
         </span>
         <div class="release-id">
           <p class="release-kicker">Published to Mori's signed archive</p>
-          <h3 class="h3 release-name" data-latest-name>Mori OS 1.4.2</h3>
+          <h3 class="h3 release-name" data-latest-name>Mori OS 1.4.3</h3>
           <div class="arch">
             <span class="arch-chip">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="5.5" width="13" height="13" rx="2.4"/><path d="M9.5 9.5h5v5h-5Z"/><path d="M9 2.8v2.7M15 2.8v2.7M9 18.5v2.7M15 18.5v2.7M2.8 9h2.7M2.8 15h2.7M18.5 9h2.7M18.5 15h2.7"/></svg>
@@ -258,16 +266,16 @@
           <p class="release-meta">
             <span>Published <time data-latest-date>1 January 2027</time></span>
             <span aria-hidden="true">·</span>
-            <span>Index <span class="mono">Mori-Version: 1.4.2</span></span>
+            <span>Index <span class="mono">Mori-Version: 1.4.3</span></span>
             <span aria-hidden="true">·</span>
             <span>Signed by <span class="mono" data-latest-signer>7C0B8F5F…384F</span></span>
           </p>
         </div>
         <div class="release-actions">
-          <a class="btn btn--primary" href="https://github.com/Morii-OS/mori-os/releases/tag/morios-1.4.2" data-latest-notes>Release notes</a>
+          <a class="btn btn--primary" href="https://github.com/Morii-OS/mori-os/releases/tag/morios-1.4.3" data-latest-notes>Release notes</a>
           <a class="btn btn--ghost" href="https://github.com/Morii-OS/mori-os/releases" data-release-page>View the release on GitHub</a>
-          <a class="btn btn--ghost" href="https://github.com/Morii-OS/mori-os/releases/download/morios-1.4.2/morios-1.4.2-SHA256SUMS.txt" data-checksums>SHA-256 checksums</a>
-          <a class="btn btn--ghost" href="https://github.com/Morii-OS/mori-os/blob/main/docs/RELEASE-NOTES-1.4.2.md" data-release-doc>The full written record</a>
+          <a class="btn btn--ghost" href="https://github.com/Morii-OS/mori-os/releases/download/morios-1.4.3/morios-1.4.3-SHA256SUMS.txt" data-checksums>SHA-256 checksums</a>
+          <a class="btn btn--ghost" href="https://github.com/Morii-OS/mori-os/blob/main/docs/RELEASE-NOTES-1.4.3.md" data-release-doc>The full written record</a>
         </div>
       </div>
 
@@ -275,32 +283,32 @@
         <div class="release-col reveal">
           <p class="col-tag col-tag--new">New features</p>
           <ul class="rel-list">
-            <li>The Control Center is one body of glass rather than a tray of cards. Its groups — the connections, what is playing, the two look switches, the privacy switches beside the charge, the sliders, the circular controls, the power row held apart at the bottom — are rounded pieces of one surface joined by necks, and the window's glass is cut to the union of those pieces rather than to a rectangle.</li>
-            <li>The panel arrives from the top down on the glass's own clock, each group a little after the one above it, and whoever asked for less motion is shown it where it belongs.</li>
-            <li>The application tiles became the objects the reference sheet shows them as: Files a folder with cards in it, the calculator's keypad with the one key that finishes a sum, the calendar saying today with a filled square. The theme's own checker reports 89 icons checked, 0 problems.</li>
-            <li>The system font asks for SF Pro first. Nothing is copied, fetched or redistributed to make it so: where the face is not installed, fontconfig moves down the list exactly as it did before.</li>
+            <li>Settings has a <strong>Control Center</strong> page. It lists the seventeen cards the panel can hold, in the panel's own order, each with the switch that puts the card in the Control Center or takes it out — and it does not write the shell's own file, it calls <span class="mono">org.cutefish.ControlCenter</span>'s <span class="mono">setCardShown</span>, so the panel on the screen and the file on disk cannot disagree.</li>
+            <li>A row is greyed when the machine has nothing for it. Bluetooth and Battery ask the same availability the rest of Settings uses, Camera and Microphone ask whether the privacy service is there, and Screen Brightness asks the brightness service whether a backlight exists — a control that would answer nothing is not offered.</li>
+            <li>The Control Center is drawn without the plate behind its cards, at the grid, spacing, proportions, colours, borders and mergers the reference sheet gives, and the whole thing arrives on the compositor's own frame loop.</li>
+            <li>The shell's marks are one set now — the bar's indicators, the Settings sidebar, the leads beside the Control Center's rows — drawn on one grid, at one weight, in one ink, with an outline that inherits its stroke staying an outline.</li>
           </ul>
         </div>
         <div class="release-col reveal">
           <p class="col-tag col-tag--better">Improvements</p>
           <ul class="rel-list">
-            <li>The dock's background is held by the middle of the icon row the base icons draw, so it grows out of the icons equally on both sides instead of past them on one, and it cannot be made thinner than the row it holds — which is why the thickness control in Settings stops at 32.</li>
-            <li>One scale decides the corners. A shell component that writes a radius as a number it owns fails the build, with one exception written down where it lives, with the reason beside it.</li>
-            <li>A control the system cannot answer for is left out of the panel rather than drawn dead, and a body given less room than it wants closes its own gaps before it shrinks any group towards its floor: a short screen loses air rather than controls.</li>
-            <li>The weight picked on the Fonts page is stored with the rest of the appearance rather than remembered for one session, so the type a person set is the type they wake up to.</li>
+            <li>The power row is sized by its own words, and its hover is a circular lens that belongs to the cell rather than a plate the cell borrows. The fade that comes in with it is part of the cell too.</li>
+            <li>The panel's proportions are measured divisions rather than hand-set numbers, and the session row says 48.</li>
+            <li>A session starts its text at Semibold, and the Fonts page marks Semibold as what a session starts on. SF Pro is first in the family list and is used only if the machine already provides it; nothing is fetched or redistributed to make that so, and the fallback chain is what a machine without it renders.</li>
+            <li>A refusal from the session bus arrives as one sentence with its reason in it, instead of a name lookup that said nothing about why it failed.</li>
           </ul>
         </div>
         <div class="release-col reveal">
           <p class="col-tag col-tag--fixed">Fixes</p>
           <ul class="rel-list">
-            <li>Software Update names the archive this machine is actually reading. The suite used to be printed from what the release file said rather than from the machine's own sources, so an installation following nightly could be told it was on stable.</li>
-            <li>The page now says which release that suite corresponds to and when that source last changed. What the signed index claims and what the machine is configured to read are two different questions, and the page answers both instead of answering one and implying the other.</li>
-            <li>Settings stopped appearing twice as two applications. <span class="mono">preferences-system</span> drew three sliders while <span class="mono">applications-system</span>, the freedesktop name for the same program, drew a cog; one glyph answers both names now.</li>
-            <li>The calendar tile said today with a number that was mush at 22&nbsp;px and wrong at every other size. It kept its band and says today with a filled square instead.</li>
+            <li>The shell waits for the session bus to be <strong>ready</strong>, not merely open. A socket can be open before the daemon behind it will answer name requests, and every retry used to fail inside that window — which is how a machine came to a desktop that owned none of <span class="mono">org.cutefish.Services</span>, <span class="mono">.ControlCenter</span>, <span class="mono">.MenuBar</span> and <span class="mono">.Dock</span>, with a dead top bar, a dock that did nothing and Settings that would not open.</li>
+            <li>The display manager waits for a slow display instead of ending the session that brings it, which is the other half of the bug that left a text console on screen after a correct password.</li>
+            <li>A compositor that dies takes its applications down with it, so a failed session leaves no orphaned clients to confuse the next one; and a compositor that has stopped displaying gives up the DRM master role, which is what lets a second compositor start at all.</li>
+            <li>The brightness module refuses to invent a level. It reads and writes the real backlight attributes and falls back to logind; where there is no panel it reports <span class="mono">brightnessEnabled = false</span> and reads back <span class="mono">-1</span> rather than claiming a number it has nowhere to put.</li>
           </ul>
           <p class="fine">
-            These are the release's own lines, taken from the changelog entry the
-            <span class="mono">1.4.2</span> packages carry and from the signed
+            These are the release's own lines, taken from the commits the
+            <span class="mono">1.4.3</span> packages were built from and from the signed
             <span class="mono">trixie-stable</span> index that carries them — four features,
             four improvements, four fixes. What each one was measured against is on the
             release-notes page the first button opens. Nothing here is a plan.
@@ -310,18 +318,21 @@
 
       <div class="release-how">
         <div class="release-how-copy">
-          <h3 class="h3">How a Mori system gets 1.4.2</h3>
+          <h3 class="h3">How a Mori system gets 1.4.3</h3>
           <p>
             Through Software Update, over Mori's signed archive. The index is verified against the
             Mori keyring before any package is touched, and every run writes a history record
-            naming the signing key. On the machine this release was measured on, that path took
-            <span class="mono">1.4.1</span> to <span class="mono">1.4.2</span> with 26 packages
-            upgraded, none removed and an empty <span class="mono">dpkg --audit</span> afterwards;
-            <span class="mono">mori-update apply</span> answered
-            <span class="mono">Installed. History record 20261231T230417Z-cbaf.</span>
+            naming the signing key. The machine this release was measured on came from
+            <span class="mono">1.4.2</span> into <span class="mono">1.4.3</span> in place: 33 packages
+            unpacked, <span class="mono">Selecting previously unselected package</span> appearing 0
+            times, nothing removed, <span class="mono">dpkg -C</span> clean and
+            <span class="mono">apt-get install -f</span> answering
+            <span class="mono">0 upgraded, 0 newly installed, 0 to remove</span> afterwards, with
+            <span class="mono">/usr/lib/os-release</span> reading
+            <span class="mono">VERSION_ID="1.4.3"</span>.
           </p>
           <p class="release-sums">
-            <span class="mono" data-checksum-name>morios-1.4.2-SHA256SUMS.txt</span>
+            <span class="mono" data-checksum-name>morios-1.4.3-SHA256SUMS.txt</span>
             <span aria-hidden="true">·</span>
             <span data-checksum-size>the archive's own file list</span>
             <span aria-hidden="true">·</span>
@@ -330,14 +341,14 @@
         </div>
         <ol class="steps">
           <li><span class="step-n" aria-hidden="true">1</span><span>Connect to a network and open <strong>Settings → Software Update</strong>, or run the updater from a terminal.</span></li>
-          <li><span class="step-n" aria-hidden="true">2</span><span><span class="mono">sudo mori-update check</span> fetches the signed index and reports what it offers — on the measured machine, channel <span class="mono">stable</span>, suite <span class="mono">trixie-stable</span>, candidate <span class="mono">1.4.2+git…aaea4ba+ci…</span>, 26 updates, 33.4&nbsp;MiB.</span></li>
-          <li><span class="step-n" aria-hidden="true">3</span><span><span class="mono">sudo mori-update apply</span> installs it. The version in <span class="mono">/etc/os-release</span> reads <span class="mono">VERSION_ID="1.4.2"</span> on the next read, <span class="mono">dpkg --audit</span> stays empty, and the machine comes back after a reboot holding the configuration it was left with.</span></li>
+          <li><span class="step-n" aria-hidden="true">2</span><span><span class="mono">sudo mori-update check</span> fetches the signed index and reports what it offers. On the installed machine the same index was read through <span class="mono">apt</span>: <span class="mono">apt-get update</span> returned 0 against the published tree, and <span class="mono">apt-cache policy cutefish-desktop</span> answered <span class="mono">1.4.3+git…7a1720a+ci…</span> for both Installed and Candidate.</span></li>
+          <li><span class="step-n" aria-hidden="true">3</span><span><span class="mono">sudo mori-update apply</span> installs it. The version in <span class="mono">/etc/os-release</span> reads <span class="mono">VERSION_ID="1.4.3"</span> on the next read, <span class="mono">dpkg -C</span> stays clean, and the machine came back from a real <span class="mono">reboot</span> holding the configuration it was left with — the shell's file was byte-for-byte the one saved before the reboot.</span></li>
         </ol>
         <p class="fine release-fine">
           Installing from scratch still starts from the published AMD64 image listed under
           <a href="#download">Install base</a>; that image is 1.1, and it updates over the archive
-          to whatever the signed index names, which today is 1.4.2. Mori publishes no other
-          architecture, and 1.4.2 ships no image of its own — it arrives through Software Update.
+          to whatever the signed index names, which today is 1.4.3. Mori publishes no other
+          architecture, and 1.4.3 ships no image of its own — it arrives through Software Update.
         </p>
       </div>
     </div>
@@ -346,28 +357,29 @@
       <figure class="feature-shot">
         <div class="shot-frame shot-frame--detail">
           <picture>
-            <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/boot-142-sm.webp">
-            <img src="assets/shots/boot-142.webp" width="720" height="540" loading="lazy" decoding="async" alt="The Mori OS 1.4.2 boot splash: a black screen with the upright four-petal Mori Bloom centred, two pale petals and two dark ones, about a third of the height of the earlier art. There is no progress bar, no percentage and no text anywhere on the screen.">
+            <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/boot-143-sm.webp">
+            <img src="assets/shots/boot-143.webp" width="720" height="540" loading="lazy" decoding="async" alt="The Mori OS 1.4.3 boot splash: a black screen with the upright four-petal Mori Bloom centred, two pale petals and two dark ones. There is no progress bar, no percentage and no text anywhere on the screen.">
           </picture>
         </div>
         <figcaption>
-          The splash 1.4.2 boots with — the same Plymouth theme 1.4.1 shipped, filmed again on this
+          The splash 1.4.3 boots with — the same Plymouth theme 1.4.1 shipped, filmed again on this
           build. Black ground, the Bloom alone, nothing else on the panel. The brightest pixel
-          outside the mark measures 0, which is the measurement saying there is no progress line
-          and no percentage rather than a claim about design.
+          sampled outside the mark measures 0, which is the measurement saying there is no progress
+          line and no percentage rather than a claim about design.
         </figcaption>
       </figure>
       <figure class="feature-shot">
         <div class="shot-frame shot-frame--detail">
           <picture>
-            <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/boot-to-greeter-142-sm.webp">
-            <img src="assets/shots/boot-to-greeter-142.webp" width="720" height="540" loading="lazy" decoding="async" alt="The same 1.4.2 boot a little later: the login screen already drawn, the pale bloom-drift wallpaper with the four-petal Bloom mark at the centre, the day and date and a large clock above it and an Enter Password field below, with nothing left of the splash on the screen.">
+            <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/boot-to-greeter-143-sm.webp">
+            <img src="assets/shots/boot-to-greeter-143.webp" width="720" height="540" loading="lazy" decoding="async" alt="The same 1.4.3 boot later on: the login screen already drawn in the dark tone, the day and date and a large clock above the four-petal Bloom mark and an Enter Password field below it, with nothing left of the splash on the screen.">
           </picture>
         </div>
         <figcaption>
-          The same boot later, on the same emulated display device: the login screen, drawn, with
-          nothing of the splash left on it. The transition is the one the release was checked for —
-          no frame in which the splash is still holding the screen.
+          The first frame of that boot whose pixels are the login screen: 114&nbsp;s after the guest
+          was started, on the same emulated display device, with nothing of the splash left on it.
+          The transition is the one the release was checked for — a password at this screen leads to
+          a session, and no frame holds the splash once the greeter has arrived.
         </figcaption>
       </figure>
     </div>
@@ -375,16 +387,20 @@
     <figure class="feature-shot reveal">
       <div class="shot-frame shot-frame--detail">
         <picture>
-          <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/greeter-142-sm.webp">
-          <img src="assets/shots/greeter-142.webp" width="1024" height="768" loading="lazy" decoding="async" alt="The Mori OS 1.4.2 login screen: the pale bloom-drift wallpaper behind the four-petal Mori Bloom mark at the centre, the day and date Thu Dec 31 and a large clock reading 11:28 above it, and below it a circular avatar, the account name Mori Tester and an Enter Password field.">
+          <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/greeter-143-sm.webp">
+          <img src="assets/shots/greeter-143.webp" width="1024" height="768" loading="lazy" decoding="async" alt="The Mori OS 1.4.3 login screen in the dark tone: the dark bloom-drift wallpaper behind the four-petal Mori Bloom mark at the centre, the day and date Fri Jan 1 and a large clock reading 3:37 above it, and below it a circular avatar, the account name Mori Tester and an Enter Password field.">
         </picture>
       </div>
       <figcaption>
-        The 1.4.2 login screen, from the same guest, captured from the framebuffer. This is the
-        shipped default — the machine asks. The keyring work behind this screen belongs to
-        <a href="https://github.com/Morii-OS/mori-os/blob/main/docs/RELEASE-NOTES-1.4.1.md">1.4.1</a>:
-        1.4.2 carries the same display-manager build forward and re-verified it rather than
-        claiming it again.
+        The 1.4.3 login screen, from the cold boot whose splash is beside it, captured from the
+        framebuffer 114&nbsp;s after that machine was started. This is the shipped default — the
+        machine asks. The keyring work behind this screen belongs to
+        <a href="https://github.com/Morii-OS/mori-os/blob/main/docs/RELEASE-NOTES-1.4.1.md">1.4.1</a>;
+        1.4.3 changed this path in one place, where the display manager used to end a session whose
+        display arrived slowly and now waits for the display that brings it. The password was typed
+        through the compositor's own input interface and the session that followed was the dark
+        desktop further down this page, with its bar, its dock and its wallpaper — not a text
+        console.
       </figcaption>
     </figure>
 
@@ -392,32 +408,34 @@
       The splash frames and this one were filmed on a disposable Debian 13 guest under QEMU/TCG
       with two emulated display devices, at 1024&#215;768, and no physical machine was used for
       them. What the environment could not deliver is said plainly in the
-      <a href="https://github.com/Morii-OS/mori-os/blob/main/docs/RELEASE-NOTES-1.4.2.md" data-release-doc>written record</a>:
-      the shell's own session-bus names were not owned in the session measured, so the bar and the
-      dock could not be resized on screen, and the tone did not finish changing back while the
-      frames were being taken.
+      <a href="https://github.com/Morii-OS/mori-os/blob/main/docs/RELEASE-NOTES-1.4.3.md" data-release-doc>written record</a>:
+      that guest has no backlight device at all, so no frame anywhere on this page shows a screen
+      getting dimmer, and the Bluetooth, camera, microphone and battery rows are greyed there
+      because the machine has nothing for them to control.
     </p>
   </div>
 </section>
 
-<!-- ====================== WHAT 1.4.2 LOOKS LIKE ======================
-     Every image below is a real capture from a running Mori OS 1.4.2 session in the
-     disposable Debian 13 amd64 guest that upgraded itself to the published packages,
-     filmed from the framebuffer at 1024x768. The crops are rectangles taken out of
-     those frames. Nothing here is a mock-up, a rendering, a composite, an upscale, or
-     an image from another operating system or another release.
+<!-- ====================== WHAT 1.4.3 LOOKS LIKE ======================
+     Every image below is a frame taken from the framebuffer of a running Mori OS 1.4.3 session
+     on QEMU/TCG — the guest named in its caption, on the published packages. Nothing here is a
+     mock-up, a rendering, a staged control or an image from another operating system. Where a
+     frame could not be taken, the caption below says so instead of showing something nearby.
      ================================================================= -->
-<section class="section" id="look-142" aria-labelledby="look142-title">
+<section class="section" id="look-143" aria-labelledby="look143-title">
   <div class="container">
     <header class="section-head">
-      <p class="eyebrow"><span class="eyebrow-num">02</span> What 1.4.2 looks like</p>
-      <h2 class="h2" id="look142-title">Captured in the guest that upgraded itself to the release.</h2>
+      <p class="eyebrow"><span class="eyebrow-num">02</span> What 1.4.3 looks like</p>
+      <h2 class="h2" id="look143-title">Captured on two machines that both run the published packages.</h2>
       <p class="lead">
-        The frames below came off the same disposable Debian 13 machine as the upgrade: QEMU/TCG,
-        two emulated display devices, 1024&#215;768, the published <span class="mono">1.4.2</span>
-        packages, and the settings written by the desktop's own services rather than by a config
-        file. Each number in a caption is the value the shell stored, and the pixels are the answer
-        it gave to that value.
+        The frames below come off two disposable Debian 13 guests on QEMU/TCG, two emulated display
+        devices each, 1024&#215;768, with the <span class="mono">1.4.3</span> packages installed and
+        the settings written by the desktop's own services rather than by a config file. One guest
+        upgraded itself from 1.4.2 through the signed archive — the Control Center and Settings
+        frames are its. The other was started fresh on 1.4.3, logged in from its own greeter and
+        booted a second time in the light tone — the boot, login, desktop, bar and dock frames are
+        its. Each number in a caption is the value the shell stored, and the pixels are the answer it
+        gave to that value.
       </p>
     </header>
 
@@ -430,20 +448,20 @@
           <span class="mono">MenuBar/IconGap</span> — and the frame is what those keys answer with.
           The radius rounds both ends of the band; the contents stay centred when the height
           changes; the gap is the space on both sides of an icon, including the first cell on the
-          left.
+          left. This band is the one drawn by a session that arrived in the light tone.
         </p>
         <ul class="kv kv--tight">
           <li><span>Height</span><span>48 px here, measured from the frame: the band ends at row 47</span></li>
           <li><span>Corner radius</span><span>20, applied to both containers and to the menus below them</span></li>
           <li><span>Icon gap</span><span>24 px, the spacing either side of each indicator</span></li>
-          <li><span>In the bar here</span><span>the Bloom, the focused window's menus, the network speed, the notification count, the tone control, the Control Center control and the clock</span></li>
+          <li><span>In the bar here</span><span>the Bloom, the focused window's menus, the network speed at 0 B/s both ways, a notification count of 2, the tone control reading Light, the Control Center control and the clock</span></li>
         </ul>
       </div>
       <figure class="feature-shot feature-shot--wide">
         <div class="shot-frame">
           <picture>
-            <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/bar-142-sm.webp">
-            <img src="assets/shots/bar-142.webp" width="1024" height="48" loading="lazy" decoding="async" alt="The whole Mori OS 1.4.2 menu bar at 1024 pixels wide: the four-petal Bloom emblem at the left, then the focused application's menus Desktop, File, Edit and View, then at the right the network speed reading 0 B/s down and 0 B/s up, a notification count of 1, the tone control reading Light, the Control Center glyph and the clock reading Fri Jan 1 12:30 AM.">
+            <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/bar-143-sm.webp">
+            <img src="assets/shots/bar-143.webp" width="1024" height="48" loading="lazy" decoding="async" alt="The whole Mori OS 1.4.3 menu bar at 1024 pixels wide in the light tone: the four-petal Bloom emblem at the left, then the focused application's menus Desktop, File, Edit and View, then at the right the network speed reading 0 B/s down and 0 B/s up, a notification count of 2, the tone control reading Light, the Control Center glyph and the clock reading Fri Jan 1 4:18 PM.">
           </picture>
         </div>
         <figcaption>The whole bar, from the capture. Left: the Bloom, then the focused window's menus. Right: the indicators and the clock, each with a key of its own.</figcaption>
@@ -452,19 +470,21 @@
 
     <article class="feature reveal">
       <div class="feature-copy">
-        <h3 class="h3">The Control Center, opened by a click</h3>
+        <h3 class="h3">The Control Center, opened by a click and changed by a click</h3>
         <p>
-          This is the piece 1.4.1 could not show. It was opened the way a person opens it: a click
-          on the bar's Control Center control, sent through QEMU's emulated PS/2 mouse, which
-          reaches the guest as ordinary pointer events through libinput, with no debug interface
-          involved. The panel is one body — its groups are rounded pieces of one surface joined by
-          necks, and the glass is cut to the union of those pieces rather than to a rectangle.
+          It is opened the way a person opens it: a click on the bar's Control Center control, which
+          reaches the guest as ordinary pointer events. The panel is one body — its groups are
+          rounded pieces of one surface joined by necks, and the glass is cut to the union of those
+          pieces rather than to a rectangle. What 1.4.3 changed is the body's own content: the power
+          row is drawn as a lens holding four labelled actions rather than as a plate of icons, and
+          every card in it is the same module the new Settings page lists.
         </p>
         <p class="fine">
-          What the frame holds: Ethernet / Connected; a media row reading "Not Playing" with
+          What the first frame holds: Ethernet / Connected; a media row reading "Not Playing" with
           previous, play and next; Dark Mode / On and Do Not Disturb / Off; Power / Balanced; Night
-          Shift / Off and Screenshot; Record Screen / Off and Caffeine / Off; and the Lock,
-          Suspend, Restart and Shut Down row along the bottom edge. Clicking outside it dismisses
+          Shift / Off and Screenshot; Record Screen / Off; and the Lock, Suspend, Restart and Shut
+          Down row along the bottom edge. The second frame is the same panel after its Do Not Disturb
+          card was clicked: the card is lit and its subtitle reads On. Clicking outside it dismisses
           it. The dock below is the same desktop's, complete.
         </p>
       </div>
@@ -472,8 +492,8 @@
         <figure class="feature-shot">
           <div class="shot-frame shot-frame--detail">
             <picture>
-              <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/control-center-dark-142-sm.webp">
-              <img src="assets/shots/control-center-dark-142.webp" width="1024" height="768" loading="lazy" decoding="async" alt="The Mori OS 1.4.2 Control Center open on the desktop in the dark tone: one continuous glass body hanging from the bar at the right, holding Ethernet and Connected, a media row reading Not Playing with previous, play and next, Dark Mode on and Do Not Disturb off, Power and Balanced, Night Shift off beside Screenshot, Record Screen off beside Caffeine off, and a row of Lock, Suspend, Restart and Shut Down along its bottom edge. The desktop behind it shows the dark bloom-drift wallpaper and the dock with its ten application tiles, a divider and a trash can.">
+              <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/control-center-dark-143-sm.webp">
+              <img src="assets/shots/control-center-dark-143.webp" width="1024" height="768" loading="lazy" decoding="async" alt="The Mori OS 1.4.3 Control Center open on the desktop in the dark tone: one continuous glass body hanging from the bar at the right, holding Ethernet and Connected, a media row reading Not Playing with previous, play and next, Dark Mode on and Do Not Disturb off, Power and Balanced, Night Shift off beside Screenshot, Record Screen off, and a row of Lock, Suspend, Restart and Shut Down along its bottom edge. The desktop behind it shows the dark bloom-drift wallpaper, a file manager window and the dock with its application tiles, a divider and a trash can.">
             </picture>
           </div>
           <p class="shot-cap"><b>The body, arrived</b><span class="mono">every group present</span></p>
@@ -481,13 +501,47 @@
         <figure class="feature-shot">
           <div class="shot-frame shot-frame--detail">
             <picture>
-              <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/control-center-reveal-142-sm.webp">
-              <img src="assets/shots/control-center-reveal-142.webp" width="1024" height="768" loading="lazy" decoding="async" alt="The same Mori OS 1.4.2 Control Center caught a moment after the click, mid-reveal: the same joined body with Ethernet, the media row, Dark Mode and Do Not Disturb, Power, Screenshot, Record Screen and the power row already drawn, and the lower groups not yet arrived.">
+              <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/control-center-dnd-143-sm.webp">
+              <img src="assets/shots/control-center-dnd-143.webp" width="1024" height="768" loading="lazy" decoding="async" alt="The same Mori OS 1.4.3 Control Center after its Do Not Disturb card was clicked inside the panel: that card is now lit with a filled switch and its subtitle reads On, while the rest of the body - Ethernet, the media row, Dark Mode, Power, Night Shift, Screenshot, Record Screen and the power row - is unchanged around it.">
             </picture>
           </div>
-          <p class="shot-cap"><b>One moment earlier</b><span class="mono">arriving in sections</span></p>
+          <p class="shot-cap"><b>The same body, one card later</b><span class="mono">Do Not Disturb / On</span></p>
         </figure>
       </div>
+    </article>
+
+    <article class="feature reveal">
+      <div class="feature-copy">
+        <h3 class="h3">Settings has a page for the panel now</h3>
+        <p>
+          The second half of this release is a Settings page called <strong>Control Center</strong>,
+          under Personalization. It lists the modules the panel can hold — Wi-Fi, Ethernet, Bluetooth,
+          Now Playing, Dark Mode, Do Not Disturb, Camera, Microphone, Battery, Night Shift, Screenshot
+          and Record Screen — each with a switch, and each switch does nothing more
+          than call <span class="mono">org.cutefish.ControlCenter.setCardShown</span>, the same call
+          the panel makes about itself. A control for hardware this machine does not have is greyed
+          out, and the card is gone from the panel until it is put back.
+        </p>
+        <p class="fine">
+          In this frame the machine is a virtual machine, so Bluetooth, Camera, Microphone and
+          Battery are the greyed rows: there is no adapter, no camera, no microphone and no battery
+          to answer for. The switches that are live were flipped from this page and the panel was
+          reopened to read the result back.
+        </p>
+      </div>
+      <figure class="feature-shot feature-shot--wide">
+        <div class="shot-frame shot-frame--detail">
+          <picture>
+            <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/settings-control-center-143-sm.webp">
+            <img src="assets/shots/settings-control-center-143.webp" width="1024" height="768" loading="lazy" decoding="async" alt="Mori OS 1.4.3 Settings open on its Control Center page in the dark tone: the sidebar at the left with Control Center selected under Personalization, and the page body titled Control Center over a list headed Control Center Modules, holding Wi-Fi, Ethernet, Bluetooth, Now Playing, Dark Mode, Do Not Disturb, Camera, Microphone, Battery, Night Shift, Screenshot and Record Screen, each with a switch at its right. Wi-Fi, Ethernet, Now Playing, Dark Mode, Do Not Disturb, Night Shift, Screenshot and Record Screen are switched on; Bluetooth, Camera, Microphone and Battery are dimmed with their switches off.">
+          </picture>
+        </div>
+        <figcaption>
+          The page as shipped, with the note the page itself carries: a control for hardware this
+          machine does not have is greyed out, and a card taken out is gone from the panel until it
+          is put back.
+        </figcaption>
+      </figure>
     </article>
 
     <article class="feature reveal">
@@ -497,23 +551,25 @@
           The installed wallpaper package carries 24 images: 12 concepts, each drawn once for light
           and once for dark, every one of them 3840&#215;2160, with
           <span class="mono">wallpapers.json</span> beside them so Settings can offer each concept
-          as a tile. These are two sessions, one started in each tone, not one image recoloured.
-          The dock is the 1.4.2 one: its background is anchored to the middle of the icon row, so
-          it grows out of the icons equally on both sides and cannot be thinner than the row it
-          holds.
+          as a tile. These are two sessions, one started in each tone, not one image recoloured —
+          the light one is a boot that began with <span class="mono">DarkMode=false</span> already
+          stored. The dock is the one 1.4.2 established and 1.4.3 keeps: its background is anchored
+          to the middle of the icon row, so it grows out of the icons equally on both sides and
+          cannot be thinner than the row it holds.
         </p>
         <p class="fine">
-          The tiles are the set this release redrew — Files a folder with cards in it, the
-          calculator's keypad with the one key that finishes a sum, the calendar saying today with
-          a filled square, Settings answering both of its freedesktop names with one glyph.
+          The tiles are the set this release redrew and re-checked — Files a folder with cards in it,
+          the calculator's keypad with the one key that finishes a sum, the calendar saying today with
+          a filled square, Settings answering both of its freedesktop names with one glyph — against
+          the monochrome system icon set the same release introduced.
         </p>
       </div>
       <div class="feature-pair feature-pair--wide">
         <figure class="feature-shot">
           <div class="shot-frame shot-frame--detail">
             <picture>
-              <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/desktop-142-sm.webp">
-              <img src="assets/shots/desktop-142.webp" width="1024" height="768" loading="lazy" decoding="async" alt="The Mori OS 1.4.2 desktop in the light tone: the pale bloom-drift wallpaper with a sage leaf form at its centre, the menu bar above with its tone control reading Light, and the translucent dock below holding ten application tiles, a divider and a trash can.">
+              <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/desktop-143-sm.webp">
+              <img src="assets/shots/desktop-143.webp" width="1024" height="768" loading="lazy" decoding="async" alt="The Mori OS 1.4.3 desktop in the light tone: the pale bloom-drift wallpaper with a sage leaf form at its centre, the menu bar above with its tone control reading Light, and the translucent dock below holding ten application tiles, a divider and a trash can.">
             </picture>
           </div>
           <p class="shot-cap"><b>bloom-drift, light</b><span class="mono">3840&#215;2160</span></p>
@@ -521,8 +577,8 @@
         <figure class="feature-shot">
           <div class="shot-frame shot-frame--detail">
             <picture>
-              <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/desktop-dark-142-sm.webp">
-              <img src="assets/shots/desktop-dark-142.webp" width="1024" height="768" loading="lazy" decoding="async" alt="The Mori OS 1.4.2 desktop in the dark tone, a session started with DarkMode already stored: the dark member of the bloom-drift pair, a deep green ground with a teal leaf form, the menu bar above with its tone control reading Dark, and the dock below drawing the same ten application tiles, the divider and the trash can on its dark plate.">
+              <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/desktop-dark-143-sm.webp">
+              <img src="assets/shots/desktop-dark-143.webp" width="1024" height="768" loading="lazy" decoding="async" alt="The Mori OS 1.4.3 desktop in the dark tone, a session started with DarkMode already stored: the dark member of the bloom-drift pair, a deep green ground with a teal leaf form, the menu bar above with its tone control reading Dark, and the dock below drawing the same ten application tiles, the divider and the trash can on its dark plate.">
             </picture>
           </div>
           <p class="shot-cap"><b>bloom-drift, dark</b><span class="mono">3840&#215;2160</span></p>
@@ -531,17 +587,17 @@
       <figure class="feature-shot feature-shot--wide">
         <div class="shot-frame shot-frame--strip">
           <picture>
-            <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/tiles-142-sm.webp">
-            <img src="assets/shots/tiles-142.webp" width="896" height="80" loading="lazy" decoding="async" alt="A crop of the Mori OS 1.4.2 application tiles as the dock draws them in the light tone: ten rounded-square tiles - a rocket, a layout of panels, a folder with cards in it, a terminal, a browser, two cogs, a clock, a calendar saying Fri 1, a calculator and a scanner - then a divider and a trash can.">
+            <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/tiles-143-sm.webp">
+            <img src="assets/shots/tiles-143.webp" width="896" height="80" loading="lazy" decoding="async" alt="A crop of the Mori OS 1.4.3 application tiles as the dock draws them in the light tone: ten rounded-square tiles - a rocket, a layout of panels, a folder with cards in it, a terminal, a browser, two cogs, a clock, a calendar saying Fri 1, a calculator and a scanner - then a divider and a trash can.">
           </picture>
         </div>
-        <figcaption>The tiles as shipped, drawn by the shell at the dock's own size — one plate, one light direction, one contrast rule, checked by the icon theme's own gate: 89 icons checked, 0 problems.</figcaption>
+        <figcaption>The tiles as shipped, drawn by the shell at the dock's own size — one plate, one light direction, one contrast rule, checked by the icon theme's own gate.</figcaption>
       </figure>
       <figure class="feature-shot feature-shot--wide">
         <div class="shot-frame shot-frame--strip">
           <picture>
-            <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/tiles-dark-142-sm.webp">
-            <img src="assets/shots/tiles-dark-142.webp" width="896" height="80" loading="lazy" decoding="async" alt="The same ten Mori OS 1.4.2 application tiles as the dock draws them in the dark tone: the same objects on darker plates, with the trash can at the right after the divider.">
+            <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/tiles-dark-143-sm.webp">
+            <img src="assets/shots/tiles-dark-143.webp" width="896" height="80" loading="lazy" decoding="async" alt="The same ten Mori OS 1.4.3 application tiles as the dock draws them in the dark tone: the same objects on darker plates, with the trash can at the right after the divider.">
           </picture>
         </div>
         <figcaption>The same ten in the dark tone, from a session that started there. The pointer theme is chosen separately again, in its own two tones.</figcaption>
@@ -549,8 +605,8 @@
       <figure class="feature-shot feature-shot--wide">
         <div class="shot-frame shot-frame--strip">
           <picture>
-            <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/dock-142-sm.webp">
-            <img src="assets/shots/dock-142.webp" width="1024" height="192" loading="lazy" decoding="async" alt="A crop of the whole Mori OS 1.4.2 dock in the light tone: a translucent rounded container with the ten application tiles inside it, a divider and a trash can, the container holding the same room on either side of the icon row it is centred on.">
+            <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/dock-143-sm.webp">
+            <img src="assets/shots/dock-143.webp" width="1024" height="192" loading="lazy" decoding="async" alt="A crop of the whole Mori OS 1.4.3 dock in the light tone: a translucent rounded container with the ten application tiles inside it, a divider and a trash can, the container holding the same room on either side of the icon row it is centred on.">
           </picture>
         </div>
         <figcaption>
@@ -561,8 +617,8 @@
       <figure class="feature-shot feature-shot--wide">
         <div class="shot-frame shot-frame--strip">
           <picture>
-            <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/dock-dark-142-sm.webp">
-            <img src="assets/shots/dock-dark-142.webp" width="1024" height="192" loading="lazy" decoding="async" alt="The same whole Mori OS 1.4.2 dock crop in the dark tone: the same rounded container shape and the same ten tiles, divider and trash can, drawn on the dark plate instead of the light one.">
+            <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/dock-dark-143-sm.webp">
+            <img src="assets/shots/dock-dark-143.webp" width="1024" height="192" loading="lazy" decoding="async" alt="The same whole Mori OS 1.4.3 dock crop in the dark tone: the same rounded container shape and the same ten tiles, divider and trash can, drawn on the dark plate instead of the light one.">
           </picture>
         </div>
         <figcaption>
@@ -574,32 +630,37 @@
 
     <article class="feature reveal">
       <div class="feature-copy">
-        <h3 class="h3">What the frames do not show</h3>
+        <h3 class="h3">What these frames do not show</h3>
         <p>
-          The tone was switched back while these were being taken — <span class="mono">setDarkMode
-          false</span>, answered and stored, the panel restyled to the light surface and its own
-          Dark Mode module reading Off. The wallpaper and the bar's tone label stayed on the dark
-          tone for several minutes. The frame is kept because it is what happened, and because the
-          way it is written down matters more than a nicer picture.
+          Three things this release changed cannot be photographed on the machines it was tested on,
+          and they are named rather than shown. The <strong>brightness</strong> control is
+          <span class="mono">org.cutefish.Services.Brightness</span> in mori-core, reading and
+          writing through logind — but a QEMU guest has an empty
+          <span class="mono">/sys/class/backlight</span>, so <span class="mono">brightnessEnabled</span>
+          answers false, <span class="mono">displays()</span> comes back empty, the slider is greyed
+          out in Settings and no frame can show a value moving. The evidence for it is the unit tests
+          that drive <span class="mono">BrightnessManager</span> against a fake logind in CI.
         </p>
         <p class="fine">
-          The same session also could not be driven from Settings: in a clean single-session 1.4.2
-          boot the compositor owns none of its session-bus names, so the interfaces that resize the
-          bar and the dock while they are drawing are unreachable and those calls come back
-          <span class="mono">ServiceUnknown</span>. The dock's centre and symmetry are evidenced by
-          the compositor's own tests, which run against a real bus in CI, and by the frames above —
-          not by a before-and-after pair, because there isn't one. Both findings are in the
-          <a href="https://github.com/Morii-OS/mori-os/blob/main/docs/RELEASE-NOTES-1.4.2.md" data-release-doc>written record</a>.
+          Second: the panel is shown here in the dark tone only. In the session that arrived in the
+          light tone, pressing the bar's Control Center control at its measured position added no
+          window to the compositor's list, so there is no light-tone panel frame and none is claimed
+          — the light tone is evidenced by the bar, the wallpaper, the dock and the Settings page
+          above. Third: the power row's hover states produced no measurable pixel change in these
+          captures, so no hover frame is claimed either. Everything here is QEMU/TCG amd64; no
+          physical machine was involved, and the brightness path in particular is the one thing a
+          real laptop would show and a virtual one cannot. All of it is in the
+          <a href="https://github.com/Morii-OS/mori-os/blob/main/docs/RELEASE-NOTES-1.4.3.md" data-release-doc>written record</a>.
         </p>
       </div>
       <figure class="feature-shot feature-shot--wide">
         <div class="shot-frame shot-frame--detail">
           <picture>
-            <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/control-center-tone-back-142-sm.webp">
-            <img src="assets/shots/control-center-tone-back-142.webp" width="1024" height="768" loading="lazy" decoding="async" alt="The Mori OS 1.4.2 Control Center after the tone was switched back: the panel is drawn on the light surface with dark text and its Dark Mode module reading Off, while the desktop behind it is still the dark wallpaper and the bar's tone label still reads Dark.">
+            <source type="image/webp" media="(max-width: 720px)" srcset="assets/shots/desktop-dark-143-sm.webp">
+            <img src="assets/shots/desktop-dark-143.webp" width="1024" height="768" loading="lazy" decoding="async" alt="The Mori OS 1.4.3 desktop in the dark tone again, shown here as the session the login screen led to: the bar with its tone control reading Dark, the dark bloom-drift wallpaper, the dock with its tiles, and no panel open - the frame kept to show what a password at the greeter actually produced.">
           </picture>
         </div>
-        <figcaption>The panel on the light surface, the desktop still on the dark tone. Recorded as observed.</figcaption>
+        <figcaption>The session the login screen led to, with nothing open in it. Recorded as observed.</figcaption>
       </figure>
     </article>
   </div>
@@ -633,7 +694,7 @@
       <figcaption>
         The 1.3.0 session itself, at 1920&#215;1080, after it upgraded from 1.2.0 over HTTPS — the
         machine the crops below are cut from. Light theme, default wallpaper, dock at icons 54 and
-        container 86. Mori OS 1.4.2's own captures are in the section above.
+        container 86. Mori OS 1.4.3's own captures are in the section above.
       </figcaption>
     </figure>
 
@@ -1166,7 +1227,7 @@ Signed-By: /usr/share/keyrings/mori-os-archive-keyring.gpg</code></pre>
       <p>
         The graphical update page in Settings is written against
         <span class="mono">org.mori.Services.SoftwareUpdate</span> and describes the release it is
-        offering. That page ships in the <strong>1.3.0 archive</strong> and in the <strong>1.4.2</strong>
+        offering. That page ships in the <strong>1.3.0 archive</strong> and in the <strong>1.4.3</strong>
         one, and it is <strong>not in the 1.1 image</strong>, whose Settings binary still
         talks to PackageKit. A machine on the un-updated image therefore uses the command line:
       </p>
@@ -1370,7 +1431,7 @@ mori-update history</code></pre>
       <p class="lead">
         This is the newest AMD64 image Mori publishes — a validation preview, written to a disk or a
         USB stick to install the system. It is not the latest version of Mori: an installed machine
-        updates itself to <span data-latest-name>Mori OS 1.4.2</span> through the signed archive, from
+        updates itself to <span data-latest-name>Mori OS 1.4.3</span> through the signed archive, from
         <a href="#release">the release above</a>. Everything below is read from Mori's published
         releases at page load; the page never invents a file name, a size or a checksum.
       </p>
@@ -1466,7 +1527,7 @@ mori-update history</code></pre>
         <h3 class="h3">In the image you can download</h3>
         <ul class="tick-list">
           <li>Mori shell, toolkit and icon theme</li>
-          <li>The signed archive itself: an installed machine updates from it without a reinstall, and the signed index names the release it updates to — 1.4.2, stable, as of today</li>
+          <li>The signed archive itself: an installed machine updates from it without a reinstall, and the signed index names the release it updates to — 1.4.3, stable, as of today</li>
           <li>Files, Terminal, Settings and the rest of the installed applications</li>
           <li>Graphical installer and live session</li>
           <li>Signed APT archive, Mori keyring, <span class="mono">mori-update</span> with service, timer, history and D-Bus interface</li>
@@ -1527,7 +1588,7 @@ mori-update history</code></pre>
         </a>
         <p>Bloom into your world. An open-source desktop for 64-bit x86 machines on a Debian 13
         foundation, continuing the Cutefish desktop under its own identity, with a signed package
-        archive. Mori OS 1.4.2 is published to that archive as its <strong>stable</strong> release; the
+        archive. Mori OS 1.4.3 is published to that archive as its <strong>stable</strong> release; the
         installable image is 1.1. Validation Preview — no support commitment yet.</p>
         <div class="footer-social">
           <a href="https://github.com/Morii-OS" aria-label="Mori OS on GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 20.5c-4.5 1.3-4.5-2.4-6.3-2.9m12.6 5.3v-3.6a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.7 4.7 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.3s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6.2 0C7.1 4 6.1 4.3 6.1 4.3a4.3 4.3 0 0 0-.1 3.3 4.7 4.7 0 0 0-1.3 3.3c0 4.6 2.8 5.6 5.5 5.9a3 3 0 0 0-.8 2.3v3.6"/></svg></a>
@@ -1540,7 +1601,7 @@ mori-update history</code></pre>
         <li><a href="#about">What Mori OS is</a></li><li><a href="#desktop">Desktop and shell</a></li>
         <li><a href="#apps">Applications</a></li><li><a href="#design">Design</a></li></ul></nav>
       <nav aria-label="Get and install"><h3>Get &amp; install</h3><ul>
-        <li><a href="#release">Mori OS 1.4.2</a></li><li><a href="#download">Download the 1.1 image</a></li><li><a href="#verify">Verify the image</a></li>
+        <li><a href="#release">Mori OS 1.4.3</a></li><li><a href="#download">Download the 1.1 image</a></li><li><a href="#verify">Verify the image</a></li>
         <li><a href="#install">Installation guide</a></li><li><a href="#updates">Update architecture</a></li></ul></nav>
       <nav aria-label="Project"><h3>Project</h3><ul>
         <li><a href="https://github.com/Morii-OS/mori-os/releases">Releases</a></li>

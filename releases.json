@@ -1,17 +1,39 @@
 {
-  "generated": "2027-01-01T01:03:08Z",
+  "generated": "2027-01-01T15:25:02Z",
   "repo": "Morii-OS/mori-os",
   "architecture": "amd64",
   "archive": {
     "uri": "https://raw.githubusercontent.com/Morii-OS/mori-os/archive/debian/dists/trixie-stable/InRelease",
-    "moriVersion": "1.4.2",
-    "name": "Mori OS 1.4.2",
+    "moriVersion": "1.4.3",
+    "name": "Mori OS 1.4.3",
     "channel": "stable",
     "suite": "trixie-stable",
     "architectures": "amd64",
-    "indexDate": "Thu, 31 Dec 2026 22:54:19 +0000"
+    "indexDate": "Fri, 01 Jan 2027 14:53:18 +0000"
   },
   "releases": [
+    {
+      "version": "1.4.3",
+      "tag": "morios-1.4.3",
+      "prerelease": false,
+      "published": "2027-01-01T15:23:48Z",
+      "name": "Mori OS 1.4.3",
+      "notes": "# Mori OS 1.4.3 Mori OS 1.4.3 is the third stable release of the 1.4 desktop. It is published to the same **stable** suite under the same **stable** channel, and a machine sitting on `1.4.2` is updated into it in place — 33 packages upgraded, nothing removed, nothing newly installed, no reinstall, no downgrade. **What this release is.** A login that reaches the desktop it was asked for. In 1.4.2 a…",
+      "kind": "update",
+      "releaseUrl": "https://github.com/Morii-OS/mori-os/releases/tag/morios-1.4.3",
+      "file": null,
+      "sizeBytes": null,
+      "size": null,
+      "url": null,
+      "sha": null,
+      "checksums": {
+        "name": "morios-1.4.3-SHA256SUMS.txt",
+        "sizeBytes": 22131,
+        "size": "21.6 KB",
+        "url": "https://github.com/Morii-OS/mori-os/releases/download/morios-1.4.3/morios-1.4.3-SHA256SUMS.txt",
+        "sha": "429c72f3bccf482431ec2b78ecdeec50192931fd4d2be080b9c8a55cad699b14"
+      }
+    },
     {
       "version": "1.4.2",
       "tag": "morios-1.4.2",
